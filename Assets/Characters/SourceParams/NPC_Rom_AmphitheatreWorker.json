@@ -1,0 +1,38 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "NPC_Rom_AmphitheatreWorker",
+    "seed": 23804,
+    "gender": 1,
+    "ageYears": 27,
+    "muscle": 0.68,
+    "weight": 0.44,
+    "height": 0.55,
+    "african": 0.5,
+    "caucasian": 0.5,
+    "skin": "young_african_male",
+    "skinTint": "#d1a37b",
+    "eyes": "blackbrown",
+    "eyebrows": "eyebrow006",
+    "hair": "short04",
+    "hairTint": "#1d1815",
+    "hairColor": "#1d1815",
+    "facialHair": "none",
+    "top": "tattered_shirt",
+    "bottom": "loincloth",
+    "shoes": "sandals",
+    "accessories": ["belt", "arm_wraps"],
+    "garmentStyles": {
+      "tattered_shirt": { "pattern": "tattered", "color": "#b09b7c" },
+      "loincloth": { "pattern": "solid", "color": "#87765c" },
+      "belt": { "pattern": "leather", "color": "#47301e" },
+      "arm_wraps": { "pattern": "solid", "color": "#948269" }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": true
+  }
+}

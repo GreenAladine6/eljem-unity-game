@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: DLG_ROM_MERCHANT_01
+  m_EditorClassIdentifier: 
+  dialogueId: DLG_ROM_MERCHANT_01
+  lines:
+  - speakerOverride: Gaius Cornelius
+    text: "Stranger! You look lost. This is Thysdrus — finest city of the province of Africa. If you have silver, I have goods from Alexandria, Carthage, even Rome herself."
+    npcAnimTrigger: Talk
+    concludesFlashback: 0
+  - speakerOverride: Gaius Cornelius
+    text: "Today the games begin in the amphitheatre. All work stops. The crowd has been waiting since dawn. Even the governor attends. Buy yourself a seat in the shade — it costs only a sestertius."
+    npcAnimTrigger: Point
+    concludesFlashback: 0
+  - speakerOverride: Gaius Cornelius
+    text: "These are troubled times. The Emperor Maximinus taxes us without mercy. The citizens are restless. Some speak of Gordian openly in the forum. I keep my opinions to myself and my purse close."
+    npcAnimTrigger: LookAround
+    concludesFlashback: 1

@@ -1,0 +1,36 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "NPC_Mod_Visitor_Female",
+    "seed": 31006,
+    "gender": 0,
+    "ageYears": 26,
+    "muscle": 0.4,
+    "weight": 0.42,
+    "height": 0.48,
+    "caucasian": 0.9,
+    "african": 0.1,
+    "skin": "young_caucasian_female2",
+    "skinTint": "#f2d6be",
+    "eyes": "green",
+    "eyebrows": "eyebrow001",
+    "hair": "long01",
+    "hairTint": "#4a3020",
+    "hairColor": "#4a3020",
+    "top": "peplum_top",
+    "bottom": "baggy_jeans",
+    "shoes": "sneakers",
+    "accessories": ["aviators"],
+    "garmentStyles": {
+      "peplum_top": { "pattern": "solid", "color": "#c96c57" },
+      "baggy_jeans": { "pattern": "denim", "color": "#496987" },
+      "sneakers": { "pattern": "nappa", "color": "#efefef" }
+    },
+    "detail": "low",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": false
+  }
+}

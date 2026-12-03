@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef80790c7bb0a214594343b565d2d7fc, type: 3}
+  m_Name: CH5_CITIZEN_Data
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.CharacterIdentityData
+  characterId: CH5_CITIZEN
+  displayName: Ordinary Citizen
+  roleTitle: Thysdrus Citizen
+  chapter: 5
+  historicalPeriod: 1
+  historicalContextBio: Everyone in the square is talking about the news from Carthage.
+  characterPrefab: {fileID: 4696515878499905416, guid: 903ffed777cf2474490bb3645c062b1c, type: 3}
+  romanSkinMaterial: {fileID: 2100000, guid: 79c4f00ab7b582b4d8fc88e8395d4486, type: 2}
+  modernSkinMaterial: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: 4a4a3bace541951418cb2bb68b7bcd0b, type: 2}
+  idleAnimation: {fileID: 0}
+  walkAnimation: {fileID: 0}
+  talkAnimation: {fileID: 0}
+  workAnimation: {fileID: 0}
+  idleBehavior: 4
+  greetingTrigger: Wave
+  talkingTrigger: Talk
+  ambientActionTrigger: LookAround
+  walkSpeed: 1.45

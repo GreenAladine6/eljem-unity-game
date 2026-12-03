@@ -1,0 +1,38 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "NPC_Rom_FemaleCitizen_1",
+    "seed": 23802,
+    "gender": 0,
+    "ageYears": 35,
+    "muscle": 0.38,
+    "weight": 0.48,
+    "height": 0.5,
+    "african": 0.35,
+    "caucasian": 0.65,
+    "skin": "young_caucasian_female2",
+    "skinTint": "#deb794",
+    "eyes": "brown",
+    "eyebrows": "eyebrow004",
+    "eyelashes": "eyelashes02",
+    "hair": "braid01",
+    "hairTint": "#211914",
+    "hairColor": "#211914",
+    "top": "long_tunic",
+    "bottom": "wrapper_long",
+    "shoes": "sandals",
+    "accessories": ["waist_sash", "shoulder_drape", "gold_necklace"],
+    "garmentStyles": {
+      "long_tunic": { "pattern": "solid", "color": "#e5dccb" },
+      "wrapper_long": { "pattern": "solid", "color": "#d4c4a8" },
+      "shoulder_drape": { "pattern": "solid", "color": "#a64b35" },
+      "waist_sash": { "pattern": "solid", "color": "#8c6d3b" }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": true
+  }
+}

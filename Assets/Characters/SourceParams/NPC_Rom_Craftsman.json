@@ -1,0 +1,39 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "NPC_Rom_Craftsman",
+    "seed": 23803,
+    "gender": 1,
+    "ageYears": 39,
+    "muscle": 0.72,
+    "weight": 0.54,
+    "height": 0.56,
+    "african": 0.4,
+    "caucasian": 0.6,
+    "skin": "middleage_caucasian_male",
+    "skinTint": "#cc9e77",
+    "eyes": "blackbrown",
+    "eyebrows": "eyebrow009",
+    "hair": "buzz",
+    "hairTint": "#26201c",
+    "hairColor": "#26201c",
+    "facialHair": "stubble",
+    "beardColor": "#26201c",
+    "top": "tunic",
+    "bottom": "wrapper_knee",
+    "shoes": "sandals",
+    "accessories": ["apron", "belt"],
+    "garmentStyles": {
+      "tunic": { "pattern": "solid", "color": "#bfb097" },
+      "wrapper_knee": { "pattern": "solid", "color": "#8f7d64" },
+      "apron": { "pattern": "solid", "color": "#5e432c" },
+      "belt": { "pattern": "leather", "color": "#422c1b" }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": true
+  }
+}

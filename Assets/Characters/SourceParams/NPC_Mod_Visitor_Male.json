@@ -1,0 +1,38 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "NPC_Mod_Visitor_Male",
+    "seed": 31005,
+    "gender": 1,
+    "ageYears": 28,
+    "muscle": 0.45,
+    "weight": 0.46,
+    "height": 0.52,
+    "caucasian": 0.85,
+    "african": 0.15,
+    "skin": "young_caucasian_male",
+    "skinTint": "#f5dcc8",
+    "eyes": "blue",
+    "eyebrows": "eyebrow005",
+    "hair": "short01",
+    "hairTint": "#5e432d",
+    "hairColor": "#5e432d",
+    "facialHair": "none",
+    "top": "tropical_short_shirt",
+    "bottom": "cargo_shorts",
+    "shoes": "sneakers",
+    "hat": "baseball_cap",
+    "accessories": ["camera", "sunglasses"],
+    "garmentStyles": {
+      "tropical_short_shirt": { "pattern": "resort_geo", "color": "#4f7a8a", "color2": "#dfd6c4" },
+      "cargo_shorts": { "pattern": "khaki", "color": "#a89778" },
+      "sneakers": { "pattern": "workwear", "color": "#e5e5e0" }
+    },
+    "detail": "low",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "NPC_Mod_FemaleArchaeologist",
+    "seed": 31002,
+    "gender": 0,
+    "ageYears": 34,
+    "muscle": 0.48,
+    "weight": 0.42,
+    "height": 0.54,
+    "african": 0.35,
+    "caucasian": 0.65,
+    "skin": "young_caucasian_female2",
+    "skinTint": "#e3be9b",
+    "eyes": "darkbrown",
+    "eyebrows": "eyebrow003",
+    "eyelashes": "eyelashes02",
+    "hair": "ponytail01",
+    "hairTint": "#261d17",
+    "hairColor": "#261d17",
+    "top": "uniform_camp_shirt",
+    "bottom": "cargo_pants",
+    "shoes": "sneakers",
+    "accessories": ["utility_belt", "watch"],
+    "garmentStyles": {
+      "uniform_camp_shirt": { "pattern": "linen", "color": "#6f7754" },
+      "cargo_pants": { "pattern": "khaki", "color": "#9b896b" },
+      "sneakers": { "pattern": "workwear", "color": "#5c4a3a" }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": true
+  }
+}

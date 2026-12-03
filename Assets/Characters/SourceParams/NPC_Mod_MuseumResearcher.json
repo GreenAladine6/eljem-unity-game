@@ -1,0 +1,37 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "NPC_Mod_MuseumResearcher",
+    "seed": 31004,
+    "gender": 0,
+    "ageYears": 31,
+    "muscle": 0.4,
+    "weight": 0.44,
+    "height": 0.5,
+    "african": 0.35,
+    "caucasian": 0.65,
+    "skin": "young_caucasian_female",
+    "skinTint": "#e2bc9a",
+    "eyes": "brown",
+    "eyebrows": "eyebrow002",
+    "eyelashes": "eyelashes03",
+    "hair": "bob01",
+    "hairTint": "#241b16",
+    "hairColor": "#241b16",
+    "top": "silk_blouse",
+    "bottom": "pencil_skirt_midi",
+    "shoes": "loafers",
+    "accessories": ["fine_pendant", "watch_gold"],
+    "garmentStyles": {
+      "silk_blouse": { "pattern": "solid", "color": "#d8d1c5" },
+      "pencil_skirt_midi": { "pattern": "solid", "color": "#2f3d4c" },
+      "loafers": { "pattern": "patent", "color": "#3d2b22" }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": true
+  }
+}

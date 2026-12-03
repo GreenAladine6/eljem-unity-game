@@ -1,0 +1,38 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "NPC_Rom_MaleCitizen",
+    "seed": 23805,
+    "gender": 1,
+    "ageYears": 41,
+    "muscle": 0.5,
+    "weight": 0.5,
+    "height": 0.56,
+    "african": 0.3,
+    "caucasian": 0.7,
+    "skin": "middleage_caucasian_male",
+    "skinTint": "#deb896",
+    "eyes": "brown",
+    "eyebrows": "eyebrow005",
+    "hair": "short01",
+    "hairTint": "#332820",
+    "hairColor": "#332820",
+    "facialHair": "none",
+    "top": "tunic",
+    "bottom": "loincloth",
+    "shoes": "sandals",
+    "accessories": ["belt", "shoulder_drape"],
+    "garmentStyles": {
+      "tunic": { "pattern": "solid", "color": "#d6ccb8" },
+      "loincloth": { "pattern": "solid", "color": "#bfb29d" },
+      "shoulder_drape": { "pattern": "solid", "color": "#5f6948" },
+      "belt": { "pattern": "leather", "color": "#4f3622" }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": true
+  }
+}

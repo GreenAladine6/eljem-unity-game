@@ -1,0 +1,38 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "NPC_Rom_ElderCitizen",
+    "seed": 23807,
+    "gender": 1,
+    "ageYears": 66,
+    "muscle": 0.38,
+    "weight": 0.52,
+    "height": 0.51,
+    "african": 0.3,
+    "caucasian": 0.7,
+    "skin": "old_caucasian_male",
+    "skinTint": "#dfc0a4",
+    "eyes": "grey",
+    "eyebrows": "eyebrow010",
+    "hair": "short02",
+    "hairTint": "#9e9a95",
+    "hairColor": "#9e9a95",
+    "facialHair": "full_beard",
+    "beardColor": "#a8a49e",
+    "top": "long_tunic",
+    "bottom": "loincloth",
+    "shoes": "sandals",
+    "accessories": ["waist_sash", "shoulder_drape"],
+    "garmentStyles": {
+      "long_tunic": { "pattern": "solid", "color": "#ebe3d3", "color2": "#6b232a" },
+      "waist_sash": { "pattern": "solid", "color": "#6b232a" },
+      "shoulder_drape": { "pattern": "solid", "color": "#6b232a" }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": true
+  }
+}

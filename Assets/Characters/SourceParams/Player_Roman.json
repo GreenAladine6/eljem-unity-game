@@ -1,0 +1,52 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "Player_Roman",
+    "seed": 2026238,
+    "gender": 1,
+    "ageYears": 24,
+    "muscle": 0.58,
+    "weight": 0.45,
+    "height": 0.58,
+    "proportions": 0.7,
+    "african": 0.30,
+    "asian": 0.05,
+    "caucasian": 0.65,
+    "modifiers": {
+      "head/head-oval": 0.35,
+      "head/head-square": 0.25,
+      "nose/nose-greek": 0.25,
+      "mouth/mouth-cupidsbow": 0.15
+    },
+    "skin": "young_caucasian_male2",
+    "skinTint": "#e6c7a8",
+    "eyes": "darkbrown",
+    "eyebrows": "eyebrow004",
+    "eyelashes": "eyelashes01",
+    "hair": "short02",
+    "hairTint": "#2b211a",
+    "hairColor": "#2b211a",
+    "facialHair": "stubble",
+    "beardColor": "#2b211a",
+    "outfit": "none",
+    "top": "tunic",
+    "bottom": "loincloth",
+    "shoes": "sandals",
+    "accessories": ["belt"],
+    "carry": "none",
+    "underwear": true,
+    "garmentStyles": {
+      "tunic": { "pattern": "solid", "color": "#dfd4bd", "color2": "#7c3426" },
+      "loincloth": { "pattern": "solid", "color": "#c9bca4" },
+      "belt": { "pattern": "leather", "color": "#4f321e" }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": true,
+    "teeth": "teeth_base",
+    "tongue": false
+  }
+}

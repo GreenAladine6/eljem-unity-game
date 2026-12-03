@@ -1,0 +1,38 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "NPC_Rom_Merchant",
+    "seed": 23801,
+    "gender": 1,
+    "ageYears": 47,
+    "muscle": 0.48,
+    "weight": 0.65,
+    "height": 0.54,
+    "african": 0.35,
+    "caucasian": 0.65,
+    "skin": "middleage_caucasian_male",
+    "skinTint": "#d9b08c",
+    "eyes": "darkbrown",
+    "eyebrows": "eyebrow007",
+    "hair": "short03",
+    "hairTint": "#2b2420",
+    "hairColor": "#2b2420",
+    "facialHair": "short_beard",
+    "beardColor": "#2b2420",
+    "top": "long_tunic",
+    "bottom": "loincloth",
+    "shoes": "sandals",
+    "accessories": ["waist_sash", "shoulder_drape", "gold_ring"],
+    "garmentStyles": {
+      "long_tunic": { "pattern": "solid", "color": "#e3d6be", "color2": "#752520" },
+      "waist_sash": { "pattern": "solid", "color": "#874b24" },
+      "shoulder_drape": { "pattern": "solid", "color": "#8c3329" }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": true
+  }
+}
