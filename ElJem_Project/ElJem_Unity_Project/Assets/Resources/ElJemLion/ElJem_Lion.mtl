@@ -1,0 +1,35 @@
+newmtl LionCoat
+Kd 0.73 0.50 0.24
+Ka 0.15 0.10 0.05
+Ks 0.08 0.06 0.04
+Ns 12
+
+newmtl LionMane
+Kd 0.38 0.18 0.09
+Ka 0.12 0.05 0.02
+Ks 0.06 0.03 0.02
+Ns 8
+
+newmtl LionMuzzle
+Kd 0.76 0.60 0.42
+Ka 0.15 0.11 0.08
+Ks 0.08 0.06 0.04
+Ns 10
+
+newmtl LionPaw
+Kd 0.34 0.23 0.13
+Ka 0.08 0.05 0.02
+Ks 0.05 0.03 0.02
+Ns 6
+
+newmtl LionDark
+Kd 0.16 0.09 0.05
+Ka 0.04 0.02 0.01
+Ks 0.04 0.03 0.02
+Ns 5
+
+newmtl LionEye
+Kd 0.035 0.025 0.018
+Ka 0.01 0.01 0.01
+Ks 0.2 0.2 0.2
+Ns 32

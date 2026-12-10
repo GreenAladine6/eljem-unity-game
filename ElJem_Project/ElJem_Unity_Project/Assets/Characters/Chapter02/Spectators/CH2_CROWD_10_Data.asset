@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef80790c7bb0a214594343b565d2d7fc, type: 3}
+  m_Name: CH2_CROWD_10_Data
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.CharacterIdentityData
+  characterId: CH2_CROWD_10
+  displayName: Spectator Fabius
+  roleTitle: Countryside Visitor
+  chapter: 2
+  historicalPeriod: 1
+  historicalContextBio: Walked in from the farms outside Thysdrus.
+  characterPrefab: {fileID: 2310226808177356274, guid: 8e0a0551a4a3a6c4bb1682b8f97ecb7b, type: 3}
+  romanSkinMaterial: {fileID: 2100000, guid: 6a0056c1d9023c94d9eee527334e5824, type: 2}
+  modernSkinMaterial: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: 4a4a3bace541951418cb2bb68b7bcd0b, type: 2}
+  idleAnimation: {fileID: 0}
+  walkAnimation: {fileID: 0}
+  talkAnimation: {fileID: 0}
+  workAnimation: {fileID: 0}
+  idleBehavior: 4
+  greetingTrigger: Wave
+  talkingTrigger: Talk
+  ambientActionTrigger: Wave
+  walkSpeed: 1.45

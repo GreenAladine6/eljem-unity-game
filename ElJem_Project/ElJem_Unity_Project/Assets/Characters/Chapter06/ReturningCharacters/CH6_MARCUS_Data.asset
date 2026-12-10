@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef80790c7bb0a214594343b565d2d7fc, type: 3}
+  m_Name: CH6_MARCUS_Data
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.CharacterIdentityData
+  characterId: CH6_MARCUS
+  displayName: Marcus (Memory)
+  roleTitle: Returning Merchant
+  chapter: 6
+  historicalPeriod: 1
+  historicalContextBio: Trade connected Thysdrus to the entire Mediterranean.
+  characterPrefab: {fileID: 6354363054365543961, guid: 98899ff758f429342ab5030a3cf01a49, type: 3}
+  romanSkinMaterial: {fileID: 2100000, guid: b4b39b229ef4fea40bf6926cc60bebd8, type: 2}
+  modernSkinMaterial: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: 4a4a3bace541951418cb2bb68b7bcd0b, type: 2}
+  idleAnimation: {fileID: 0}
+  walkAnimation: {fileID: 0}
+  talkAnimation: {fileID: 0}
+  workAnimation: {fileID: 0}
+  idleBehavior: 0
+  greetingTrigger: Wave
+  talkingTrigger: Talk
+  ambientActionTrigger: Wave
+  walkSpeed: 1.45

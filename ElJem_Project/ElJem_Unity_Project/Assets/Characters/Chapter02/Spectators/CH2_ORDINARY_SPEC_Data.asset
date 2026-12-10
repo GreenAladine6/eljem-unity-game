@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef80790c7bb0a214594343b565d2d7fc, type: 3}
+  m_Name: CH2_ORDINARY_SPEC_Data
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.CharacterIdentityData
+  characterId: CH2_ORDINARY_SPEC
+  displayName: Ordinary Spectator
+  roleTitle: Citizen Spectator
+  chapter: 2
+  historicalPeriod: 1
+  historicalContextBio: We climbed to the upper tiers for a clear view of the arena.
+  characterPrefab: {fileID: 588826980972503959, guid: 3ffe50bb32f2bd94cb9fa7bae11ab585, type: 3}
+  romanSkinMaterial: {fileID: 2100000, guid: bf4fb810aa0500749a04d4cb368ed37e, type: 2}
+  modernSkinMaterial: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: 4a4a3bace541951418cb2bb68b7bcd0b, type: 2}
+  idleAnimation: {fileID: 0}
+  walkAnimation: {fileID: 0}
+  talkAnimation: {fileID: 0}
+  workAnimation: {fileID: 0}
+  idleBehavior: 4
+  greetingTrigger: Wave
+  talkingTrigger: Talk
+  ambientActionTrigger: Wave
+  walkSpeed: 1.45

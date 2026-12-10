@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef80790c7bb0a214594343b565d2d7fc, type: 3}
+  m_Name: CH1_WALKER_Data
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.CharacterIdentityData
+  characterId: CH1_WALKER
+  displayName: Market Stroller
+  roleTitle: Passerby
+  chapter: 1
+  historicalPeriod: 1
+  historicalContextBio: The stalls are busier than ever today.
+  characterPrefab: {fileID: 7888763081278499295, guid: c2ebd264b66011e4587488584a220da5, type: 3}
+  romanSkinMaterial: {fileID: 2100000, guid: 84b25f98d26761e478e86b7e1ff5aba0, type: 2}
+  modernSkinMaterial: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: 4a4a3bace541951418cb2bb68b7bcd0b, type: 2}
+  idleAnimation: {fileID: 0}
+  walkAnimation: {fileID: 0}
+  talkAnimation: {fileID: 0}
+  workAnimation: {fileID: 0}
+  idleBehavior: 4
+  greetingTrigger: Wave
+  talkingTrigger: Talk
+  ambientActionTrigger: LookAround
+  walkSpeed: 1.45

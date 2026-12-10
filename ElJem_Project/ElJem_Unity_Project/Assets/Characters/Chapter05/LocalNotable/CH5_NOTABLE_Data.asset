@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef80790c7bb0a214594343b565d2d7fc, type: 3}
+  m_Name: CH5_NOTABLE_Data
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.CharacterIdentityData
+  characterId: CH5_NOTABLE
+  displayName: Local Notable
+  roleTitle: Civic Notable
+  chapter: 5
+  historicalPeriod: 1
+  historicalContextBio: In 238 CE, the citizens of Thysdrus faced a moment that echoed across the empire.
+  characterPrefab: {fileID: 3505991089209633671, guid: 186554d7d2f4a9e40aee990cc7b2b273, type: 3}
+  romanSkinMaterial: {fileID: 2100000, guid: 38f52bcef6528c440b4c84f8cac657e6, type: 2}
+  modernSkinMaterial: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: 4a4a3bace541951418cb2bb68b7bcd0b, type: 2}
+  idleAnimation: {fileID: 0}
+  walkAnimation: {fileID: 0}
+  talkAnimation: {fileID: 0}
+  workAnimation: {fileID: 0}
+  idleBehavior: 0
+  greetingTrigger: Wave
+  talkingTrigger: Talk
+  ambientActionTrigger: Wave
+  walkSpeed: 1.45

@@ -1,0 +1,39 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "NPC_Mod_MaleArchaeologist",
+    "seed": 31001,
+    "gender": 1,
+    "ageYears": 44,
+    "muscle": 0.52,
+    "weight": 0.5,
+    "height": 0.6,
+    "african": 0.35,
+    "caucasian": 0.65,
+    "skin": "middleage_caucasian_male",
+    "skinTint": "#dfb895",
+    "eyes": "brown",
+    "eyebrows": "eyebrow006",
+    "hair": "short03",
+    "hairTint": "#3a312b",
+    "hairColor": "#3a312b",
+    "facialHair": "short_beard",
+    "beardColor": "#3a312b",
+    "top": "uniform_camp_shirt",
+    "bottom": "cargo_pants",
+    "shoes": "combat_boots",
+    "hat": "fedora01",
+    "accessories": ["utility_belt", "watch"],
+    "garmentStyles": {
+      "uniform_camp_shirt": { "pattern": "khaki", "color": "#b8a37e" },
+      "cargo_pants": { "pattern": "khaki", "color": "#6e624c" },
+      "utility_belt": { "pattern": "leather", "color": "#4b3626" }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": true
+  }
+}

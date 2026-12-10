@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9a92081c0fc1e41b4e7d5db16450fa, type: 3}
+  m_Name: Discovery_Underground
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.HistoricalObjectData
+  objectId: DISCOVERY_UNDERGROUND
+  objectTitle: The Underground Galleries
+  dateEstimate: Part of the surviving amphitheatre fabric
+  archaeologicalDescription: Below the arena, underground passages survive as part of the monument. They connect the performance space to the structure beneath it. The exact arrangement of every lift, gate, and event is not equally certain, so this reconstruction separates surviving fabric from imagined staging.
+  triggersFlashback: 0
+  flashbackTitle: Thysdrus — 238 AD
+  flashbackSubtitle: An imagined scene in the Roman amphitheatre
+  additiveFlashbackSceneName:
+  flashbackSpawnPointName:
+  suggestedSceneDuration: 0
+  useCrouchInspect: 0

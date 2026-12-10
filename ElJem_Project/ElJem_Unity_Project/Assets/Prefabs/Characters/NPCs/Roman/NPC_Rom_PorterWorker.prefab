@@ -1,0 +1,205 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7413655163848843881
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4133872398583067156}
+  - component: {fileID: 3028102478280176682}
+  - component: {fileID: 6589469002429428493}
+  - component: {fileID: 2997595388862695394}
+  m_Layer: 0
+  m_Name: NPC_Rom_PorterWorker
+  m_TagString: NPC
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4133872398583067156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7413655163848843881}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3229599955956623607}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &3028102478280176682
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7413655163848843881}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 1.8
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &6589469002429428493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7413655163848843881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3dc6b2d6c6be04aa55ddc6233a92fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.NPC.NPCBehaviorController
+  identity: {fileID: 0}
+  animator: {fileID: 8805087959198249613}
+  ikController: {fileID: 0}
+  patrolWaypoints: []
+  waypointWaitSeconds: 3.5
+  animatorCullDistance: 42
+  ambientIntervalMin: 7
+  ambientIntervalMax: 14
+--- !u!114 &2997595388862695394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7413655163848843881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 878eaabb6906d714ea48cb1671f77cf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Interaction.NPCInteractable
+  identity: {fileID: 0}
+  dialogue: {fileID: 0}
+  headLookTarget: {fileID: 0}
+--- !u!1001 &3124197904534998812
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4133872398583067156}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_Name
+      value: NPC_Rom_PorterWorker
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4a4a3bace541951418cb2bb68b7bcd0b, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6440407505318000384}
+  m_SourcePrefab: {fileID: 100100000, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+--- !u!1 &2853602801070191181 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+  m_PrefabInstance: {fileID: 3124197904534998812}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6440407505318000384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2853602801070191181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29ef2bff119c703408d3d39876883616, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Player.CharacterIKController
+  enableFootIK: 1
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  footRayStartOffset: 0.25
+  footRayDistance: 0.55
+  footSoleOffset: 0.02
+  maxFootIKWeight: 0.85
+  footBlendSpeed: 10
+  enableLookAtIK: 1
+  lookAtWeight: 0.85
+  bodyLookWeight: 0.25
+  headLookWeight: 0.8
+  eyesLookWeight: 0.9
+  lookBlendSpeed: 6
+--- !u!4 &3229599955956623607 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+  m_PrefabInstance: {fileID: 3124197904534998812}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &8805087959198249613 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 190263bdfccd304498588eafd53f0439, type: 3}
+  m_PrefabInstance: {fileID: 3124197904534998812}
+  m_PrefabAsset: {fileID: 0}

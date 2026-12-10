@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9a92081c0fc1e41b4e7d5db16450fa, type: 3}
+  m_Name: Discovery_CentralArena
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.HistoricalObjectData
+  objectId: DISCOVERY_CENTRAL_ARENA
+  objectTitle: The Central Arena
+  dateEstimate: Third century CE; event is fictionalized
+  archaeologicalDescription: This oval was the amphitheatre's performance space, framed by the seating and linked to the underground galleries. We know the place and architecture; the people and contest in the coming scene are an imagined reconstruction, not a documented event at El Jem.
+  triggersFlashback: 1
+  flashbackTitle: Thysdrus — 238 AD
+  flashbackSubtitle: A fictionalized gladiator-and-lion encounter
+  additiveFlashbackSceneName:
+  flashbackSpawnPointName:
+  suggestedSceneDuration: 0
+  useCrouchInspect: 0

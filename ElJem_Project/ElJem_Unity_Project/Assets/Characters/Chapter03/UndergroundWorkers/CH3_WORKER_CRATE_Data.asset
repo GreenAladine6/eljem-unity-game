@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef80790c7bb0a214594343b565d2d7fc, type: 3}
+  m_Name: CH3_WORKER_CRATE_Data
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.CharacterIdentityData
+  characterId: CH3_WORKER_CRATE
+  displayName: Underground Carrier
+  roleTitle: Supply Worker
+  chapter: 3
+  historicalPeriod: 1
+  historicalContextBio: Carrying timber wedges and oil for the capstan axles.
+  characterPrefab: {fileID: 2213514967496150780, guid: d19869ed0e519dc479526174ef4eadd4, type: 3}
+  romanSkinMaterial: {fileID: 2100000, guid: 5bcab1b86c3225f40a35fac8a06e5ff8, type: 2}
+  modernSkinMaterial: {fileID: 0}
+  animatorController: {fileID: 9100000, guid: 4a4a3bace541951418cb2bb68b7bcd0b, type: 2}
+  idleAnimation: {fileID: 0}
+  walkAnimation: {fileID: 0}
+  talkAnimation: {fileID: 0}
+  workAnimation: {fileID: 0}
+  idleBehavior: 3
+  greetingTrigger: Wave
+  talkingTrigger: Talk
+  ambientActionTrigger: PickUp
+  walkSpeed: 1.45

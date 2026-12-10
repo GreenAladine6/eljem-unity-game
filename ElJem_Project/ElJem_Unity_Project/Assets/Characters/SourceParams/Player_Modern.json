@@ -1,0 +1,53 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "Player_Modern",
+    "seed": 2026238,
+    "gender": 1,
+    "ageYears": 24,
+    "muscle": 0.58,
+    "weight": 0.45,
+    "height": 0.58,
+    "proportions": 0.7,
+    "african": 0.30,
+    "asian": 0.05,
+    "caucasian": 0.65,
+    "modifiers": {
+      "head/head-oval": 0.35,
+      "head/head-square": 0.25,
+      "nose/nose-greek": 0.25,
+      "mouth/mouth-cupidsbow": 0.15
+    },
+    "skin": "young_caucasian_male2",
+    "skinTint": "#e6c7a8",
+    "eyes": "darkbrown",
+    "eyebrows": "eyebrow004",
+    "eyelashes": "eyelashes01",
+    "hair": "short02",
+    "hairTint": "#2b211a",
+    "hairColor": "#2b211a",
+    "facialHair": "stubble",
+    "beardColor": "#2b211a",
+    "outfit": "none",
+    "top": "oversized_tee",
+    "bottom": "baggy_jeans",
+    "shoes": "sneakers",
+    "accessories": ["watch"],
+    "carry": "backpack",
+    "underwear": true,
+    "garmentStyles": {
+      "oversized_tee": { "pattern": "jersey", "color": "#3c544a" },
+      "baggy_jeans": { "pattern": "denim", "color": "#2b425c" },
+      "sneakers": { "pattern": "workwear", "color": "#dbd6cb" },
+      "backpack": { "pattern": "workwear", "color": "#6b543b", "color2": "#3b2f24" }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": true,
+    "teeth": "teeth_base",
+    "tongue": false
+  }
+}

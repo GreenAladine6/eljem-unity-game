@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6a967c9b0754aa78d44084534d6a210, type: 3}
+  m_Name: ElJemCombatAnimations
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Combat.CombatAnimationSet
+  attack: {fileID: 7788443251154972104, guid: 891bfde1b023ef04aa32d278b2952826, type: 3}
+  dodge: {fileID: 6737842619510257898, guid: 9d6b5c782f1e00e49a024a1c7dbcca1f, type: 3}
+  block: {fileID: -5897317540116730326, guid: 32e342cc13d664846a8972f67151be12, type: 3}
+  hit: {fileID: 7256469292647847423, guid: a3501eaf932a0ed4cbc918a502e96244, type: 3}
+  victory: {fileID: -3026851531522478231, guid: 6d2d612ed3498a341a5f7125e823dfb7, type: 3}

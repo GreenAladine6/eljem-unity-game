@@ -1,0 +1,38 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "NPC_Rom_PorterWorker",
+    "seed": 23808,
+    "gender": 1,
+    "ageYears": 31,
+    "muscle": 0.62,
+    "weight": 0.48,
+    "height": 0.54,
+    "african": 0.65,
+    "caucasian": 0.35,
+    "skin": "young_african_male",
+    "skinTint": "#b58562",
+    "eyes": "blackbrown",
+    "eyebrows": "eyebrow006",
+    "hair": "buzz",
+    "hairTint": "#181412",
+    "hairColor": "#181412",
+    "facialHair": "none",
+    "top": "singlet",
+    "bottom": "wrapper_knee",
+    "shoes": "sandals",
+    "accessories": ["waist_sash"],
+    "carry": "straw_tote",
+    "garmentStyles": {
+      "singlet": { "pattern": "rib", "color": "#a89880" },
+      "wrapper_knee": { "pattern": "solid", "color": "#7d6d56" },
+      "waist_sash": { "pattern": "solid", "color": "#5e4630" }
+    },
+    "detail": "low",
+    "rig": "game",
+    "restPose": "T",
+    "animations": false,
+    "faceShapes": false
+  }
+}
