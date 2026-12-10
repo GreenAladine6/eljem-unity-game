@@ -6,25 +6,23 @@ namespace ElJem.Characters.Player
 {
     /// <summary>
     /// Realistic third-person character controller.
-    /// Controls: Arrow keys (or WASD) = Move | R (hold) = Run | J = Jump | P = Pick Up | C = Crouch
+    /// Controls: Arrow keys (or WASD) = Move | Shift/R (hold) = Run | J = Jump | P = Pick Up | C = Crouch
     /// T = Talk (handled by PlayerInteractionController, but movement-lock is wired here)
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class ThirdPersonCharacterController : MonoBehaviour
     {
         [Header("Movement Speeds (m/s)")]
-        [SerializeField] private float walkSpeed    = 1.75f;
-        [SerializeField] private float runSpeed     = 4.6f;
-        [SerializeField] private float crouchSpeed  = 1.25f;
-        [SerializeField] private float acceleration = 9f;
-        [SerializeField] private float deceleration = 11f;
-        [SerializeField] private float turnSmoothTime = 0.14f;
-        [Tooltip("Speed multiplier applied when the character must turn 180° (scales up to 1 as it faces the travel direction).")]
-        [SerializeField, Range(0.1f, 1f)] private float minTurnSpeedFactor = 0.35f;
+        [SerializeField] private float walkSpeed    = 2.2f;
+        [SerializeField] private float runSpeed     = 5.2f;
+        [SerializeField] private float crouchSpeed  = 1.0f;
+        [SerializeField] private float acceleration = 12f;
+        [SerializeField] private float deceleration = 16f;
+        [SerializeField] private float turnSpeed = 720f;
 
         [Header("Movement Reference")]
         [Tooltip("Off: arrows move along world axes. On: movement is relative to the assigned camera rig's yaw.")]
-        [SerializeField] private bool useCameraRelativeMovement = false;
+        [SerializeField] private bool useCameraRelativeMovement = true;
 
         [Header("Jump & Gravity")]
         [SerializeField] private float jumpHeight          = 1.05f;
@@ -32,13 +30,12 @@ namespace ElJem.Characters.Player
         [SerializeField] private float groundedStickForce  = -3.0f;
 
         [Header("Pick-Up Lock")]
-        [SerializeField] private float pickUpLockDuration = 1.4f;   // seconds to lock movement
+        [SerializeField] private float pickUpLockDuration = 1.4f;
 
         [Header("References")]
         [SerializeField] private PlayerAppearanceController appearanceController;
         [SerializeField] private ThirdPersonCameraRig        cameraRig;
 
-        // ── optional InputAction references (assigned via Inspector if using Input Actions asset) ──
         [Header("Input Actions (optional)")]
         [SerializeField] private InputActionReference moveAction;
         [SerializeField] private InputActionReference runAction;
@@ -46,40 +43,39 @@ namespace ElJem.Characters.Player
         [SerializeField] private InputActionReference crouchAction;
         [SerializeField] private InputActionReference pickUpAction;
 
-        // ── private state ──
         private CharacterController _controller;
         private float _currentSpeed;
         private float _verticalVelocity;
-        private float _turnVelocity;
+        private Vector3 _horizontalVelocity;
         private Vector3 _lastMoveDir = Vector3.forward;
-        private float _smoothedTurnAngle;
         private bool  _isCrouching;
         private bool  _movementLocked;
         private bool  _isJumping;
         private bool  _pickUpPending;
+        private bool  _isDodging;
+        private bool  _isBlocking;
+        private float _lastGroundedTime = -10f;
+        private float _jumpBufferedUntil = -10f;
 
         private float _standingHeight;
         private Vector3 _standingCenter;
 
-        // ── animator hashes ──
         private static readonly int SpeedHash      = Animator.StringToHash("Speed");
-        private static readonly int TurnAngleHash  = Animator.StringToHash("TurnAngle");
         private static readonly int IsGroundedHash = Animator.StringToHash("IsGrounded");
-        private static readonly int IsCrouchHash   = Animator.StringToHash("IsCrouching");
         private static readonly int JumpHash       = Animator.StringToHash("Jump");
         private static readonly int PickUpHash     = Animator.StringToHash("PickUp");
 
-        // ── public accessors ──
         public bool IsMovementLocked => _movementLocked;
         public float CurrentSpeed    => _currentSpeed;
+        public Vector3 LastMoveDir   => _lastMoveDir;
 
-        // ─────────────────────────────────────────────────────────────────────
         private void Awake()
         {
             _controller = GetComponent<CharacterController>();
             if (appearanceController == null)
                 appearanceController = GetComponent<PlayerAppearanceController>();
 
+            _lastMoveDir = transform.forward;
             _standingHeight = _controller.height;
             _standingCenter = _controller.center;
         }
@@ -93,102 +89,155 @@ namespace ElJem.Characters.Player
             EnableAction(pickUpAction);
         }
 
+        public void ConfigureCameraRig(ThirdPersonCameraRig rig, bool cameraRelative)
+        {
+            cameraRig = rig;
+            useCameraRelativeMovement = cameraRelative;
+        }
+
+        public void SetBlockingMovement(bool blocking)
+        {
+            _isBlocking = blocking;
+        }
+
+        public Vector3 GetDesiredMoveDirection()
+        {
+            Vector2 moveInput = ReadMoveInput();
+            if (moveInput.sqrMagnitude < 0.01f)
+                return transform.forward;
+            float refYaw = useCameraRelativeMovement && cameraRig != null ? cameraRig.Yaw : 0f;
+            float targetYaw = Mathf.Atan2(moveInput.x, moveInput.y) * Mathf.Rad2Deg + refYaw;
+            return (Quaternion.Euler(0f, targetYaw, 0f) * Vector3.forward).normalized;
+        }
+
+        public void TriggerDodgeDash(Vector3 worldDir, float distance, float duration)
+        {
+            if (_isDodging || _movementLocked)
+                return;
+            StartCoroutine(DodgeDashRoutine(worldDir, distance, duration));
+        }
+
+        private IEnumerator DodgeDashRoutine(Vector3 worldDir, float distance, float duration)
+        {
+            _isDodging = true;
+            worldDir.y = 0f;
+            if (worldDir.sqrMagnitude < 0.001f)
+                worldDir = transform.forward;
+            worldDir.Normalize();
+            transform.rotation = Quaternion.LookRotation(worldDir);
+
+            float speed = distance / Mathf.Max(0.05f, duration);
+            _horizontalVelocity = worldDir * speed;
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                if (_controller.isGrounded && _verticalVelocity < 0f)
+                    _verticalVelocity = groundedStickForce;
+                _verticalVelocity += gravity * Time.deltaTime;
+
+                Vector3 motion = worldDir * (speed * Time.deltaTime);
+                motion.y = _verticalVelocity * Time.deltaTime;
+                _controller.Move(motion);
+                yield return null;
+            }
+            _horizontalVelocity = worldDir * Mathf.Min(runSpeed * 0.45f, speed * 0.18f);
+            _isDodging = false;
+        }
+
         private void Update()
         {
-            // ── Crouch toggle (C) ──
+            if (_movementLocked || _isDodging)
+            {
+                if (!_isDodging)
+                    _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, Vector3.zero, deceleration * Time.deltaTime);
+                _currentSpeed = _horizontalVelocity.magnitude;
+                if (!_isDodging)
+                    ApplyGravityAndMove();
+                UpdateAnimatorParameters();
+                return;
+            }
+
             if (ReadCrouchPressed())
                 ToggleCrouch();
 
-            // ── Pick Up (P) ──
-            if (!_pickUpPending && ReadPickUpPressed() && !_movementLocked)
+            if (!_pickUpPending && ReadPickUpPressed())
             {
                 StartCoroutine(PickUpRoutine());
                 return;
             }
 
-            if (_movementLocked)
+            if (_controller.isGrounded)
+                _lastGroundedTime = Time.time;
+
+            if (ReadJumpPressed())
+                _jumpBufferedUntil = Time.time + 0.16f;
+
+            bool canJump = _controller.isGrounded || Time.time - _lastGroundedTime < 0.12f;
+            if (_jumpBufferedUntil >= Time.time && canJump && !_isJumping)
             {
-                _currentSpeed = Mathf.MoveTowards(_currentSpeed, 0f, deceleration * Time.deltaTime);
-                ApplyGravityAndMove(Vector3.zero);
-                UpdateAnimatorParameters(0f);
-                return;
+                _jumpBufferedUntil = -10f;
+                StartCoroutine(JumpRoutine());
             }
 
-            // ── Jump (J) ──
-            if (ReadJumpPressed() && _controller.isGrounded && !_isJumping)
-                StartCoroutine(JumpRoutine());
-
-            // ── Locomotion ──
             Vector2 moveInput  = ReadMoveInput();
             bool    runHeld    = ReadRunInput();
             float   inputMag   = Mathf.Clamp01(moveInput.magnitude);
             bool    hasInput   = inputMag > 0.05f;
 
-            float   turnDelta = 0f;
-            float   alignment = 1f;
-
             if (hasInput)
             {
-                // World-relative by default; camera-relative only when explicitly enabled and a rig is assigned.
                 float refYaw = useCameraRelativeMovement && cameraRig != null ? cameraRig.Yaw : 0f;
                 float targetYaw = Mathf.Atan2(moveInput.x, moveInput.y) * Mathf.Rad2Deg + refYaw;
-                float currentYaw = transform.eulerAngles.y;
-                turnDelta = Mathf.DeltaAngle(currentYaw, targetYaw);
-
-                float smoothYaw = Mathf.SmoothDampAngle(currentYaw, targetYaw, ref _turnVelocity, turnSmoothTime);
-                transform.rotation = Quaternion.Euler(0f, smoothYaw, 0f);
-
-                // Travel along the requested direction; slow down while the body is still turning toward it.
-                _lastMoveDir = Quaternion.Euler(0f, targetYaw, 0f) * Vector3.forward;
-                alignment = Mathf.Lerp(minTurnSpeedFactor, 1f, 1f - Mathf.Abs(turnDelta) / 180f);
+                Vector3 desiredDirection = Quaternion.Euler(0f, targetYaw, 0f) * Vector3.forward;
+                float maxTurnRadians = turnSpeed * Mathf.Deg2Rad * Time.deltaTime;
+                _lastMoveDir = Vector3.RotateTowards(_lastMoveDir, desiredDirection, maxTurnRadians, 0f).normalized;
+                transform.rotation = Quaternion.LookRotation(_lastMoveDir, Vector3.up);
             }
 
-            float targetMax;
-            if (_isCrouching)
-                targetMax = crouchSpeed;
-            else if (runHeld && hasInput)
-                targetMax = runSpeed;
-            else
-                targetMax = walkSpeed;
+            float targetMax = _isBlocking || _isCrouching ? crouchSpeed : runHeld ? runSpeed : walkSpeed;
+            Vector3 targetVelocity = hasInput ? _lastMoveDir * (inputMag * targetMax) : Vector3.zero;
+            bool changingDirection = hasInput && _horizontalVelocity.sqrMagnitude > 0.05f
+                && Vector3.Dot(_horizontalVelocity.normalized, targetVelocity.normalized) < 0.25f;
+            float accelRate = hasInput
+                ? (changingDirection ? acceleration * 1.8f : acceleration)
+                : deceleration;
+            if (!_controller.isGrounded)
+                accelRate *= 0.4f;
 
-            float targetSpeed = hasInput ? inputMag * targetMax * alignment : 0f;
-            float accelRate   = targetSpeed > _currentSpeed ? acceleration : deceleration;
-            _currentSpeed     = Mathf.MoveTowards(_currentSpeed, targetSpeed, accelRate * Time.deltaTime);
+            _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, targetVelocity, accelRate * Time.deltaTime);
+            _currentSpeed = _horizontalVelocity.magnitude;
 
-            // Keep gliding along the last direction while decelerating so the stop is smooth.
-            Vector3 moveDir = _currentSpeed > 0.001f ? _lastMoveDir : Vector3.zero;
-
-            ApplyGravityAndMove(moveDir);
-            UpdateAnimatorParameters(turnDelta);
+            ApplyGravityAndMove();
+            UpdateAnimatorParameters();
         }
 
-        // ── Physics ──────────────────────────────────────────────────────────
-        private void ApplyGravityAndMove(Vector3 horizontalDir)
+        private void ApplyGravityAndMove()
         {
             if (_controller.isGrounded && _verticalVelocity < 0f)
                 _verticalVelocity = groundedStickForce;
 
+            if (_controller.isGrounded)
+                _lastGroundedTime = Time.time;
+
             _verticalVelocity += gravity * Time.deltaTime;
 
-            Vector3 motion = horizontalDir * (_currentSpeed * Time.deltaTime);
+            Vector3 motion = _horizontalVelocity * Time.deltaTime;
             motion.y = _verticalVelocity * Time.deltaTime;
             _controller.Move(motion);
         }
 
-        // ── Jump coroutine ────────────────────────────────────────────────────
         private IEnumerator JumpRoutine()
         {
             _isJumping = true;
             _verticalVelocity = Mathf.Sqrt(-2f * gravity * jumpHeight);
             TriggerAnim(JumpHash);
 
-            // Wait until grounded again (with a tiny initial delay so isGrounded doesn't fire immediately)
             yield return new WaitForSeconds(0.15f);
             yield return new WaitUntil(() => _controller.isGrounded);
             _isJumping = false;
         }
 
-        // ── Pick-Up coroutine ─────────────────────────────────────────────────
         private IEnumerator PickUpRoutine()
         {
             _pickUpPending = true;
@@ -199,19 +248,13 @@ namespace ElJem.Characters.Player
             _pickUpPending = false;
         }
 
-        // ── Animator ──────────────────────────────────────────────────────────
-        private void UpdateAnimatorParameters(float turnDelta)
+        private void UpdateAnimatorParameters()
         {
             Animator anim = appearanceController != null ? appearanceController.ActiveAnimator : null;
             if (anim == null) return;
 
-            _smoothedTurnAngle = Mathf.Lerp(
-                _smoothedTurnAngle,
-                Mathf.Clamp(turnDelta / 90f, -1f, 1f),
-                Time.deltaTime * 10f);
-
-            anim.SetFloat(SpeedHash,      _currentSpeed);
-            anim.SetBool(IsGroundedHash,  _controller.isGrounded);
+            anim.SetFloat(SpeedHash, _currentSpeed, 0.12f, Time.deltaTime);
+            anim.SetBool(IsGroundedHash, _controller.isGrounded);
         }
 
         private void TriggerAnim(int hash)
@@ -220,7 +263,6 @@ namespace ElJem.Characters.Player
             if (anim != null) anim.SetTrigger(hash);
         }
 
-        // ── Public API ────────────────────────────────────────────────────────
         public void SetMovementLocked(bool locked)
         {
             _movementLocked = locked;
@@ -284,15 +326,20 @@ namespace ElJem.Characters.Player
             bool prevEnabled = _controller.enabled;
             _controller.enabled = false;
             transform.SetPositionAndRotation(position, rotation);
+            _lastMoveDir = rotation * Vector3.forward;
             _verticalVelocity = 0f;
             _currentSpeed = 0f;
+            _horizontalVelocity = Vector3.zero;
             _controller.enabled = prevEnabled;
+            Physics.SyncTransforms();
         }
 
-        // ── Input Readers ─────────────────────────────────────────────────────
         private Vector2 ReadMoveInput()
         {
-            if (moveAction?.action != null)
+            // An assigned action that is disabled or unbound must not silence the
+            // keyboard fallback. This also makes the controller resilient when a
+            // scene is opened without its PlayerInput component enabled.
+            if (moveAction?.action != null && moveAction.action.enabled)
                 return moveAction.action.ReadValue<Vector2>();
 
             Keyboard kb = Keyboard.current;
@@ -306,28 +353,28 @@ namespace ElJem.Characters.Player
 
         private bool ReadRunInput()
         {
-            if (runAction?.action != null)
+            if (runAction?.action != null && runAction.action.enabled)
                 return runAction.action.IsPressed();
-            return Keyboard.current != null && Keyboard.current.rKey.isPressed;
+            return Keyboard.current != null && (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rKey.isPressed);
         }
 
         private bool ReadJumpPressed()
         {
-            if (jumpAction?.action != null)
+            if (jumpAction?.action != null && jumpAction.action.enabled)
                 return jumpAction.action.WasPressedThisFrame();
             return Keyboard.current != null && Keyboard.current.jKey.wasPressedThisFrame;
         }
 
         private bool ReadCrouchPressed()
         {
-            if (crouchAction?.action != null)
+            if (crouchAction?.action != null && crouchAction.action.enabled)
                 return crouchAction.action.WasPressedThisFrame();
             return Keyboard.current != null && Keyboard.current.leftCtrlKey.wasPressedThisFrame;
         }
 
         private bool ReadPickUpPressed()
         {
-            if (pickUpAction?.action != null)
+            if (pickUpAction?.action != null && pickUpAction.action.enabled)
                 return pickUpAction.action.WasPressedThisFrame();
             return Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame;
         }

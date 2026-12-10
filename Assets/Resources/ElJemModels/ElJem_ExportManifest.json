@@ -1,0 +1,78 @@
+{
+  "sourceSha256": "6f6c2e25a9f55d849854161ce8ca854fdd909e36dc53a623df0c4320ed53557b",
+  "exports": [
+    {
+      "name": "Roman_ElJem",
+      "sourceObjects": 2476,
+      "groups": {
+        "Exterior": 2304,
+        "Arena": 2,
+        "Cavea": 8,
+        "Stairs": 59,
+        "Galleries": 38,
+        "Underground": 65
+      },
+      "trianglesBefore": 1471776,
+      "trianglesExported": 1408348,
+      "anchorsBlenderMetres": {
+        "Arena": [
+          8,
+          -8,
+          0.0
+        ],
+        "Galleries": [
+          43,
+          1,
+          0.0
+        ],
+        "Underground": [
+          -9,
+          0.15,
+          -4.0
+        ]
+      }
+    },
+    {
+      "name": "PresentDay_ElJem",
+      "sourceObjects": 205,
+      "groups": {
+        "Exterior": 119,
+        "Cavea": 13,
+        "Stairs": 5,
+        "Arena": 10,
+        "Galleries": 21,
+        "Underground": 23,
+        "Studies": 14
+      },
+      "trianglesBefore": 46552,
+      "trianglesExported": 46524,
+      "anchorsBlenderMetres": {
+        "Arena": [
+          6,
+          -5,
+          0.0
+        ],
+        "Galleries": [
+          -16.183,
+          -35.1212,
+          0.0
+        ],
+        "Underground": [
+          -5.33,
+          1.22,
+          -4.0
+        ],
+        "Stair_Study": [
+          117.7,
+          -8,
+          -4.0
+        ],
+        "Vault_Study": [
+          120.45,
+          8,
+          -4.0
+        ]
+      }
+    }
+  ]
+}

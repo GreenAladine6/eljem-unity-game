@@ -1,0 +1,240 @@
+{
+  "textureWidth": 256,
+  "sourceColorsLinear": [
+    {
+      "name": "Untinted stone",
+      "slot": 0,
+      "rgb": [
+        0.64,
+        0.55,
+        0.43
+      ]
+    },
+    {
+      "name": "P12_Architectural_Order",
+      "slot": 1,
+      "rgb": [
+        0.8600000143051147,
+        0.7799999713897705,
+        0.6600000262260437
+      ]
+    },
+    {
+      "name": "P12_Masonry_Stone",
+      "slot": 2,
+      "rgb": [
+        0.800000011920929,
+        0.699999988079071,
+        0.5199999809265137
+      ]
+    },
+    {
+      "name": "Hypogeum | Arena sand and deck",
+      "slot": 3,
+      "rgb": [
+        0.6600000262260437,
+        0.5199999809265137,
+        0.36000001430511475
+      ]
+    },
+    {
+      "name": "Hypogeum | Sandstone paving",
+      "slot": 4,
+      "rgb": [
+        0.4699999988079071,
+        0.3799999952316284,
+        0.2800000011920929
+      ]
+    },
+    {
+      "name": "Hypogeum | Sandstone retaining masonry",
+      "slot": 5,
+      "rgb": [
+        0.5799999833106995,
+        0.4300000071525574,
+        0.28999999165534973
+      ]
+    },
+    {
+      "name": "Hypogeum | Dressed vault sandstone",
+      "slot": 6,
+      "rgb": [
+        0.6800000071525574,
+        0.5199999809265137,
+        0.3499999940395355
+      ]
+    },
+    {
+      "name": "Hypogeum | Timber hatch boards",
+      "slot": 7,
+      "rgb": [
+        0.3199999928474426,
+        0.18000000715255737,
+        0.08500000089406967
+      ]
+    },
+    {
+      "name": "Hypogeum | Timber joints",
+      "slot": 8,
+      "rgb": [
+        0.1899999976158142,
+        0.09600000083446503,
+        0.04500000178813934
+      ]
+    },
+    {
+      "name": "Present day | Surviving sandstone envelope",
+      "slot": 9,
+      "rgb": [
+        0.63,
+        0.51,
+        0.36
+      ]
+    },
+    {
+      "name": "Present day | Southeast arch and tooling",
+      "slot": 10,
+      "rgb": [
+        0.7,
+        0.63,
+        0.5
+      ]
+    },
+    {
+      "name": "Present day | Southeast weathered sandstone",
+      "slot": 11,
+      "rgb": [
+        0.53,
+        0.39,
+        0.26
+      ]
+    },
+    {
+      "name": "Present day | Southeast projecting courses",
+      "slot": 12,
+      "rgb": [
+        0.75,
+        0.65,
+        0.49
+      ]
+    },
+    {
+      "name": "Present day | Reassembled cavea and modern access",
+      "slot": 13,
+      "rgb": [
+        0.57,
+        0.53,
+        0.45
+      ]
+    },
+    {
+      "name": "Present day | Cavea landing substructure | repair phase unresolved",
+      "slot": 14,
+      "rgb": [
+        0.44,
+        0.41,
+        0.35
+      ]
+    },
+    {
+      "name": "Present day | Exposed masonry with unresolved fabric",
+      "slot": 15,
+      "rgb": [
+        0.58,
+        0.46,
+        0.33
+      ]
+    },
+    {
+      "name": "Present day | Arena edge and podium envelope",
+      "slot": 16,
+      "rgb": [
+        0.69,
+        0.59,
+        0.44
+      ]
+    },
+    {
+      "name": "Present day | Arena sand",
+      "slot": 17,
+      "rgb": [
+        0.63,
+        0.46,
+        0.27
+      ]
+    },
+    {
+      "name": "Present day | Interior support remnants",
+      "slot": 18,
+      "rgb": [
+        0.4,
+        0.36,
+        0.3
+      ]
+    },
+    {
+      "name": "Present day | Interior exposed sandstone",
+      "slot": 19,
+      "rgb": [
+        0.61,
+        0.49,
+        0.35
+      ]
+    },
+    {
+      "name": "Present day | Gallery walking surface",
+      "slot": 20,
+      "rgb": [
+        0.48,
+        0.41,
+        0.32
+      ]
+    },
+    {
+      "name": "Present day | Underground walking surface",
+      "slot": 21,
+      "rgb": [
+        0.36,
+        0.3,
+        0.23
+      ]
+    },
+    {
+      "name": "Present day | Underground standing sandstone",
+      "slot": 22,
+      "rgb": [
+        0.53,
+        0.42,
+        0.3
+      ]
+    },
+    {
+      "name": "Present day | Underground cut stone and voussoirs",
+      "slot": 23,
+      "rgb": [
+        0.64,
+        0.52,
+        0.37
+      ]
+    },
+    {
+      "name": "Present day | Underground rubble vaulting",
+      "slot": 24,
+      "rgb": [
+        0.43,
+        0.36,
+        0.28
+      ]
+    },
+    {
+      "name": "Present day | Underground modern protection",
+      "slot": 25,
+      "rgb": [
+        0.53,
+        0.53,
+        0.46
+      ]
+    }
+  ],
+  "source": "Present-day stone tone variation authored for the Unity palette; Roman source colors retained."
+}

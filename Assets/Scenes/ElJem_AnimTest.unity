@@ -781,12 +781,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cca95a56356cb0b4081358fcb2204128, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Player.ThirdPersonCharacterController
-  walkSpeed: 1.75
-  runSpeed: 4.6
+  walkSpeed: 2
+  runSpeed: 5.2
   crouchSpeed: 1.25
-  acceleration: 9
-  deceleration: 11
-  turnSmoothTime: 0.14
+  acceleration: 24
+  deceleration: 28
+  turnSpeed: 1080
   jumpHeight: 1.05
   gravity: -19.6
   groundedStickForce: -3

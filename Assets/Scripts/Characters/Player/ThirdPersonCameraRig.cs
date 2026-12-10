@@ -4,25 +4,25 @@ using UnityEngine.InputSystem;
 namespace ElJem.Characters.Player
 {
     /// <summary>
-    /// Smooth third-person orbit camera with Assassin's Creed-style shoulder offset,
-    /// wall collision sphere-cast, and automatic framing during dialogue/inspection.
+    /// Smooth third-person orbit camera with shoulder offset, wall collision sphere-cast,
+    /// menu idle orbit, hit screenshake, and automatic framing during dialogue/inspection.
     /// </summary>
     public class ThirdPersonCameraRig : MonoBehaviour
     {
         [Header("Target")]
         [SerializeField] private Transform target;
-        [SerializeField] private Vector3 pivotOffset = new Vector3(0.32f, 1.48f, 0f);
+        [SerializeField] private Vector3 pivotOffset = new Vector3(0.48f, 1.52f, 0f);
 
         [Header("Orbit & Distance")]
-        [SerializeField] private float defaultDistance = 3.2f;
+        [SerializeField] private float defaultDistance = 3.55f;
         [SerializeField] private float dialogueDistance = 2.35f;
         [SerializeField] private float minDistance = 0.75f;
-        [SerializeField] private float mouseSensitivity = 0.14f;
+        [SerializeField] private float mouseSensitivity = 0.24f;
         [SerializeField] private float gamepadSensitivity = 135f;
         [SerializeField] private float minPitch = -28f;
         [SerializeField] private float maxPitch = 62f;
-        [SerializeField] private float rotationSmoothTime = 0.06f;
-        [SerializeField] private float positionSmoothSpeed = 14f;
+        [SerializeField] private float rotationSmoothTime = 0.065f;
+        [SerializeField] private float positionSmoothSpeed = 20f;
 
         [Header("Collision")]
         [SerializeField] private LayerMask collisionMask = ~0;
@@ -40,6 +40,11 @@ namespace ElJem.Characters.Player
         private float _currentDistance;
         private bool _dialogueFraming;
         private bool _inputLocked;
+        private bool _menuOrbit;
+
+        private float _shakeAmplitude;
+        private float _shakeDuration;
+        private float _shakeTimer;
 
         public float Yaw => _currentYaw;
 
@@ -55,18 +60,42 @@ namespace ElJem.Characters.Player
             if (lookAction != null && lookAction.action != null)
                 lookAction.action.Enable();
 
-            SetCursorLocked(true);
+            // Cursor ownership follows the flow's input lock. The title screen sets this
+            // before Start; locking unconditionally here steals the cursor from menu UI.
+            SetCursorLocked(!_inputLocked);
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+                return;
+            }
+
+            SetCursorLocked(!_inputLocked);
         }
 
         public void SetTarget(Transform newTarget)
         {
             target = newTarget;
+            if (target != null)
+            {
+                _yaw = target.eulerAngles.y;
+                _currentYaw = _yaw;
+            }
         }
 
         public void SetInputLocked(bool locked)
         {
             _inputLocked = locked;
             SetCursorLocked(!locked);
+        }
+
+        public void SetMenuOrbit(bool enabled)
+        {
+            _menuOrbit = enabled;
         }
 
         public void SetDialogueFraming(bool enabled)
@@ -80,12 +109,24 @@ namespace ElJem.Characters.Player
             Cursor.visible = !locked;
         }
 
+        public void TriggerShake(float amplitude, float duration)
+        {
+            _shakeAmplitude = Mathf.Max(_shakeAmplitude, amplitude);
+            _shakeDuration = Mathf.Max(0.05f, duration);
+            _shakeTimer = _shakeDuration;
+        }
+
         private void LateUpdate()
         {
             if (target == null)
                 return;
 
-            if (!_inputLocked)
+            if (_menuOrbit)
+            {
+                _yaw += 5.5f * Time.unscaledDeltaTime;
+                _pitch = 16f;
+            }
+            else if (!_inputLocked)
             {
                 Vector2 lookDelta = ReadLookInput();
                 _yaw += lookDelta.x;
@@ -99,20 +140,29 @@ namespace ElJem.Characters.Player
             Quaternion rot = Quaternion.Euler(_currentPitch, _currentYaw, 0f);
             Vector3 pivotWorld = target.position + rot * new Vector3(pivotOffset.x, 0f, 0f) + Vector3.up * pivotOffset.y;
 
-            float targetDist = _dialogueFraming ? dialogueDistance : defaultDistance;
+            float targetDist = _menuOrbit ? 6.2f : (_dialogueFraming ? dialogueDistance : defaultDistance);
             Vector3 desiredDir = -(rot * Vector3.forward);
 
             if (Physics.SphereCast(pivotWorld, collisionRadius, desiredDir, out RaycastHit hit, targetDist, collisionMask, QueryTriggerInteraction.Ignore))
             {
-                // Ignore the player collider itself if hit
                 if (hit.transform != target && !hit.transform.IsChildOf(target))
                     targetDist = Mathf.Clamp(hit.distance - 0.08f, minDistance, targetDist);
             }
 
-            _currentDistance = Mathf.Lerp(_currentDistance, targetDist, Time.deltaTime * positionSmoothSpeed);
+            _currentDistance = Mathf.Lerp(_currentDistance, targetDist, Time.unscaledDeltaTime * positionSmoothSpeed);
             Vector3 desiredPos = pivotWorld + desiredDir * _currentDistance;
 
-            transform.position = Vector3.Lerp(transform.position, desiredPos, Time.deltaTime * positionSmoothSpeed);
+            if (_shakeTimer > 0f)
+            {
+                _shakeTimer -= Time.unscaledDeltaTime;
+                float fade = Mathf.Clamp01(_shakeTimer / _shakeDuration);
+                Vector3 shakeOffset = Random.insideUnitSphere * (_shakeAmplitude * fade);
+                desiredPos += shakeOffset;
+                if (_shakeTimer <= 0f)
+                    _shakeAmplitude = 0f;
+            }
+
+            transform.position = Vector3.Lerp(transform.position, desiredPos, Time.unscaledDeltaTime * positionSmoothSpeed);
             transform.LookAt(pivotWorld);
         }
 
@@ -122,7 +172,10 @@ namespace ElJem.Characters.Player
             {
                 Vector2 val = lookAction.action.ReadValue<Vector2>();
                 bool isMouse = lookAction.action.activeControl?.device is Mouse || lookAction.action.activeControl?.device is Pointer;
-                return isMouse ? val * mouseSensitivity : val * gamepadSensitivity * Time.deltaTime;
+                if (isMouse)
+                    return val * mouseSensitivity;
+                if (lookAction.action.enabled)
+                    return val * gamepadSensitivity * Time.deltaTime;
             }
 
             if (Mouse.current != null)

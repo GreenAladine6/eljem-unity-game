@@ -1,0 +1,14 @@
+Present-day El Jem photo textures
+
+The photographs below provide the present-day model's surface colors. Exterior, cavea, gallery, stair and underground photos are projected from a shared camera-aligned mapping across each architectural group; the arena floor and surrounding earth use cropped, mirrored-repeat photo textures. No generated stone colors are used in the monument's photo-projected areas.
+
+Reference_2016 — “Anfiteatro, El Jem, Túnez, 2016-09-04, DD 09” — Diego Delso — 2016 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Anfiteatro,_El_Jem,_T%C3%BAnez,_2016-09-04,_DD_09.jpg (original context/reference asset)
+
+Exterior_2023 — “Amphitheatre of El Jem, Tunisia in January 2023” — Ridiculopathy — 2023 — CC0 — https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem,_Tunisia_in_January_2023.jpg
+Cavea_2018 — “Amphitheater of El Jem - interior view” — Brunodias.photography — 2018 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Amphitheater_of_El_Jem_-_interior_view.jpg
+Galleries_2024 — “Amphithéâtre d'El Jem 2024 09” — Ivan25 — 2024 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%27El_Jem_2024_09.jpg
+Vomitorium_2024 — “Amphithéâtre d'El Jem 2024 14” — Ivan25 — 2024 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%27El_Jem_2024_14.jpg
+Hypogeum_2016 — “Anfiteatro, El Jem, Túnez, 2016-09-04, DD 35-37 HDR” — Diego Delso — 2016 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Anfiteatro,_El_Jem,_T%C3%BAnez,_2016-09-04,_DD_35-37_HDR.jpg
+Arena_2015 — “El Jem Amphitheatre Arena” — Frank Saptel — 2015 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:El_Jem_Amphitheatre_Arena.jpg
+
+Attribution: provide photographer, source link and license with redistributed builds/assets. CC BY-SA photographs and derivatives remain under CC BY-SA 4.0. CC BY 2.0 arena derivative remains under CC BY 2.0. Exterior 2023 photograph is CC0.

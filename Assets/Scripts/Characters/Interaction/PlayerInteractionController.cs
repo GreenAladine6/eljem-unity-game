@@ -5,6 +5,7 @@ using ElJem.Characters.Dialogue;
 using ElJem.Characters.NPC;
 using ElJem.Characters.Player;
 using ElJem.Characters.Timeline;
+using ElJem;
 
 namespace ElJem.Characters.Interaction
 {
@@ -50,6 +51,7 @@ namespace ElJem.Characters.Interaction
         private bool _isTalking;        // T-based talk
         private NPCBehaviorController _talkingNpc;
         private CircularNPCWalker _talkingWalker;
+        private ElJemGameplayHud _gameplayHud;
 
         // ── animator hashes ──
         private static readonly int TalkHash    = Animator.StringToHash("Talk");
@@ -61,8 +63,15 @@ namespace ElJem.Characters.Interaction
         public Transform HeadLookPoint => headLookPoint != null ? headLookPoint : transform;
 
         // ─────────────────────────────────────────────────────────────────────
+        public void ConfigureReferences(ThirdPersonCharacterController ctrl, ThirdPersonCameraRig rig)
+        {
+            playerController = ctrl;
+            cameraRig = rig;
+        }
+
         private void Awake()
         {
+            _gameplayHud = FindFirstObjectByType<ElJemGameplayHud>();
             if (playerController == null)
                 playerController = GetComponent<ThirdPersonCharacterController>();
 
@@ -88,6 +97,13 @@ namespace ElJem.Characters.Interaction
                 HistoricalTimelineManager.Instance.IsTransitioning)
             {
                 DialogueUIController.EnsureExists().SetPrompt(null);
+                _gameplayHud?.SetInteractionPrompt(null);
+                return;
+            }
+
+            if (playerController != null && playerController.IsMovementLocked && !_isTalking && !_isInteracting)
+            {
+                _gameplayHud?.SetInteractionPrompt(null);
                 return;
             }
 
@@ -106,6 +122,7 @@ namespace ElJem.Characters.Interaction
             {
                 if (!_isTalking)
                     DialogueUIController.EnsureExists().SetPrompt(null);
+                _gameplayHud?.SetInteractionPrompt(null);
                 return;
             }
 
@@ -246,11 +263,13 @@ namespace ElJem.Characters.Interaction
             {
                 ui.SetPrompt($"[E] {_currentTarget.InteractionPrompt}");
                 playerController?.SetLookTarget(_currentTarget.LookTarget);
+                _gameplayHud?.SetInteractionPrompt($"[E] {_currentTarget.InteractionPrompt}");
             }
             else
             {
                 ui.SetPrompt(null);
                 playerController?.ClearLookTarget();
+                _gameplayHud?.SetInteractionPrompt(null);
             }
         }
 

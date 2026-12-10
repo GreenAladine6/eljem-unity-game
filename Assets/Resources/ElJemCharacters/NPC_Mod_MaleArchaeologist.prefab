@@ -1,0 +1,205 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7016506381850726329
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7243526677714224818}
+  - component: {fileID: 3341740465249102285}
+  - component: {fileID: 2810938332924291713}
+  - component: {fileID: 8956953868123264659}
+  m_Layer: 0
+  m_Name: NPC_Mod_MaleArchaeologist
+  m_TagString: NPC
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7243526677714224818
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7016506381850726329}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5854219816398505046}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &3341740465249102285
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7016506381850726329}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 1.8
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &2810938332924291713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7016506381850726329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e3dc6b2d6c6be04aa55ddc6233a92fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.NPC.NPCBehaviorController
+  identity: {fileID: 0}
+  animator: {fileID: 567015068898795052}
+  ikController: {fileID: 0}
+  patrolWaypoints: []
+  waypointWaitSeconds: 3.5
+  animatorCullDistance: 42
+  ambientIntervalMin: 7
+  ambientIntervalMax: 14
+--- !u!114 &8956953868123264659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7016506381850726329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 878eaabb6906d714ea48cb1671f77cf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Interaction.NPCInteractable
+  identity: {fileID: 0}
+  dialogue: {fileID: 0}
+  headLookTarget: {fileID: 0}
+--- !u!1001 &6247869935557616573
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7243526677714224818}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_Name
+      value: NPC_Mod_MaleArchaeologist
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4a4a3bace541951418cb2bb68b7bcd0b, type: 2}
+    - target: {fileID: 5866666021909216657, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4985601723545305990}
+  m_SourcePrefab: {fileID: 100100000, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+--- !u!95 &567015068898795052 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+  m_PrefabInstance: {fileID: 6247869935557616573}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5854219816398505046 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+  m_PrefabInstance: {fileID: 6247869935557616573}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6518271390759263980 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: aad91eeb123672f4f9bb985f04aa4ae0, type: 3}
+  m_PrefabInstance: {fileID: 6247869935557616573}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4985601723545305990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6518271390759263980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29ef2bff119c703408d3d39876883616, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Player.CharacterIKController
+  enableFootIK: 1
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  footRayStartOffset: 0.25
+  footRayDistance: 0.55
+  footSoleOffset: 0.02
+  maxFootIKWeight: 0.85
+  footBlendSpeed: 10
+  enableLookAtIK: 1
+  lookAtWeight: 0.85
+  bodyLookWeight: 0.25
+  headLookWeight: 0.8
+  eyesLookWeight: 0.9
+  lookBlendSpeed: 6
