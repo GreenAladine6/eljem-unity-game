@@ -1,0 +1,68 @@
+EL JEM — PHASE 12.3 PRESENT-DAY DOCUMENTATION AND RECONSTRUCTION
+Generated: 2026-11-12 (Africa/Tunis)
+
+1. INPUT, BACKUP, AND OUTPUT
+Input opened: C:\Users\doura\Documents\ElJem_Project\ElJem_Phase12_Recovery.blend
+Pre-phase backup: C:\Users\doura\Documents\ElJem_Project\ElJem_Phase12_Recovery_backup_pre12_3.blend
+Backup was made before edits and is byte-identical to the input (both 599,966 bytes; SHA-256 56A5FE8A5E0874081446EB3A076510A285E618B9CF678C56B6164197666C1C21). The recovery input was not modified.
+Output reopened successfully in Blender 5.2.3 LTS: C:\Users\doura\Documents\ElJem_Project\ElJem_Phase12_3_Present_Day_Reference.blend
+Metric units and scale 1.0 preserved. New collection hierarchy: 30_DUAL_STATE_RECONSTRUCTION with 30_01_SHARED_REFERENCE through 30_06_UNKNOWN_FEATURES as requested.
+Output contains 887 scene objects, 78 collections, 834 mesh objects, 15 empties. Existing mesh-object count is unchanged at 834. No architectural mesh was created, deleted, or regenerated.
+
+2. EVIDENCE REVIEW
+Hédi Slim, “Les amphithéâtres d’El-Jem,” CRAI 130.3 (1986), pp. 440–469, is the strongest located restoration/architectural source. Slim states that the restoration dossier used plans, sections and measured surveys prepared by J.-C. Golvin and the team. Fig. 2 (p.444) maps consolidation/restoration work. The text (pp.444–445) describes ground-level facade-pier restoration, including rebuilding almost-lost masses by the north breach over several courses. This documents a restoration history and broad location; the published plan has not been rectified to this project’s axes and does not establish present stone-by-stone boundaries.
+Slim (pp.445–448) records major interior work: consolidation/reconstruction of vaults, restoration/replacement of stairs and a reconstituted seating/cavea sector between bays 48–54. These are modern interventions that must be separated from surviving Roman fabric in any present-day model.
+INP’s 12 February 2024 project update documents work across multiple wings, repairs to fissured masonry, a panoramic lift, electrical/hydraulic and drainage work, and artistic lighting. Its technical conservation update reports water ingress, humidity/capillary rise in the underground areas, and cleaning/treatment of stone pathologies including salts and biological growth. These are intervention/condition classes, but the source pages do not map their exact geometry to the recovered coordinate system.
+UNESCO identifies the three-level arcaded facade and provides broad conservation/authenticity context. AMVPPC publishes overall envelope axes of 147.90 x 122.20 m and arena dimensions of 64 x 39 m. These support a shared reference envelope; they do not validate each modeled bay or indicate the present condition of each facade segment.
+
+3. VISUAL REFERENCE REGISTER
+Each visual reference was registered as a non-rendering source record in collection 30_05_EVIDENCE_REFERENCES. The records include URL, date, viewpoint, confidence and limitations. No images were downloaded or embedded; the project retains clickable source URLs.
+A. UNESCO World Heritage gallery: several exterior/interior photographs credited to Yvon Fruneau, Jean-Jacques Gelbart and Christian Manhart. Capture dates and camera azimuths are not supplied in the gallery metadata. Confidence: medium for broad fabric appearance, low for locating a particular bay.
+B. Skander Zarrad, “Amphitheatre El Jem - vue exterieur,” 2025-10-19 10:52; EXIF/GPS camera position 35.295543 N, 10.707618 E, southeast of the site centre. Camera heading is absent. Confidence: high for date and camera position; medium for broad exterior condition; low for exact bay mapping. https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_-_vue_exterieur.jpg
+C. Skander Zarrad, “vue arene,” 2023-09-14 12:46, and “vue interieure,” 2023-09-14 13:22; camera GPS 35.296390 N, 10.706940 E. The titles establish arena/interior subject, but not azimuth or scale. Confidence: medium for broad arena/interior condition; low for exact geometry. https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_-_vue_arene.jpg and https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_-_vue_interieure.jpg
+D. Z Thomas, exterior/interior site-photo series dated 2026-07-19 (example file 26 at 13:15; related files span about 12:51–13:34), GPS point 35.296390 N, 10.706940 E. The accessible metadata do not record individual headings; treat as multi-view condition references only. Confidence: high for date/location, medium for broad current state, low for cardinal sector registration. https://commons.wikimedia.org/wiki/File:Amphitheater_el_djem20260719_26.jpg
+E. Diego Delso, exterior image dated 2016-09-04 15:16, with camera metadata. Useful as a dated comparison view; exact orientation/sector must be confirmed from the image and site plan before mapping. Confidence: high for date, medium for general facade, low for coordinate registration. https://commons.wikimedia.org/wiki/File:Anfiteatro,_El_Jem,_T%C3%BAnez,_2016-09-04,_DD_09.jpg
+F. INP technical page photo series eljem1–4 accompanies the conservation update; individual image capture dates, compass viewpoints and coordinates are unstated. Confidence: high for the agency’s documented conservation activities, low for exact surface mapping. https://www.inp2020.tn/fr/activites-de-linp/activites-techniques/
+G. Slim 1986 Fig. 2 is a plan-view record of consolidation/restoration, not a recent photograph or a metrically rectified facade elevation. Confidence: high for documented intervention history, medium for broad breach sector, low for present-day course boundaries. https://www.persee.fr/doc/crai_0065-0536_1986_num_130_3_14403
+
+4. EXISTING GEOMETRY MAPPING
+No existing object was assumed to represent the actual current monument. Existing references and geometry remain in their original collections; only four existing perimeter/arena reference objects were additionally linked into 30_01_SHARED_REFERENCE (no mesh copies).
+P11B_01_PRIMARY_ARCHITECTURE: idealized full rings for facade levels 1–3, podium, arena, seating/vault rings and 64 radial walls. Their metadata labels 64-bay placement as inferred/estimated; a complete ring proxy does not describe current damage or distinguish Roman from restored masonry. Not linked into the present-day state.
+P11B_02_ESTIMATED_FOURTH_ATTIC and P11B_03_CONJECTURAL_VELARIUM_RIGGING: explicitly estimated attic and conjectural mast system; exclude from present-day state.
+P11B_04_ESTIMATED_INTERNAL_STRUCTURE: estimated buttress/gallery/attic support structures. Treat as reconstructed analytical geometry pending archaeological verification.
+P11B_05_HYPOGEUM_FULL and 17_PHASE9_HYPOGEUM_SUBSTRUCTURES: hypogeum, access and arena-related geometry. These are project reconstructions, not a current-condition survey; the 2024 INP source identifies modern moisture and conservation issues that are not represented.
+Collections 25–27 and P12_1_3_METHOD_C_PLACED_NORTH: facade prototypes and radial-placement experiments. North prototype objects are estimated/prototype-tagged and are not classified as present-day fabric. The `North` name is a model-grid label only; geographic north has not been established.
+16_PHASE8_FACADE_ELEVATION and 03_ARCADE_BAYS: older facade/bay experiments including attic/velarium details and 12 repeated bays. They are not a mapped current facade and have not been repurposed.
+Existing metadata is mixed: e.g., the complete level-1 facade ring has feature/evidence status DOCUMENTED but archaeological_status RECONSTRUCTED, while its exact height is acknowledged as estimated. The new state collections do not silently normalize these earlier labels.
+
+5. FIRST SECTOR PREPARED
+Selected research sector: ground-level north-breach facade-pier/restoration zone described by Slim (1986), Fig. 2 and pp.444–445. A non-rendering documentary anchor, P12_3_PD_North_Bay16_Sector_Anchor, was placed at the existing project North Bay 16 prototype coordinate (-3.3191, 60.9767, 0.0 m). This records the chosen model-grid sector; it does not assert that the anchor has been georeferenced to the north breach or that the stones there are original/restored.
+A companion P12_3_PD_North_Bay16_Survival_Boundary_UNKNOWN marker records the unresolved extent. No facade solids, arches, missing-stone shapes or restoration courses were modeled: the available plan is not rectified to this coordinate frame, and the located current photographs lack documented compass headings and calibrated elevations. Drawing geometry at this stage would invent exact boundaries.
+The sector is prepared for evidence alignment, but the physical present-day sector model is not yet complete. Status: geometry unresolved/UNKNOWN pending a georeferenced plan and close orthographic photography or measured survey.
+
+6. PREPARED ROMAN-PERIOD STATE
+Surviving facade openings and masonry profiles, podium/arena outline, visible vault/galleries and radial-wall organization can provide geometric control once individually surveyed. The shared external and arena ellipses provide only broad reference axes. The 64-bay count and equal arc-length stationing remain hypotheses in existing metadata; verify against the Golvin/INP measured plan before full replication. Separate restored modern fabric from original material, and retain attic/order/upper internal details as estimated or conjectural where direct evidence is absent.
+
+7. COLLECTION AND SCENE CHANGES
+Created 30_DUAL_STATE_RECONSTRUCTION and children: 30_01_SHARED_REFERENCE, 30_02_PRESENT_DAY, 30_03_ROMAN_PERIOD, 30_04_MODERN_RESTORATION, 30_05_EVIDENCE_REFERENCES, 30_06_UNKNOWN_FEATURES.
+30_01_SHARED_REFERENCE links Exterior_Ellipse, Arena_Ellipse, P10_3_Exterior_Perimeter and P10_3_Arena_Podium_Perimeter. 30_02_PRESENT_DAY contains the sector anchor only. 30_03_ROMAN_PERIOD and 30_04_MODERN_RESTORATION remain empty until source-based geometry can be assigned. 30_05_EVIDENCE_REFERENCES contains 12 hidden, non-rendering source-record empties with metadata. 30_06_UNKNOWN_FEATURES contains the unresolved boundary marker.
+No original geometry was changed or removed. New objects are 14 empties and no meshes. The source recovery file and its pre-phase backup remain unchanged.
+
+8. RECOMMENDED NEXT OPERATIONS
+1) Obtain the Golvin/INP measured plan/elevation and a current orthophoto or laser/photogrammetric survey with control points, north arrow and dated camera positions.
+2) Rectify Slim Fig. 2 to the project ellipse and survey grid; confirm which surviving/rebuilt piers belong to the north breach and identify subsequent work.
+3) Capture a selected facade bay from front, oblique, side and intrados viewpoints with measured scale/control targets; record original vs restoration fabric only where documented.
+4) Replace the unknown marker with a measured sector boundary, preserving unobservable joins as UNKNOWN; then model only surveyed surviving/rebuilt envelopes in 30_02/30_04 with object-level source, date, viewpoint and confidence metadata.
+5) Build a separate Roman-period interpretation layer from verified geometry; document inferred bay spacing and keep unsupported upper facade details segregated.
+
+9. SOURCE LINKS
+https://whc.unesco.org/en/list/038/
+https://whc.unesco.org/en/list/38/gallery/
+https://www.patrimoinedetunisie.com.tn/en/monuments/the-amphitheatre-of-thysdrus-el-jem/overview/
+https://www.inp2020.tn/fr/activites-de-linp/activites-techniques/
+https://www.persee.fr/doc/crai_0065-0536_1986_num_130_3_14403
+https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_-_vue_exterieur.jpg
+https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_-_vue_arene.jpg
+https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_-_vue_interieure.jpg
+https://commons.wikimedia.org/wiki/File:Amphitheater_el_djem20260719_26.jpg
+https://commons.wikimedia.org/wiki/File:Anfiteatro,_El_Jem,_T%C3%BAnez,_2016-09-04,_DD_09.jpg

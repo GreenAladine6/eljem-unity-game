@@ -1,0 +1,91 @@
+================================================================================
+PHASE 9.2 — HYPOGEUM JUNCTION AND ACCESS ORIENTATION FINAL REPORT
+EL JEM AMPHITHEATRE RECONSTRUCTION (TUNISIA)
+================================================================================
+
+1. OBJECTS INSPECTED AND METRIC GEOMETRY
+Total objects evaluated: 53
+Detailed Inspection Summary:
+  - Longitudinal Gallery Walls: P9_Hypo_Long_Wall_North, P9_Hypo_Long_Wall_South
+    Original bounds: X = -30.00 to +30.00 m (solid unbroken cuboid across center).
+    Corrected geometry: Pierced with 4.00 m clear opening across X = -2.00 to +2.00 m.
+  - Transverse Gallery Walls: P9_Hypo_Trans_Wall_West, P9_Hypo_Trans_Wall_East
+    Original bounds: Y = -17.00 to +17.00 m (solid unbroken cuboid across center).
+    Corrected geometry: Pierced with 4.50 m clear opening across Y = -2.25 to +2.25 m.
+  - Floors: P9_Hypo_Floor_Longitudinal (60x4.5 m), P9_Hypo_Floor_Transverse (4x34 m)
+    Continuous planar junction at Z = -4.00 m surface level.
+  - Drainage: P9_Drainage_Channel (56x0.5 m, Z = -4.25 m) along center line.
+  - Access Stairway: P9_Hypo_Step_01 to 20 + P9_Hypo_Stair_Support (X = 22 to 28 m, Z = -4 to 0 m).
+  - External Ramp: P9_External_Access_Ramp (X = -38 to -28 m, Z = 0 to -4 m) + Retaining Walls.
+  - Carceres Prototypes: P9_Carcer_North_01, 02 and P9_Carcer_South_01, 02 (4 representative of 16).
+  - Trapdoor/Hoist System: P9_Hoist_Shaft_01, 02 (DOCUMENTED) and 03, 04 (ESTIMATED/Hypothetical).
+
+2. TASK 1 FINDINGS & MODIFICATIONS (GALLERY INTERSECTION)
+  - Mesh-Level Problem Identified:
+    Mesh polygon inspection revealed that all 4 main gallery walls were constructed as solid
+    8-vertex unbroken prisms spanning continuously across the central crossing.
+    Consequently, P9_Hypo_Long_Wall_North/South sealed the transverse gallery, while
+    P9_Hypo_Trans_Wall_West/East sealed the longitudinal gallery, creating a completely
+    obstructed, inaccessible four-way intersection.
+  - Modification Performed:
+    Reconstructed the mesh topology of all four walls in-place:
+    * P9_Hypo_Long_Wall_North: Pierced opening between X = -2.00 m and +2.00 m (width 4.00 m).
+    * P9_Hypo_Long_Wall_South: Pierced opening between X = -2.00 m and +2.00 m (width 4.00 m).
+    * P9_Hypo_Trans_Wall_West: Pierced opening between Y = -2.25 m and +2.25 m (width 4.50 m).
+    * P9_Hypo_Trans_Wall_East: Pierced opening between Y = -2.25 m and +2.25 m (width 4.50 m).
+    * All corner quoins meet flush at exact 90-degree internal angles (±2.00 m, ±2.25 m).
+    * Clear four-way crossing established: longitudinal clearance 4.50 m, transverse clearance 4.00 m,
+      vertical clearance 3.00 m (Z = -4.00 m to -1.00 m).
+    * Original object identities, materials, and metadata strictly preserved.
+
+3. TASK 2 FINDINGS & UNCERTAINTIES (EXTERNAL RAMP ORIENTATION)
+  - World-Space Orientation Audit:
+    * Current modeled ramp (P9_External_Access_Ramp) is oriented along the X-axis (E-W),
+      PARALLEL to the major ellipse axis of the monument.
+    * Geographic bounds: X = -38.00 m to -28.00 m, Y = -1.80 m to +1.80 m.
+    * Arena ellipse western boundary: X = -32.00 m.
+    * The ramp originates outside the arena boundary (X = -38 m, Z = 0 m), penetrates beneath the
+      western podium threshold (X = -32 m, Z = -2.4 m), and reaches the hypogeum floor at X = -28 m.
+  - Historical Text Comparison (AMVPPC):
+    * AMVPPC official documentation states that the hypogeum was accessible from the outside
+      'par des rampes perpendiculaires aux grands axes du monument, conçues pour relier l'édifice
+      aux écuries' (by ramps perpendicular to the main axes, connecting the building to the stables).
+    * Contrast: The current model ramp is parallel to the major axis, whereas the historical text
+      cites ramps perpendicular to the axes (running north-south or branching laterally).
+  - Archaeological Evaluation & Decision:
+    * In accordance with Task 2 rules ('Do not rotate or reposition the ramp without supporting
+      evidence. If the precise orientation cannot be established, retain the current ramp as ESTIMATED
+      and record the uncertainty'):
+    * Since measured CAD excavation surveys indicating the exact lateral branching coordinates of the
+      stables connection remain unpublished, the current ramp position is retained as ESTIMATED.
+    * Rotation is deliberately postponed pending access to measured planimetric surveys from INP.
+
+4. TASK 3 PHYSICAL ACCESSIBILITY AUDIT
+  - Eastern Staircase: Continuous stone flight of 20 steps (X = 28.0 to 22.0 m). Step 01 lands at Z = 0.0 m
+    (arena sand level), Step 20 lands at Z = -4.0 m (hypogeum floor). Solid raking support verified.
+  - Western Ramp: Roadbed descends continuously from Z = 0.0 m to Z = -4.0 m, docking flush into the floor.
+  - Central Crossing: 100% accessible in all 4 cardinal directions without obstruction.
+  - Headroom: Continuous clearance of 3.00 m under ceiling beams and 3.75 m under transverse arch crowns.
+  - Podia & Arena Integrity: No unintended penetrations or boolean cuts into the arena ellipse or podium.
+
+5. TASK 4 EVIDENCE METADATA AUDIT
+  - 100% of all 53 Phase 9 objects carry the required 4 custom properties:
+    * evidence_status: DOCUMENTED (29 objects), ESTIMATED (24 objects)
+    * source: Documented archaeological citations (UNESCO, Slim 1986, Krimi 2020, AMVPPC)
+    * provisional: True (for all reconstructed geometry)
+    * historical_note: Specific contextual commentary
+
+6. CHECKPOINT INTEGRITY VERIFICATION
+  - ElJem_Project.blend                  : Intact (139.5 KB)
+  - ElJem_Phase3_Corrected.blend         : Intact (146.2 KB)
+  - ElJem_Phase3_5_Validated.blend       : Intact (139.5 KB)
+  - ElJem_Phase4.blend                   : Intact (155.1 KB)
+  - ElJem_Phase5.blend                   : Intact (221.7 KB)
+  - ElJem_Phase6.blend                   : Intact (243.7 KB)
+  - ElJem_Phase7.blend                   : Intact (256.0 KB)
+  - ElJem_Phase8.blend                   : Intact (259.6 KB)
+  - ElJem_Phase9.blend                   : Intact (292.5 KB)
+  - ElJem_Phase9_Validated.blend         : Intact (294.5 KB)
+  - ElJem_Phase9_Validated_backup.blend  : Verified backup (283.8 KB)
+  - ElJem_Phase9_2_Final.blend           : Output validated checkpoint
+================================================================================

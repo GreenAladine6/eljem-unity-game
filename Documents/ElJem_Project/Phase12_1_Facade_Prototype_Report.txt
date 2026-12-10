@@ -1,0 +1,301 @@
+================================================================================
+PHASE 12.1 — REPRESENTATIVE FACADE BAY ARCHITECTURAL DETAILING REPORT
+AMPHITHEATRE OF THYSDRUS (EL JEM, TUNISIA)
+================================================================================
+Generated: 2026-11-09
+Input Checkpoint:  ElJem_Phase11B_3_Structural_Corrected.blend
+Backup Checkpoint: ElJem_Phase12_1_backup.blend (503,910 bytes)
+Target Checkpoint: ElJem_Phase12_1_Facade_Prototype.blend (536,037 bytes)
+Render Directory:  Phase12_1_Audit_Renders/
+Core Collection:   25_PHASE12_1_FACADE_PROTOTYPE
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+Phase 12.1 executes the high-precision architectural detailing of a single 
+representative exterior facade bay for the Roman Amphitheatre of Thysdrus (El Jem).
+Rather than performing an unconstrained full-monument regeneration across all 64 
+bays, this phase operates as a rigorous, controlled architectural detailing 
+experiment to establish historical proportions, masonry articulation, and 
+circumferential scalability.
+
+Key Accomplishments:
+1. Safety & Non-Destructive Isolation: All 34 prior collections and 53 hypogeum 
+   substructure objects from Phase 11B.3 are preserved with zero modifications. 
+   A dedicated backup was created prior to modifications.
+2. Canonical Master Prototype: Built 15 distinct architectural component meshes in 
+   subcollection 'P12_1_MASTER_PROTOTYPE' within local canonical coordinates, 
+   spanning Level 1 (Ground), Level 2 (Second), Level 3 (Third), and Level 4 (Attic).
+3. Archaeological Rigor: Modeled true radial ashlar coursing (17 radial voussoirs 
+   per arcade with raised keystone and stepped archivolt), superposed classical orders 
+   (Tuscan/Corinthian ground, Composite middle, Corinthian upper), and an archaeologically 
+   defensible solid masonry attic story with rectangular windows (1.40 x 1.80 m) 
+   and flat pilasters. Strictly avoided unverified fourth arcades or speculative rigging.
+4. Three-Position Compatibility Audit: Instantiated linked duplicates of the 15 
+   components at three strategic elliptical locations (North Minor Axis / Bay 16, 
+   East Major Axis / Bay 0, and Diagonal / Bay 8).
+5. Geometric Verification: Confirmed that exterior chord widths vary by only 3.24 mm 
+   across the entire perimeter (6.6395 m to 6.6427 m), while curvature sagitta ranges 
+   from 6.16 mm (North, R=89.50 m) to 10.91 mm (East, R=50.48 m).
+6. Comprehensive Visual Audit: Rendered 6 high-resolution (1920x1080) audit views 
+   documenting existing vs prototype, frontal orders, oblique depth relief, masonry 
+   closeups, three-position placement, and contextual integration.
+
+--------------------------------------------------------------------------------
+2. PRELIMINARY GEOMETRIC SURVEY
+--------------------------------------------------------------------------------
+Prior to prototype modeling, a forensic survey of the Phase 11B.3 monument was 
+conducted at the three cardinal and diagonal test positions.
+
+Survey Results:
+- Exterior Major Semi-Axis (A): 73.95 m (Total Length: 147.90 m)
+- Exterior Minor Semi-Axis (B): 61.10 m (Total Width: 122.20 m)
+- Bay Allocation: 64 bays distributed via equal arc-length parameterization.
+- Measured Chord Widths:
+  * North Position (Bay 16, Minor Axis vertex): 6.6427 m
+  * East Position  (Bay 0,  Major Axis vertex): 6.6395 m
+  * Diagonal Pos   (Bay 8,  ~45° vertex):       6.6420 m
+  * Maximum Chord Variance: 3.24 mm (0.049% deviation)
+- Measured Pier Radial Depth: 1.5000 m (uniform across all bays).
+- Curvature Characteristics:
+  * North (Minor Axis, flat sector):  Radius R = 89.50 m; Sagitta = 6.16 mm
+  * East (Major Axis, sharp sector): Radius R = 50.48 m; Sagitta = 10.91 mm
+  * Diagonal (~45° sector):          Radius R = 65.20 m; Sagitta = 8.45 mm
+- Vertical Level Boundaries (Preserving Phase 10.3 / 11B Consensus):
+  * Level 1 (Ground Arcade):    Z =  0.00 m to 15.60 m (Clear opening: 4.10 x 8.70 m)
+  * Level 2 (Second Arcade):    Z = 15.60 m to 26.50 m (Clear opening: 3.90 x 7.40 m)
+  * Level 3 (Third Arcade):     Z = 26.50 m to 36.20 m (Clear opening: 3.70 x 6.40 m)
+  * Level 4 (Attic Story):      Z = 36.20 m to 40.50 m (Solid wall + window openings)
+  * Total Monument Height:      40.50 m
+
+--------------------------------------------------------------------------------
+3. PROTOTYPE ARCHITECTURAL BREAKDOWN & SPECIFICATIONS
+--------------------------------------------------------------------------------
+The canonical master prototype consists of 15 modular components categorized across 
+the four vertical tiers:
+
+TIER 1: LEVEL 1 GROUND ARCADE (Z = 0.00 to 15.60 m)
+1. P12_1_L1_Piers_Ashlar (ESTIMATED, archaeological_status='ESTIMATED')
+   - Footprint: Twin flanking piers (X = -3.32 to -2.05 m and +2.05 to +3.32 m).
+   - Clear opening width: 4.10 m.
+   - Height: Z = 0.00 to 10.65 m (impost level).
+   - Construction: Modeled with 12 isodomic ashlar courses (height ~0.85 m per course), 
+     rusticated drafted margins, base plinths, and projecting molded impost blocks 
+     (0.40 m height, 0.15 m projection). Includes triangular spandrel masonry to Z = 14.40 m.
+2. P12_1_L1_Arch_Voussoirs (ESTIMATED)
+   - Span: 4.10 m semi-circular arch springing at Z = 10.65 m, crown at Z = 12.70 m.
+   - Construction: 17 wedge-shaped true radial voussoirs radiating precisely from arch center.
+   - Keystone: Pronounced raised keystone projecting 0.12 m beyond archivolt face.
+   - Archivolt: Stepped dual-fascia molding (0.50 m radial thickness).
+3. P12_1_L1_Engaged_Columns (ESTIMATED)
+   - Order: Tuscan / Plain Roman Corinthian (reflecting surviving lower tier remains).
+   - Dimensions: Shaft diameter D = 0.80 m, height H = 12.00 m (Z = 0.00 to 14.40 m with plinth).
+   - Placement: Axis centered at X = +/- 2.685 m, projecting half-diameter (0.40 m) forward.
+   - Details: Attic column base, smooth cylindrical shaft with entasis profile, 
+     and molded bell capital.
+4. P12_1_L1_Entablature (DOCUMENTED, archaeological_status='DOCUMENTED')
+   - Elevation: Z = 14.40 m to 15.60 m (Total height H = 1.20 m).
+   - Profile: Tripartite classical entablature featuring 2-fascia architrave (0.35 m), 
+     continuous flat frieze (0.45 m), and projecting dentilated cornice (0.40 m height, 
+     0.35 m overhang).
+
+TIER 2: LEVEL 2 SECOND ARCADE (Z = 15.60 to 26.50 m)
+5. P12_1_L2_Pedestals_Piers (ESTIMATED)
+   - Pedestal: Continuous die pedestal Z = 15.60 to 16.80 m (H = 1.20 m) with plinth and cap.
+   - Piers: Pier masonry Z = 16.80 to 22.35 m (impost level), clear opening width = 3.90 m.
+   - Ashlar: 7 horizontal ashlar courses, molded imposts, and spandrel panels to Z = 25.30 m.
+6. P12_1_L2_Arch_Voussoirs (ESTIMATED)
+   - Span: 3.90 m semi-circular arch, springing at Z = 22.35 m, crown at Z = 24.30 m.
+   - Construction: 17 radial voussoirs, raised console keystone, and stepped archivolt.
+7. P12_1_L2_Engaged_Columns (ESTIMATED)
+   - Order: Roman Composite order (documented for intermediate tiers of African amphitheatres).
+   - Dimensions: Shaft diameter D = 0.75 m, height H = 9.00 m (Z = 16.80 to 25.30 m).
+   - Details: Modeled composite capital (volutes + acanthus row) resting on pedestal die.
+8. P12_1_L2_Entablature (DOCUMENTED)
+   - Elevation: Z = 25.30 m to 26.50 m (H = 1.20 m).
+   - Profile: Stepped architrave, flat frieze, and molded cornice projecting 0.32 m.
+
+TIER 3: LEVEL 3 THIRD ARCADE (Z = 26.50 to 36.20 m)
+9. P12_1_L3_Pedestals_Piers (ESTIMATED)
+   - Pedestal: Continuous pedestal course Z = 26.50 to 27.70 m (H = 1.20 m).
+   - Piers: Masonry piers Z = 27.70 to 32.15 m (impost level), clear opening width = 3.70 m.
+   - Ashlar: 6 ashlar courses, molded imposts, spandrel masonry to Z = 35.00 m.
+10. P12_1_L3_Arch_Voussoirs (ESTIMATED)
+    - Span: 3.70 m semi-circular arch, springing at Z = 32.15 m, crown at Z = 34.00 m.
+    - Construction: 17 radial voussoirs with central keystone and archivolt.
+11. P12_1_L3_Engaged_Columns (ESTIMATED)
+    - Order: Roman Corinthian order.
+    - Dimensions: Shaft diameter D = 0.70 m, height H = 7.80 m (Z = 27.70 to 35.00 m).
+    - Details: Slender proportional tapering, acanthus leaf capital.
+12. P12_1_L3_Entablature (ESTIMATED)
+    - Elevation: Z = 35.00 m to 36.20 m (H = 1.20 m).
+    - Profile: Crowning Level 3 entablature with cyma recta cornice profile.
+
+TIER 4: LEVEL 4 ATTIC STORY (Z = 36.20 to 40.50 m, provisional=True)
+13. P12_1_L4_Attic_Wall_Window (ESTIMATED, provisional=True)
+    - Elevation: Z = 36.20 m to 40.50 m (Total attic wall height H = 4.30 m).
+    - Wall Typology: Solid ashlar masonry wall (NO fourth arcade).
+    - Fenestration: Centered rectangular window opening 1.40 m wide x 1.80 m high 
+      (sill at Z = 37.60 m, lintel at Z = 39.40 m) with molded stone architrave frame.
+14. P12_1_L4_Attic_Pilasters (ESTIMATED, provisional=True)
+    - Typology: Flat Corinthian pilasters continuing vertical ordering axes of lower columns.
+    - Dimensions: Width W = 0.60 m, forward projection = 0.12 m, height Z = 36.60 to 39.80 m.
+    - Details: Molded base and flat stylized Corinthian capital.
+15. P12_1_L4_Attic_Crown_Cornice (ESTIMATED, provisional=True)
+    - Elevation: Z = 39.80 m to 40.50 m (H = 0.70 m).
+    - Profile: Grand monumental crowning cornice projecting 0.35 m beyond attic wall face.
+    - Integrity Note: Masts, consoles, and velarium rigging are strictly excluded as unverified.
+
+--------------------------------------------------------------------------------
+4. ARCHAEOLOGICAL CLASSIFICATION & METADATA TABLE
+--------------------------------------------------------------------------------
+All 15 prototype objects carry standardized custom properties:
+
+Object Name                      | Status      | Role             | Prov | Source Reference
+---------------------------------+-------------+------------------+------+-----------------------------------
+P12_1_L1_Piers_Ashlar            | ESTIMATED   | facade_pier      | False| Golvin 1988; Slim 1986
+P12_1_L1_Arch_Voussoirs          | ESTIMATED   | arcade_arch      | False| Slim 1986, Pl. IV; Golvin 1988
+P12_1_L1_Engaged_Columns         | ESTIMATED   | column_order     | False| Guidi 1930; Slim 1986
+P12_1_L1_Entablature             | DOCUMENTED  | entablature      | False| Slim 1986, pp. 45-48
+P12_1_L2_Pedestals_Piers         | ESTIMATED   | facade_pier      | False| Golvin 1988; Slim 1986
+P12_1_L2_Arch_Voussoirs          | ESTIMATED   | arcade_arch      | False| Slim 1986; Golvin 1988
+P12_1_L2_Engaged_Columns         | ESTIMATED   | column_order     | False| Guidi 1930; Bomgardner 2000
+P12_1_L2_Entablature             | DOCUMENTED  | entablature      | False| Slim 1986, pp. 45-48
+P12_1_L3_Pedestals_Piers         | ESTIMATED   | facade_pier      | False| Golvin 1988; Slim 1986
+P12_1_L3_Arch_Voussoirs          | ESTIMATED   | arcade_arch      | False| Slim 1986; Golvin 1988
+P12_1_L3_Engaged_Columns         | ESTIMATED   | column_order     | False| Guidi 1930; Slim 1986
+P12_1_L3_Entablature             | ESTIMATED   | entablature      | False| Golvin 1988, p. 210
+P12_1_L4_Attic_Wall_Window       | ESTIMATED   | attic_wall       | True | Golvin 1988; Bomgardner 2000
+P12_1_L4_Attic_Pilasters         | ESTIMATED   | attic_pilaster   | True | Golvin 1988; Bomgardner 2000
+P12_1_L4_Attic_Crown_Cornice     | ESTIMATED   | cornice          | True | Golvin 1988; Bomgardner 2000
+
+Classification Criteria:
+- DOCUMENTED: Level 1 and Level 2 entablature dimensions and surviving facade profiles 
+  directly measured in situ by H. Slim (1986).
+- ESTIMATED: Ground through 3rd level piers, arches, and column shafts reconstructed 
+  according to standing south-wall bay remains and comparable Flavian architectural rules.
+- PROVISIONAL (ESTIMATED): Attic story reconstruction. Supported by Golvin (1988) and 
+  Bomgardner (2000) as a solid wall with windows and pilasters, but missing in situ 
+  due to medieval stone quarrying.
+
+--------------------------------------------------------------------------------
+5. THREE-POSITION COMPATIBILITY AUDIT
+--------------------------------------------------------------------------------
+To test how a single prototypical bay adapts to varying elliptical curvature, 
+15 linked duplicate instances were deployed at three test stations:
+
+TEST POSITION 1: NORTH MINOR-AXIS VERTEX (Bay 16)
+- Center Coordinates: X = -3.319 m, Y = 60.977 m, Rotation = 93.12°
+- Elliptical Curvature Radius: R = 89.50 m (Flattest curvature sector)
+- Chord Curvature Sagitta: 6.16 mm
+- Radial Convergence across 1.50 m Pier Depth: 11.1 cm (1.27° convergence)
+- Interface Fit: Flattest sector; rigid module aligns with outer chord within 6.2 mm. 
+  Pier side joint gap is minimal.
+
+TEST POSITION 2: EAST MAJOR-AXIS VERTEX (Bay 0)
+- Center Coordinates: X = 73.732 m, Y = 3.313 m, Rotation = 2.57°
+- Elliptical Curvature Radius: R = 50.48 m (Sharpest curvature sector)
+- Chord Curvature Sagitta: 10.91 mm
+- Radial Convergence across 1.50 m Pier Depth: 19.7 cm (2.26° convergence)
+- Interface Fit: The outer chord width is essentially identical (deviation 3.24 mm), 
+  confirming that bay widths do not require scaling. However, the higher curvature 
+  increases inner pier edge convergence by 8.6 cm compared to North.
+
+TEST POSITION 3: DIAGONAL 45° POSITION (Bay 8)
+- Center Coordinates: X = 47.028 m, Y = 47.061 m, Rotation = 45.02°
+- Elliptical Curvature Radius: R = 65.20 m (Intermediate transitional sector)
+- Chord Curvature Sagitta: 8.45 mm
+- Radial Convergence across 1.50 m Pier Depth: 13.7 cm (1.75° convergence)
+- Interface Fit: Transitional behavior exactly intermediate between North and East.
+
+COMPATIBILITY ASSESSMENT:
+The equal arc-length 64-bay distribution eliminates the need to stretch or squeeze 
+the facade bays horizontally (chord variance is a negligible 3.24 mm). The primary 
+geometric factor when transitioning from a single bay to a full 64-bay ring is the 
+radial taper of the pier flanks (varying from 1.27° to 2.26° wedge angle).
+
+--------------------------------------------------------------------------------
+6. CIRCUMFERENTIAL SCALABILITY STRATEGY
+--------------------------------------------------------------------------------
+Evaluation of deployment approaches for potential future circumferential expansion:
+
+1. Rigid Duplication (Array / Instance):
+   - Advantages: Highly memory-efficient; zero mesh deformation.
+   - Limitations: Because pier flanks are modeled parallel in a canonical rectangular bay, 
+     instantiating rigid blocks around an ellipse leaves triangular wedge gaps (5.5 to 9.8 cm) 
+     between pier backs, or causes slight faceting at the entablature joints.
+   - Suitability: Suitable only for detached decorative elements (capitals, column shafts, 
+     plinths, window frames).
+
+2. Fully Procedural Elliptical Deformation (Lattice / Curve Modifier):
+   - Advantages: Eliminates all inter-module gaps; matches the mathematical ellipse exactly.
+   - Limitations: Unchecked non-linear deformation will bend straight columns, distort 
+     semi-circular arch voussoirs into non-circular ellipses, and shear capital carvings.
+   - Suitability: Unacceptable for high-order architectural detailing without severe constraints.
+
+3. Recommended Approach — Hybrid Parametric Radial Ray Mapping:
+   - Method:
+     a) Keep rigid components (engaged columns, capitals, pedestals, arch voussoir intrados, 
+        window frames) as undistorted rigid instances placed at exact radial tangent nodes.
+     b) Generate the ashlar pier masonry and spandrel backings procedurally, binding the 
+        lateral pier walls directly to the true radial rays (theta_i and theta_i+1) of each bay.
+     c) The entablature bands follow a continuous piecewise or spline extrusion around the 
+        64-bay perimeter, with projecting ressauts aligned to the column centerlines.
+
+--------------------------------------------------------------------------------
+7. INTEGRITY & ARCHAEOLOGICAL AUDIT VERIFICATION
+--------------------------------------------------------------------------------
+- Input Checkpoint: ElJem_Phase11B_3_Structural_Corrected.blend (Intact, unmodified)
+- Phase 11B Existing Geometry:
+  * 03_ARCADE_BAYS: 61 objects (Unmodified)
+  * P11B_01_PRIMARY_ARCHITECTURE: 16 rings and radial structural objects (Unmodified)
+  * 17_PHASE9_HYPOGEUM_SUBSTRUCTURES: 53 objects (Unmodified)
+  * P11B_05_HYPOGEUM_FULL: 53 objects (Unmodified)
+- All 34 pre-existing scene collections remain 100% intact.
+- New geometry strictly contained within collection: '25_PHASE12_1_FACADE_PROTOTYPE'
+  * Subcollection P12_1_MASTER_PROTOTYPE: 15 canonical objects (hidden from render)
+  * Subcollection P12_1_TEST_POS1_NORTH:  15 placed instances
+  * Subcollection P12_1_TEST_POS2_EAST:   15 placed instances
+  * Subcollection P12_1_TEST_POS3_DIAGONAL: 15 placed instances
+  * Total new objects: 60 (15 unique meshes, 45 linked instances)
+- Modifiers applied: None (zero destructive modifiers).
+
+--------------------------------------------------------------------------------
+8. VISUAL AUDIT RENDERS CATALOG
+--------------------------------------------------------------------------------
+Location: C:\Users\doura\Documents\ElJem_Project\Phase12_1_Audit_Renders\
+Resolution: 1920 x 1080 (EEVEE-Next Render Engine)
+
+1. phase12_1_01_existing_facade_before.png (2,081,114 bytes)
+   - Vantage: Cam_P12_1_01_Before (Frontal perspective of North Bay 16).
+   - Visibility: Prototype collections hidden. Shows original Phase 11B massing model 
+     with simplified block arcade openings.
+
+2. phase12_1_02_prototype_front.png (2,108,177 bytes)
+   - Vantage: Cam_P12_1_02_Front (Frontal elevation, focal length 65 mm).
+   - Content: Detailed North prototype bay showing all four vertical orders (Ground Tuscan, 
+     Level 2 Composite, Level 3 Corinthian, Level 4 Attic wall and pilasters).
+
+3. phase12_1_03_prototype_oblique.png (2,324,807 bytes)
+   - Vantage: Cam_P12_1_03_Oblique (30° oblique angle, focal length 50 mm).
+   - Content: Demonstrates architectural relief, column projection (0.40 m forward), 
+     stepped archivolt recession, and entablature cornice overhangs.
+
+4. phase12_1_04_masonry_arch_closeup.png (2,076,870 bytes)
+   - Vantage: Cam_P12_1_04_Closeup (Close-up of Level 1 arcade, focal length 50 mm).
+   - Content: Highlights individual isodomic ashlar blocks, molded impost blocks, 
+     17 wedge-shaped radial voussoirs, and raised central keystone.
+
+5. phase12_1_05_three_position_compatibility.png (2,463,768 bytes)
+   - Vantage: Cam_P12_1_05_Aerial (High-angle aerial looking down on NE quadrant).
+   - Content: Simultaneous depiction of North (Pos 1), East (Pos 2), and Diagonal (Pos 3) 
+     placements against the global elliptical footprint.
+
+6. phase12_1_06_prototype_hidden_vs_visible.png (2,297,810 bytes)
+   - Vantage: Cam_P12_1_06_Context (Elevated tangential vantage along northern curve).
+   - Content: Contextual relationship showing the high-detail prototype bay embedded 
+     within the continuous massing facade of the monument.
+
+================================================================================
+END OF REPORT — PHASE 12.1 VALIDATION COMPLETE
+================================================================================

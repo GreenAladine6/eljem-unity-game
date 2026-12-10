@@ -1,0 +1,1060 @@
+EL JEM — PHASE 12 RECOVERY STATUS REPORT
+Generated: 2026-11-12 (Africa/Tunis)
+
+1. SOURCE AND RECOVERY
+Source opened in Blender: C:\Users\doura\Documents\ElJem_Project\ElJem_Phase12_2_backup.blend
+The same-named file also exists under project\; both source files were checked and have the same SHA-256: A551D071318E298F56B25765F7C10A0879F8254F4DB73DAFBA7C1E321B8F2EC1.
+Source size: 596,789 bytes. Last modified: 2026-11-09 13:59:42 (local time, Africa/Tunis).
+Recovery copy: C:\Users\doura\Documents\ElJem_Project\ElJem_Phase12_Recovery.blend
+Recovery copy was created by opening the source in Blender and saving the opened scene under a new filename. Source was not saved or modified.
+Verification: recovery copy reopened successfully in Blender 5.2.3 LTS. Scene=Scene; units=METRIC; unit scale=1.0.
+Scene-level counts after reopen: 873 objects; 71 collections; 834 mesh objects; 43654 mesh vertices; 35177 mesh polygons. These counts match the opened source before saving.
+The requested Phase12_2_2_Accelerated_Resolution checkpoint is not present in this scene or verified by this recovery. No Phase 12.2.2 corrections are asserted.
+
+2. INVENTORY SUMMARY
+Object types: CAMERA=29, EMPTY=1, FONT=7, LIGHT=2, MESH=834
+Collection names ending in .001 (Blender duplicate-name suffix): 8; inspect these before any merge or renaming.
+Primary relevant collections:
+  00_REFERENCES: 2 direct objects; children=
+  03_ARCADE_BAYS: 61 direct objects; children=
+  16_PHASE8_FACADE_ELEVATION: 30 direct objects; children=
+  17_PHASE9_HYPOGEUM_SUBSTRUCTURES: 53 direct objects; children=
+  22_PHASE11A_CIRCUMFERENTIAL_TEST: 2 direct objects; children=22_P11A_Module_1_Pos1_North, 22_P11A_Module_2_Pos2_South, 22_P11A_Module_3_Pos3_East, 22_P11A_Module_4_Pos4_West, 22_P11A_Module_5_Pos5_NE, 22_P11A_Module_6_Pos6_NW, 22_P11A_Module_7_Pos7_SW, 22_P11A_Module_8_Pos8_SE
+  23_PHASE11B_FULL_MONUMENT: 0 direct objects; children=P11B_01_PRIMARY_ARCHITECTURE, P11B_02_ESTIMATED_FOURTH_ATTIC, P11B_03_CONJECTURAL_VELARIUM_RIGGING, P11B_04_ESTIMATED_INTERNAL_STRUCTURE, P11B_05_HYPOGEUM_SUBSTRUCTURES, P11B_06_REFERENCE_GEOMETRY, P11B_05_HYPOGEUM_FULL
+  P11B_01_PRIMARY_ARCHITECTURE: 16 direct objects; children=
+  P11B_02_ESTIMATED_FOURTH_ATTIC: 1 direct objects; children=
+  P11B_03_CONJECTURAL_VELARIUM_RIGGING: 1 direct objects; children=
+  P11B_04_ESTIMATED_INTERNAL_STRUCTURE: 5 direct objects; children=
+  P11B_05_HYPOGEUM_FULL: 53 direct objects; children=
+  P11B_06_REFERENCE_GEOMETRY: 2 direct objects; children=
+  25_PHASE12_1_FACADE_PROTOTYPE: 0 direct objects; children=P12_1_MASTER_PROTOTYPE, P12_1_TEST_POS1_NORTH, P12_1_TEST_POS2_EAST, P12_1_TEST_POS3_DIAGONAL
+  26_PHASE12_1_2_CORRECTED_PROTOTYPE: 0 direct objects; children=P12_1_2_CORRECTED_MASTER, P12_1_2_CORRECTED_NORTH, P12_1_2_RADIAL_EXPERIMENT
+  27_PHASE12_1_3_RADIAL_VERIFICATION: 0 direct objects; children=P12_1_3_METHOD_A_RIGID, P12_1_3_METHOD_B_CURVATURE, P12_1_3_METHOD_C_ORIGIN_RADIAL, P12_1_3_CORRECTED_PROTOTYPE
+
+3. CONSTRUCTION STATUS AND ASSESSMENT
+Usable as a coordinate/structural baseline: metric scene at unit scale 1.0; ellipse references; arena/podium, annular vault and radial masonry systems; cavea seating rings; hypogeum substructures; eight circumferential test modules; facade-bay and radial-mapping prototypes. These are project geometry, not by themselves evidence-verified as-built documentation.
+Facade: P11B primary architecture contains three level-named facade ring meshes. Their overall dimensions follow the 147.9 x 122.2 m outer ellipse, but the ring proxies are not the detailed three-storey open arcade facade. The separate prototype collections contain arch voussoirs, piers, engaged columns, entablatures, and an attic prototype, but are not a completed, surveyed 64-bay facade. 03_ARCADE_BAYS has 12 repeated bay sets (not a verified full 64-bay elevation).
+64-bay system: P11B_64_Radial_Walls and P11B_64_Upper_Radial_Buttresses are present; a full ring proxy and eight test modules also exist. The bay spacing and radial wall orientations remain to be checked against measured plans and a surveyed perimeter. Do not infer archaeological validation from object names or the earlier project audit.
+Columns, arches, entablatures: present as prototype objects/meshes and local facade detail objects. Their profiles, positions, orders and dimensional claims require source-by-source verification before reuse. Previous Phase 12.1.3 project report states a radial mapping test and notes cosmetic open backs on some semicolumn meshes; this recovery pass did not rerun that test.
+Attic and rigging: P11B_02_ESTIMATED_FOURTH_ATTIC labels the fourth level estimated; P11B_03_CONJECTURAL_VELARIUM_RIGGING labels masts conjectural. Keep these segregated from documented primary fabric. The older Phase 8 collection also has attic and velarium pieces without equivalent visible classification in the collection name.
+Hypogeum/interior: 53 substructure objects are linked in both the Phase 9 and P11B full-hypogeum collections; this is collection membership overlap, not evidence of 106 unique objects. Arena floor, podium, three seating rings, galleries and radial walls are represented, but a survey-based present-day condition is absent.
+Present-day condition: no dedicated state layer or object inventory maps surviving Roman masonry, modern restorations, collapsed/missing portions, or visitor/conservation installations. Existing archaeological custom properties are not a present-day survey. The model cannot yet serve as the present-day state.
+Reference objects: 00_REFERENCES contains Arena_Ellipse and Exterior_Ellipse (and a Blender .001 collection repeats them); P11B_06_REFERENCE_GEOMETRY contains P10_3_Arena_Podium_Perimeter and P10_3_Exterior_Perimeter. No photographic or measured-drawing source objects are embedded in the file; no scene text blocks are present.
+Defects/risks identified from structure and inspection: redundant/overlapping phase prototypes and duplicate-suffixed collections need clear visibility and provenance management; many older facade prototypes coexist; facade proxy rings lack arcade voids and are incomplete for presentation; detached tests/reference objects are staged away from the monument. No mesh repair or geometry deletion was performed.
+Object custom properties found: 616 objects carry non-UI custom properties, but schemas and vocabularies are mixed. archaeological_status occurs on 201 objects (DOCUMENTED 21, ESTIMATED 158, CONJECTURAL 13, RECONSTRUCTED 5, ANALYTICAL 2, PLACEHOLDER_SUPERSEDED 2); evidence_status occurs on 495 (DOCUMENTED 261, ESTIMATED 159, ARCHAEOLOGICALLY_INFERRED 43, CONJECTURAL 22, UNKNOWN 3, PROJECT_REFERENCE 6, NON_COMPLIANT_GEOMETRY 1). These labels do not yet use the requested six-state taxonomy consistently. Example requiring review: P11B_Facade_Level_1_Ground_Ring has feature/evidence status DOCUMENTED but archaeological_status RECONSTRUCTED, and its confidence note says the 15.60 m height is estimated. Preserve the distinction between documented facade concept and inferred exact geometry.
+
+4. NEXT-PHASE PLAN (NO GEOMETRY STARTED)
+1) Freeze this recovery file and create a separate Phase 12.3 working copy. Preserve all current collections as archival/input geometry; establish shared axes/origin and explicit state collections.
+2) Assemble a source register using UNESCO, AMVPPC/heritage authorities, the Institut National du Patrimoine restoration record, Slim 1986, measured drawings, and dated multi-orientation photographs. Record page/figure, date, viewpoint, scale, confidence, and fabric/restoration evidence.
+3) Present-day state: map surviving masonry, documented modern restorations, missing/collapsed areas and visitor/conservation works from current orthophotos, photographs and measured survey. Leave occluded/unsupported areas UNKNOWN; do not extrapolate damage.
+4) Roman-period state: use archaeological evidence for the three arcaded storeys, entrances, radial structure, podium/arena, cavea and hypogeum. Validate the 64-bay layout and axis-specific openings against drawings and surviving fabric. Treat precise order details and lost attic configuration as ESTIMATED or CONJECTURAL unless direct evidence is found.
+5) Assign per-component status (ORIGINAL_SURVIVING, RESTORED_MODERN, RECONSTRUCTED_EVIDENCE_BASED, ESTIMATED, CONJECTURAL, UNKNOWN), source, confidence, and measurement provenance. Keep modern restoration separate from Roman-period fabric and make unresolved elements switchable/hidden.
+6) Only after evidence review, link/reuse compatible source geometry; test geometry and alignment non-destructively, then document every correction before any detailed construction.
+
+5. SOURCES FOR THE NEXT EVIDENCE PASS
+UNESCO World Heritage Centre, Amphitheatre of El Jem (three arcade levels; overall axes and broad description): https://whc.unesco.org/en/list/038/
+AMVPPC, Tunisian heritage authority, Amphitheatre of Thysdrus / El Jem overview (147.90 x 122.20 m; arena 64 x 39 m; reported height): https://www.patrimoinedetunisie.com.tn/en/monuments/the-amphitheatre-of-thysdrus-el-jem/overview/
+Institut National du Patrimoine (Tunisia), restoration works report, 11 Dec 2024: https://www.inp2020.tn/fr/2024/12/11/travaux_restauration_amphitheatre_el-jem/
+Hédi Slim, “Les amphithéâtres d’El-Jem,” CRAI 130.3 (1986), pp. 440–469, digitized by Persée. Includes documented restoration/reconstruction interventions and discussion of the upper facade: https://www.persee.fr/doc/crai_0065-0536_1986_num_130_3_14403
+Project files reviewed (internal prior findings; not revalidated in this recovery): Phase12_1_3_Radial_Verification_Report.txt; Phase12_1_2_Forensic_Audit_Report.txt.
+
+6. COMPLETE COLLECTION INVENTORY
+[00_REFERENCES] direct_objects=2 children=
+  Arena_Ellipse, Exterior_Ellipse
+[00_REFERENCES.001] direct_objects=2 children=
+  Arena_Ellipse, Exterior_Ellipse
+[01_FOUNDATIONS] direct_objects=0 children=
+[01_FOUNDATIONS.001] direct_objects=0 children=
+[02_EXTERIOR_STRUCTURE] direct_objects=6 children=
+  Arena_Podium_Wall, Facade_Thickness_Text, Structural_Footprint_Inner, Structural_Footprint_Inner.001, Structural_Footprint_Outer, Structural_Footprint_Outer.001
+[02_EXTERIOR_STRUCTURE.001] direct_objects=0 children=
+[03_ARCADE_BAYS] direct_objects=61 children=
+  Arcade_Bay_Count_Text, Bay_Arch_Bay1, Bay_Arch_Bay10, Bay_Arch_Bay11, Bay_Arch_Bay12, Bay_Arch_Bay2, Bay_Arch_Bay3, Bay_Arch_Bay4, Bay_Arch_Bay5, Bay_Arch_Bay6, Bay_Arch_Bay7, Bay_Arch_Bay8, Bay_Arch_Bay9, Bay_Engaged_Column_1_Bay1, Bay_Engaged_Column_1_Bay10, Bay_Engaged_Column_1_Bay11, Bay_Engaged_Column_1_Bay12, Bay_Engaged_Column_1_Bay2, Bay_Engaged_Column_1_Bay3, Bay_Engaged_Column_1_Bay4, Bay_Engaged_Column_1_Bay5, Bay_Engaged_Column_1_Bay6, Bay_Engaged_Column_1_Bay7, Bay_Engaged_Column_1_Bay8, Bay_Engaged_Column_1_Bay9, Bay_Engaged_Column_2_Bay1, Bay_Engaged_Column_2_Bay10, Bay_Engaged_Column_2_Bay11, Bay_Engaged_Column_2_Bay12, Bay_Engaged_Column_2_Bay2, Bay_Engaged_Column_2_Bay3, Bay_Engaged_Column_2_Bay4, Bay_Engaged_Column_2_Bay5, Bay_Engaged_Column_2_Bay6, Bay_Engaged_Column_2_Bay7, Bay_Engaged_Column_2_Bay8, Bay_Engaged_Column_2_Bay9, Bay_Pier_Left_Bay1, Bay_Pier_Left_Bay10, Bay_Pier_Left_Bay11, Bay_Pier_Left_Bay12, Bay_Pier_Left_Bay2, Bay_Pier_Left_Bay3, Bay_Pier_Left_Bay4, Bay_Pier_Left_Bay5, Bay_Pier_Left_Bay6, Bay_Pier_Left_Bay7, Bay_Pier_Left_Bay8, Bay_Pier_Left_Bay9, Bay_Pier_Right_Bay1, Bay_Pier_Right_Bay10, Bay_Pier_Right_Bay11, Bay_Pier_Right_Bay12, Bay_Pier_Right_Bay2, Bay_Pier_Right_Bay3, Bay_Pier_Right_Bay4, Bay_Pier_Right_Bay5, Bay_Pier_Right_Bay6, Bay_Pier_Right_Bay7, Bay_Pier_Right_Bay8, Bay_Pier_Right_Bay9
+[03_EXTERIOR_ARCADES] direct_objects=0 children=
+[03_EXTERIOR_ARCADES.001] direct_objects=0 children=
+[04_INTERIOR] direct_objects=0 children=
+[04_INTERIOR.001] direct_objects=0 children=
+[05_UNDERGROUND] direct_objects=0 children=
+[05_UNDERGROUND.001] direct_objects=0 children=
+[06_ARCHITECTURAL_DETAILS] direct_objects=0 children=
+[06_ARCHITECTURAL_DETAILS.001] direct_objects=0 children=
+[07_MATERIALS] direct_objects=0 children=
+[07_MATERIALS.001] direct_objects=0 children=
+[08_GUIDES] direct_objects=11 children=
+  Arena_Dim_Annotation, Axis_Empty, Exterior_Dim_Annotation, Grid_Floor, Reference_Zone, X_Axis_Shaft, X_Axis_Tip, X_Label, Y_Axis_Shaft, Y_Axis_Tip, Y_Label
+[09_PHASE4_STRUCTURAL_SYSTEM] direct_objects=0 children=Exterior_Perimeter, Radial_Guides, Stone_Prototypes
+[10_UNDERGROUND_STRUCTURE] direct_objects=0 children=Underground_Guides
+[11_PHASE5_ARCHITECTURAL_BAY] direct_objects=9 children=
+  P5_Arch, P5_Base_Left, P5_Base_Right, P5_Capital_Left, P5_Capital_Right, P5_Col_Left, P5_Col_Right, P5_Pier_Left, P5_Pier_Right
+[12_PHASE5_VAULTED_GALLERY] direct_objects=7 children=
+  P5_BarrelVault, P5_GalArch_Mid, P5_GalArch_North, P5_GalArch_South, P5_GalFloor, P5_GalWall_Left, P5_GalWall_Right
+[13_PHASE6_STAIRCASES] direct_objects=20 children=
+  P6_Stair_Landing_Upper, P6_Stair_Raking_Vault, P6_Stair_Wall_Left, P6_Stair_Wall_Right, P6_Step_01, P6_Step_02, P6_Step_03, P6_Step_04, P6_Step_05, P6_Step_06, P6_Step_07, P6_Step_08, P6_Step_09, P6_Step_10, P6_Step_11, P6_Step_12, P6_Step_13, P6_Step_14, P6_Step_15, P6_Step_16
+[14_PHASE6_CIRCULATION] direct_objects=13 children=
+  P6_Circ_Floor_Lower, P6_Circ_Vault_Lower, P6_Circ_Wall_Lower_L, P6_Circ_Wall_Lower_R, P6_Gal_Connect_Arch, P6_Stair_Entry_Arch, P6_Stair_Portal_Jamb_L, P6_Stair_Portal_Jamb_R, P6_Vomitorium_Exit_Arch, P6_Vomitorium_Floor, P6_Vomitorium_Vault, P6_Vomitorium_Wall_L, P6_Vomitorium_Wall_R
+[15_PHASE7_CAVEA_SEATING] direct_objects=41 children=
+  P7_Balustrade_L, P7_Balustrade_R, P7_Bench_L_Tier_01, P7_Bench_L_Tier_02, P7_Bench_L_Tier_03, P7_Bench_L_Tier_04, P7_Bench_L_Tier_05, P7_Bench_L_Tier_06, P7_Bench_L_Tier_07, P7_Bench_L_Tier_08, P7_Bench_R_Tier_01, P7_Bench_R_Tier_02, P7_Bench_R_Tier_03, P7_Bench_R_Tier_04, P7_Bench_R_Tier_05, P7_Bench_R_Tier_06, P7_Bench_R_Tier_07, P7_Bench_R_Tier_08, P7_Cavea_Support_Vault, P7_Cavea_Wall_Left, P7_Cavea_Wall_Right, P7_Praecinctio_Walkway, P7_Scalaria_Step_01, P7_Scalaria_Step_02, P7_Scalaria_Step_03, P7_Scalaria_Step_04, P7_Scalaria_Step_05, P7_Scalaria_Step_06, P7_Scalaria_Step_07, P7_Scalaria_Step_08, P7_Scalaria_Step_09, P7_Scalaria_Step_10, P7_Scalaria_Step_11, P7_Scalaria_Step_12, P7_Scalaria_Step_13, P7_Scalaria_Step_14, P7_Scalaria_Step_15, P7_Scalaria_Step_16, P7_Upper_Balteus, P7_Vomitorium_Frame_L, P7_Vomitorium_Frame_R
+[16_PHASE8_FACADE_ELEVATION] direct_objects=30 children=
+  P8_Attic_Crown_Cornice, P8_Attic_Pilaster_Left, P8_Attic_Pilaster_Right, P8_Attic_Wall, P8_Attic_Window_Frame, P8_Entablature_L1, P8_Entablature_L2, P8_Entablature_L3, P8_L2_Arch, P8_L2_Capital_Left, P8_L2_Capital_Right, P8_L2_Col_Left, P8_L2_Col_Right, P8_L2_Pedestal_Left, P8_L2_Pedestal_Right, P8_L2_Pier_Left, P8_L2_Pier_Right, P8_L3_Arch, P8_L3_Capital_Left, P8_L3_Capital_Right, P8_L3_Col_Left, P8_L3_Col_Right, P8_L3_Pedestal_Left, P8_L3_Pedestal_Right, P8_L3_Pier_Left, P8_L3_Pier_Right, P8_Velarium_Corbel_Left, P8_Velarium_Corbel_Right, P8_Velarium_Mast_Left, P8_Velarium_Mast_Right
+[17_PHASE9_HYPOGEUM_SUBSTRUCTURES] direct_objects=53 children=
+  P9_Arena_Timber_Beam_01, P9_Arena_Timber_Beam_02, P9_Arena_Timber_Beam_03, P9_Arena_Timber_Beam_04, P9_Carcer_North_01, P9_Carcer_North_02, P9_Carcer_South_01, P9_Carcer_South_02, P9_Drainage_Channel, P9_External_Access_Ramp, P9_External_Ramp_Wall_N, P9_External_Ramp_Wall_S, P9_Hoist_Shaft_01, P9_Hoist_Shaft_02, P9_Hoist_Shaft_03, P9_Hoist_Shaft_04, P9_Hypo_Floor_Longitudinal, P9_Hypo_Floor_Transverse, P9_Hypo_Long_Wall_North, P9_Hypo_Long_Wall_South, P9_Hypo_Stair_Support, P9_Hypo_Step_01, P9_Hypo_Step_02, P9_Hypo_Step_03, P9_Hypo_Step_04, P9_Hypo_Step_05, P9_Hypo_Step_06, P9_Hypo_Step_07, P9_Hypo_Step_08, P9_Hypo_Step_09, P9_Hypo_Step_10, P9_Hypo_Step_11, P9_Hypo_Step_12, P9_Hypo_Step_13, P9_Hypo_Step_14, P9_Hypo_Step_15, P9_Hypo_Step_16, P9_Hypo_Step_17, P9_Hypo_Step_18, P9_Hypo_Step_19, P9_Hypo_Step_20, P9_Hypo_Trans_Arch_01, P9_Hypo_Trans_Arch_02, P9_Hypo_Trans_Arch_03, P9_Hypo_Trans_Arch_04, P9_Hypo_Trans_Wall_East, P9_Hypo_Trans_Wall_West, P9_Hypo_Vault_East, P9_Hypo_Vault_West, P9_Trapdoor_Hatch_01, P9_Trapdoor_Hatch_02, P9_Trapdoor_Hatch_03, P9_Trapdoor_Hatch_04
+[18_PHASE10_GLOBAL_INTEGRATION] direct_objects=23 children=
+  P10_Integ_Arena_Deck_Section, P10_Integ_Arena_Podium_Perimeter, P10_Integ_Exterior_Perimeter, P10_Integ_Facade_Level_1_Ground, P10_Integ_Facade_Level_2_Second, P10_Integ_Facade_Level_3_Third, P10_Integ_Facade_Level_4_Attic, P10_Integ_Hypogeum_Interface, P10_Integ_Podium_Pluteus, P10_Integ_Podium_Wall_Segment, P10_Integ_Praecinctio_Media, P10_Integ_Radial_Staircase, P10_Integ_Radial_Wall_Left, P10_Integ_Radial_Wall_Right, P10_Integ_Raking_Vault_Ima, P10_Integ_Raking_Vault_Media, P10_Integ_Seating_Tiers_Ima, P10_Integ_Seating_Tiers_Media, P10_Integ_Seating_Tiers_Summa, P10_Integ_Vault_Inner_Annular, P10_Integ_Vault_Middle_Annular, P10_Integ_Vault_Outer_Annular, P10_Integ_Velarium_Mast
+[19_PHASE10_2_PROVISIONAL_STRUCTURE] direct_objects=8 children=
+  P10_2_Audit_Discrepancy_Indicator, P10_2_Audit_Discrepancy_Label, P10_2_Prov_Attic_Backing_Wall, P10_2_Prov_Raking_Vault_Summa, P10_2_Prov_Upper_Gallery_Vault_L2, P10_2_Prov_Upper_Porticus_Floor_L3, P10_2_Prov_Upper_Radial_Wall_Left, P10_2_Prov_Upper_Radial_Wall_Right
+[20_PHASE10_3_CORRECTED_INTEGRATION] direct_objects=23 children=
+  P10_3_Arena_Deck_Section, P10_3_Arena_Podium_Perimeter, P10_3_Exterior_Perimeter, P10_3_Facade_Level_1_Ground, P10_3_Facade_Level_2_Second, P10_3_Facade_Level_3_Third, P10_3_Facade_Level_4_Attic, P10_3_Hypogeum_Interface, P10_3_Podium_Pluteus, P10_3_Podium_Wall_Segment, P10_3_Praecinctio_Media, P10_3_Radial_Staircase, P10_3_Radial_Wall_Left, P10_3_Radial_Wall_Right, P10_3_Raking_Vault_Ima, P10_3_Raking_Vault_Media, P10_3_Seating_Tiers_Ima, P10_3_Seating_Tiers_Media, P10_3_Seating_Tiers_Summa, P10_3_Vault_Inner_Annular, P10_3_Vault_Middle_Annular, P10_3_Vault_Outer_Annular, P10_3_Velarium_Mast
+[21_PHASE10_3_PROVISIONAL_STRUCTURE] direct_objects=6 children=
+  P10_3_Prov_Attic_Backing_Wall, P10_3_Prov_Raking_Vault_Summa, P10_3_Prov_Upper_Gallery_Vault_L2, P10_3_Prov_Upper_Porticus_Floor_L3, P10_3_Prov_Upper_Radial_Wall_Left, P10_3_Prov_Upper_Radial_Wall_Right
+[22_P11A_Module_1_Pos1_North] direct_objects=27 children=
+  M1_Arena_Deck_Section, M1_Facade_Level_1_Ground, M1_Facade_Level_2_Second, M1_Facade_Level_3_Third, M1_Facade_Level_4_Attic, M1_Hypogeum_Interface, M1_Podium_Pluteus, M1_Podium_Wall_Segment, M1_Praecinctio_Media, M1_Prov_Attic_Backing_Wall, M1_Prov_Raking_Vault_Summa, M1_Prov_Upper_Gallery_Vault_L2, M1_Prov_Upper_Porticus_Floor_L3, M1_Prov_Upper_Radial_Wall_Left, M1_Prov_Upper_Radial_Wall_Right, M1_Radial_Staircase, M1_Radial_Wall_Left, M1_Radial_Wall_Right, M1_Raking_Vault_Ima, M1_Raking_Vault_Media, M1_Seating_Tiers_Ima, M1_Seating_Tiers_Media, M1_Seating_Tiers_Summa, M1_Vault_Inner_Annular, M1_Vault_Middle_Annular, M1_Vault_Outer_Annular, M1_Velarium_Mast
+[22_P11A_Module_2_Pos2_South] direct_objects=27 children=
+  M2_Arena_Deck_Section, M2_Facade_Level_1_Ground, M2_Facade_Level_2_Second, M2_Facade_Level_3_Third, M2_Facade_Level_4_Attic, M2_Hypogeum_Interface, M2_Podium_Pluteus, M2_Podium_Wall_Segment, M2_Praecinctio_Media, M2_Prov_Attic_Backing_Wall, M2_Prov_Raking_Vault_Summa, M2_Prov_Upper_Gallery_Vault_L2, M2_Prov_Upper_Porticus_Floor_L3, M2_Prov_Upper_Radial_Wall_Left, M2_Prov_Upper_Radial_Wall_Right, M2_Radial_Staircase, M2_Radial_Wall_Left, M2_Radial_Wall_Right, M2_Raking_Vault_Ima, M2_Raking_Vault_Media, M2_Seating_Tiers_Ima, M2_Seating_Tiers_Media, M2_Seating_Tiers_Summa, M2_Vault_Inner_Annular, M2_Vault_Middle_Annular, M2_Vault_Outer_Annular, M2_Velarium_Mast
+[22_P11A_Module_3_Pos3_East] direct_objects=27 children=
+  M3_Arena_Deck_Section, M3_Facade_Level_1_Ground, M3_Facade_Level_2_Second, M3_Facade_Level_3_Third, M3_Facade_Level_4_Attic, M3_Hypogeum_Interface, M3_Podium_Pluteus, M3_Podium_Wall_Segment, M3_Praecinctio_Media, M3_Prov_Attic_Backing_Wall, M3_Prov_Raking_Vault_Summa, M3_Prov_Upper_Gallery_Vault_L2, M3_Prov_Upper_Porticus_Floor_L3, M3_Prov_Upper_Radial_Wall_Left, M3_Prov_Upper_Radial_Wall_Right, M3_Radial_Staircase, M3_Radial_Wall_Left, M3_Radial_Wall_Right, M3_Raking_Vault_Ima, M3_Raking_Vault_Media, M3_Seating_Tiers_Ima, M3_Seating_Tiers_Media, M3_Seating_Tiers_Summa, M3_Vault_Inner_Annular, M3_Vault_Middle_Annular, M3_Vault_Outer_Annular, M3_Velarium_Mast
+[22_P11A_Module_4_Pos4_West] direct_objects=27 children=
+  M4_Arena_Deck_Section, M4_Facade_Level_1_Ground, M4_Facade_Level_2_Second, M4_Facade_Level_3_Third, M4_Facade_Level_4_Attic, M4_Hypogeum_Interface, M4_Podium_Pluteus, M4_Podium_Wall_Segment, M4_Praecinctio_Media, M4_Prov_Attic_Backing_Wall, M4_Prov_Raking_Vault_Summa, M4_Prov_Upper_Gallery_Vault_L2, M4_Prov_Upper_Porticus_Floor_L3, M4_Prov_Upper_Radial_Wall_Left, M4_Prov_Upper_Radial_Wall_Right, M4_Radial_Staircase, M4_Radial_Wall_Left, M4_Radial_Wall_Right, M4_Raking_Vault_Ima, M4_Raking_Vault_Media, M4_Seating_Tiers_Ima, M4_Seating_Tiers_Media, M4_Seating_Tiers_Summa, M4_Vault_Inner_Annular, M4_Vault_Middle_Annular, M4_Vault_Outer_Annular, M4_Velarium_Mast
+[22_P11A_Module_5_Pos5_NE] direct_objects=27 children=
+  M5_Arena_Deck_Section, M5_Facade_Level_1_Ground, M5_Facade_Level_2_Second, M5_Facade_Level_3_Third, M5_Facade_Level_4_Attic, M5_Hypogeum_Interface, M5_Podium_Pluteus, M5_Podium_Wall_Segment, M5_Praecinctio_Media, M5_Prov_Attic_Backing_Wall, M5_Prov_Raking_Vault_Summa, M5_Prov_Upper_Gallery_Vault_L2, M5_Prov_Upper_Porticus_Floor_L3, M5_Prov_Upper_Radial_Wall_Left, M5_Prov_Upper_Radial_Wall_Right, M5_Radial_Staircase, M5_Radial_Wall_Left, M5_Radial_Wall_Right, M5_Raking_Vault_Ima, M5_Raking_Vault_Media, M5_Seating_Tiers_Ima, M5_Seating_Tiers_Media, M5_Seating_Tiers_Summa, M5_Vault_Inner_Annular, M5_Vault_Middle_Annular, M5_Vault_Outer_Annular, M5_Velarium_Mast
+[22_P11A_Module_6_Pos6_NW] direct_objects=27 children=
+  M6_Arena_Deck_Section, M6_Facade_Level_1_Ground, M6_Facade_Level_2_Second, M6_Facade_Level_3_Third, M6_Facade_Level_4_Attic, M6_Hypogeum_Interface, M6_Podium_Pluteus, M6_Podium_Wall_Segment, M6_Praecinctio_Media, M6_Prov_Attic_Backing_Wall, M6_Prov_Raking_Vault_Summa, M6_Prov_Upper_Gallery_Vault_L2, M6_Prov_Upper_Porticus_Floor_L3, M6_Prov_Upper_Radial_Wall_Left, M6_Prov_Upper_Radial_Wall_Right, M6_Radial_Staircase, M6_Radial_Wall_Left, M6_Radial_Wall_Right, M6_Raking_Vault_Ima, M6_Raking_Vault_Media, M6_Seating_Tiers_Ima, M6_Seating_Tiers_Media, M6_Seating_Tiers_Summa, M6_Vault_Inner_Annular, M6_Vault_Middle_Annular, M6_Vault_Outer_Annular, M6_Velarium_Mast
+[22_P11A_Module_7_Pos7_SW] direct_objects=27 children=
+  M7_Arena_Deck_Section, M7_Facade_Level_1_Ground, M7_Facade_Level_2_Second, M7_Facade_Level_3_Third, M7_Facade_Level_4_Attic, M7_Hypogeum_Interface, M7_Podium_Pluteus, M7_Podium_Wall_Segment, M7_Praecinctio_Media, M7_Prov_Attic_Backing_Wall, M7_Prov_Raking_Vault_Summa, M7_Prov_Upper_Gallery_Vault_L2, M7_Prov_Upper_Porticus_Floor_L3, M7_Prov_Upper_Radial_Wall_Left, M7_Prov_Upper_Radial_Wall_Right, M7_Radial_Staircase, M7_Radial_Wall_Left, M7_Radial_Wall_Right, M7_Raking_Vault_Ima, M7_Raking_Vault_Media, M7_Seating_Tiers_Ima, M7_Seating_Tiers_Media, M7_Seating_Tiers_Summa, M7_Vault_Inner_Annular, M7_Vault_Middle_Annular, M7_Vault_Outer_Annular, M7_Velarium_Mast
+[22_P11A_Module_8_Pos8_SE] direct_objects=27 children=
+  M8_Arena_Deck_Section, M8_Facade_Level_1_Ground, M8_Facade_Level_2_Second, M8_Facade_Level_3_Third, M8_Facade_Level_4_Attic, M8_Hypogeum_Interface, M8_Podium_Pluteus, M8_Podium_Wall_Segment, M8_Praecinctio_Media, M8_Prov_Attic_Backing_Wall, M8_Prov_Raking_Vault_Summa, M8_Prov_Upper_Gallery_Vault_L2, M8_Prov_Upper_Porticus_Floor_L3, M8_Prov_Upper_Radial_Wall_Left, M8_Prov_Upper_Radial_Wall_Right, M8_Radial_Staircase, M8_Radial_Wall_Left, M8_Radial_Wall_Right, M8_Raking_Vault_Ima, M8_Raking_Vault_Media, M8_Seating_Tiers_Ima, M8_Seating_Tiers_Media, M8_Seating_Tiers_Summa, M8_Vault_Inner_Annular, M8_Vault_Middle_Annular, M8_Vault_Outer_Annular, M8_Velarium_Mast
+[22_PHASE11A_CIRCUMFERENTIAL_TEST] direct_objects=2 children=22_P11A_Module_1_Pos1_North, 22_P11A_Module_2_Pos2_South, 22_P11A_Module_3_Pos3_East, 22_P11A_Module_4_Pos4_West, 22_P11A_Module_5_Pos5_NE, 22_P11A_Module_6_Pos6_NW, 22_P11A_Module_7_Pos7_SW, 22_P11A_Module_8_Pos8_SE
+  P10_3_Arena_Podium_Perimeter, P10_3_Exterior_Perimeter
+[23_PHASE11B_FULL_MONUMENT] direct_objects=0 children=P11B_01_PRIMARY_ARCHITECTURE, P11B_02_ESTIMATED_FOURTH_ATTIC, P11B_03_CONJECTURAL_VELARIUM_RIGGING, P11B_04_ESTIMATED_INTERNAL_STRUCTURE, P11B_05_HYPOGEUM_SUBSTRUCTURES, P11B_06_REFERENCE_GEOMETRY, P11B_05_HYPOGEUM_FULL
+[24_PHASE11B_3_CORRECTIONS] direct_objects=1 children=
+  P11B_3_Level_2_Ambulatory_Floor_Slab_Ring
+[25_PHASE12_1_FACADE_PROTOTYPE] direct_objects=0 children=P12_1_MASTER_PROTOTYPE, P12_1_TEST_POS1_NORTH, P12_1_TEST_POS2_EAST, P12_1_TEST_POS3_DIAGONAL
+[26_PHASE12_1_2_CORRECTED_PROTOTYPE] direct_objects=0 children=P12_1_2_CORRECTED_MASTER, P12_1_2_CORRECTED_NORTH, P12_1_2_RADIAL_EXPERIMENT
+[27_PHASE12_1_3_RADIAL_VERIFICATION] direct_objects=0 children=P12_1_3_METHOD_A_RIGID, P12_1_3_METHOD_B_CURVATURE, P12_1_3_METHOD_C_ORIGIN_RADIAL, P12_1_3_CORRECTED_PROTOTYPE
+[Arcade_Prototype] direct_objects=5 children=
+  Bay_Arch, Bay_Engaged_Column_1, Bay_Engaged_Column_2, Bay_Pier_Left, Bay_Pier_Right
+[Arena_Podium_Doors] direct_objects=6 children=
+  Arena_Door_1, Arena_Door_2, Arena_Door_3, Arena_Door_4, Arena_Door_5, Arena_Door_6
+[Collection] direct_objects=26 children=
+  Arcade_Bay_Count_Text, Arena_Dim_Annotation, Arena_Door_1, Arena_Door_2, Arena_Door_3, Arena_Door_4, Arena_Door_5, Arena_Door_6, Axis_Empty, Bay_Arch, Bay_Engaged_Column_1, Bay_Engaged_Column_2, Bay_Pier_Left, Bay_Pier_Right, Cube, Exterior_Dim_Annotation, Facade_Thickness_Text, Grid_Floor, Ground_Plane, Structural_Footprint_Inner, X_Axis_Shaft, X_Axis_Tip, X_Label, Y_Axis_Shaft, Y_Axis_Tip, Y_Label
+[Exterior_Perimeter] direct_objects=1 children=
+  Exterior_Perimeter_Guide
+[P11B_01_PRIMARY_ARCHITECTURE] direct_objects=16 children=
+  P11B_64_Radial_Walls, P11B_Arena_Sand_Floor, P11B_Cavea_Seating_Ima_Ring, P11B_Cavea_Seating_Media_Ring, P11B_Cavea_Seating_Summa_Ring, P11B_Facade_Level_1_Ground_Ring, P11B_Facade_Level_2_Second_Ring, P11B_Facade_Level_3_Third_Ring, P11B_Podium_Pluteus_Ring, P11B_Podium_Wall_Ring, P11B_Praecinctio_Media_Promenade, P11B_Raking_Vault_Ima_Ring, P11B_Raking_Vault_Media_Ring, P11B_Vault_Inner_Annular_Ring, P11B_Vault_Middle_Annular_Ring, P11B_Vault_Outer_Annular_Ring
+[P11B_02_ESTIMATED_FOURTH_ATTIC] direct_objects=1 children=
+  P11B_Facade_Level_4_Attic_Ring
+[P11B_03_CONJECTURAL_VELARIUM_RIGGING] direct_objects=1 children=
+  P11B_Velarium_Masts_64
+[P11B_04_ESTIMATED_INTERNAL_STRUCTURE] direct_objects=5 children=
+  P11B_64_Upper_Radial_Buttresses, P11B_Attic_Backing_Wall_Ring, P11B_Summa_Cavea_Raking_Vault_Ring, P11B_Upper_Gallery_Vault_L2_Ring, P11B_Upper_Porticus_Floor_L3_Ring
+[P11B_05_HYPOGEUM_FULL] direct_objects=53 children=
+  P9_Arena_Timber_Beam_01, P9_Arena_Timber_Beam_02, P9_Arena_Timber_Beam_03, P9_Arena_Timber_Beam_04, P9_Carcer_North_01, P9_Carcer_North_02, P9_Carcer_South_01, P9_Carcer_South_02, P9_Drainage_Channel, P9_External_Access_Ramp, P9_External_Ramp_Wall_N, P9_External_Ramp_Wall_S, P9_Hoist_Shaft_01, P9_Hoist_Shaft_02, P9_Hoist_Shaft_03, P9_Hoist_Shaft_04, P9_Hypo_Floor_Longitudinal, P9_Hypo_Floor_Transverse, P9_Hypo_Long_Wall_North, P9_Hypo_Long_Wall_South, P9_Hypo_Stair_Support, P9_Hypo_Step_01, P9_Hypo_Step_02, P9_Hypo_Step_03, P9_Hypo_Step_04, P9_Hypo_Step_05, P9_Hypo_Step_06, P9_Hypo_Step_07, P9_Hypo_Step_08, P9_Hypo_Step_09, P9_Hypo_Step_10, P9_Hypo_Step_11, P9_Hypo_Step_12, P9_Hypo_Step_13, P9_Hypo_Step_14, P9_Hypo_Step_15, P9_Hypo_Step_16, P9_Hypo_Step_17, P9_Hypo_Step_18, P9_Hypo_Step_19, P9_Hypo_Step_20, P9_Hypo_Trans_Arch_01, P9_Hypo_Trans_Arch_02, P9_Hypo_Trans_Arch_03, P9_Hypo_Trans_Arch_04, P9_Hypo_Trans_Wall_East, P9_Hypo_Trans_Wall_West, P9_Hypo_Vault_East, P9_Hypo_Vault_West, P9_Trapdoor_Hatch_01, P9_Trapdoor_Hatch_02, P9_Trapdoor_Hatch_03, P9_Trapdoor_Hatch_04
+[P11B_05_HYPOGEUM_SUBSTRUCTURES] direct_objects=2 children=
+  P11B_Hypogeum_Central_Trench, P11B_Hypogeum_Transverse_Corridor
+[P11B_06_REFERENCE_GEOMETRY] direct_objects=2 children=
+  P10_3_Arena_Podium_Perimeter, P10_3_Exterior_Perimeter
+[P12_1_2_CORRECTED_MASTER] direct_objects=15 children=
+  P12_1_2_L1_Arch_Voussoirs, P12_1_2_L1_Engaged_Columns, P12_1_2_L1_Entablature, P12_1_2_L1_Piers_Ashlar, P12_1_2_L2_Arch_Voussoirs, P12_1_2_L2_Engaged_Columns, P12_1_2_L2_Entablature, P12_1_2_L2_Pedestals_Piers, P12_1_2_L3_Arch_Voussoirs, P12_1_2_L3_Engaged_Columns, P12_1_2_L3_Entablature, P12_1_2_L3_Pedestals_Piers, P12_1_2_L4_Attic_Crown_Cornice, P12_1_2_L4_Attic_Pilasters, P12_1_2_L4_Attic_Wall_Window
+[P12_1_2_CORRECTED_NORTH] direct_objects=15 children=
+  P12_1_2_North_L1_Arch_Voussoirs, P12_1_2_North_L1_Engaged_Columns, P12_1_2_North_L1_Entablature, P12_1_2_North_L1_Piers_Ashlar, P12_1_2_North_L2_Arch_Voussoirs, P12_1_2_North_L2_Engaged_Columns, P12_1_2_North_L2_Entablature, P12_1_2_North_L2_Pedestals_Piers, P12_1_2_North_L3_Arch_Voussoirs, P12_1_2_North_L3_Engaged_Columns, P12_1_2_North_L3_Entablature, P12_1_2_North_L3_Pedestals_Piers, P12_1_2_North_L4_Attic_Crown_Cornice, P12_1_2_North_L4_Attic_Pilasters, P12_1_2_North_L4_Attic_Wall_Window
+[P12_1_2_RADIAL_EXPERIMENT] direct_objects=24 children=
+  MethodA_Left_Course_1, MethodA_Left_Course_2, MethodA_Left_Course_3, MethodA_Left_Course_4, MethodA_Left_Course_5, MethodA_Left_Course_6, MethodA_Right_Course_1, MethodA_Right_Course_2, MethodA_Right_Course_3, MethodA_Right_Course_4, MethodA_Right_Course_5, MethodA_Right_Course_6, MethodB_Left_Course_1, MethodB_Left_Course_2, MethodB_Left_Course_3, MethodB_Left_Course_4, MethodB_Left_Course_5, MethodB_Left_Course_6, MethodB_Right_Course_1, MethodB_Right_Course_2, MethodB_Right_Course_3, MethodB_Right_Course_4, MethodB_Right_Course_5, MethodB_Right_Course_6
+[P12_1_3_CORRECTED_PROTOTYPE] direct_objects=15 children=P12_1_3_METHOD_C_PLACED_NORTH
+  P12_1_3_L1_Arch_Voussoirs, P12_1_3_L1_Engaged_Columns, P12_1_3_L1_Entablature, P12_1_3_L1_Piers_Ashlar, P12_1_3_L2_Arch_Voussoirs, P12_1_3_L2_Engaged_Columns, P12_1_3_L2_Entablature, P12_1_3_L2_Pedestals_Piers, P12_1_3_L3_Arch_Voussoirs, P12_1_3_L3_Engaged_Columns, P12_1_3_L3_Entablature, P12_1_3_L3_Pedestals_Piers, P12_1_3_L4_Attic_Crown_Cornice, P12_1_3_L4_Attic_Pilasters, P12_1_3_L4_Attic_Wall_Window
+[P12_1_3_METHOD_A_RIGID] direct_objects=36 children=
+  MethodA_Diag_Left_C1, MethodA_Diag_Left_C2, MethodA_Diag_Left_C3, MethodA_Diag_Left_C4, MethodA_Diag_Left_C5, MethodA_Diag_Left_C6, MethodA_Diag_Right_C1, MethodA_Diag_Right_C2, MethodA_Diag_Right_C3, MethodA_Diag_Right_C4, MethodA_Diag_Right_C5, MethodA_Diag_Right_C6, MethodA_East_Left_C1, MethodA_East_Left_C2, MethodA_East_Left_C3, MethodA_East_Left_C4, MethodA_East_Left_C5, MethodA_East_Left_C6, MethodA_East_Right_C1, MethodA_East_Right_C2, MethodA_East_Right_C3, MethodA_East_Right_C4, MethodA_East_Right_C5, MethodA_East_Right_C6, MethodA_North_Left_C1, MethodA_North_Left_C2, MethodA_North_Left_C3, MethodA_North_Left_C4, MethodA_North_Left_C5, MethodA_North_Left_C6, MethodA_North_Right_C1, MethodA_North_Right_C2, MethodA_North_Right_C3, MethodA_North_Right_C4, MethodA_North_Right_C5, MethodA_North_Right_C6
+[P12_1_3_METHOD_B_CURVATURE] direct_objects=36 children=
+  MethodB_Diag_Left_C1, MethodB_Diag_Left_C2, MethodB_Diag_Left_C3, MethodB_Diag_Left_C4, MethodB_Diag_Left_C5, MethodB_Diag_Left_C6, MethodB_Diag_Right_C1, MethodB_Diag_Right_C2, MethodB_Diag_Right_C3, MethodB_Diag_Right_C4, MethodB_Diag_Right_C5, MethodB_Diag_Right_C6, MethodB_East_Left_C1, MethodB_East_Left_C2, MethodB_East_Left_C3, MethodB_East_Left_C4, MethodB_East_Left_C5, MethodB_East_Left_C6, MethodB_East_Right_C1, MethodB_East_Right_C2, MethodB_East_Right_C3, MethodB_East_Right_C4, MethodB_East_Right_C5, MethodB_East_Right_C6, MethodB_North_Left_C1, MethodB_North_Left_C2, MethodB_North_Left_C3, MethodB_North_Left_C4, MethodB_North_Left_C5, MethodB_North_Left_C6, MethodB_North_Right_C1, MethodB_North_Right_C2, MethodB_North_Right_C3, MethodB_North_Right_C4, MethodB_North_Right_C5, MethodB_North_Right_C6
+[P12_1_3_METHOD_C_ORIGIN_RADIAL] direct_objects=36 children=
+  MethodC_Diag_Left_C1, MethodC_Diag_Left_C2, MethodC_Diag_Left_C3, MethodC_Diag_Left_C4, MethodC_Diag_Left_C5, MethodC_Diag_Left_C6, MethodC_Diag_Right_C1, MethodC_Diag_Right_C2, MethodC_Diag_Right_C3, MethodC_Diag_Right_C4, MethodC_Diag_Right_C5, MethodC_Diag_Right_C6, MethodC_East_Left_C1, MethodC_East_Left_C2, MethodC_East_Left_C3, MethodC_East_Left_C4, MethodC_East_Left_C5, MethodC_East_Left_C6, MethodC_East_Right_C1, MethodC_East_Right_C2, MethodC_East_Right_C3, MethodC_East_Right_C4, MethodC_East_Right_C5, MethodC_East_Right_C6, MethodC_North_Left_C1, MethodC_North_Left_C2, MethodC_North_Left_C3, MethodC_North_Left_C4, MethodC_North_Left_C5, MethodC_North_Left_C6, MethodC_North_Right_C1, MethodC_North_Right_C2, MethodC_North_Right_C3, MethodC_North_Right_C4, MethodC_North_Right_C5, MethodC_North_Right_C6
+[P12_1_3_METHOD_C_PLACED_NORTH] direct_objects=15 children=
+  P12_1_3_North_L1_Arch_Voussoirs, P12_1_3_North_L1_Engaged_Columns, P12_1_3_North_L1_Entablature, P12_1_3_North_L1_Piers_Ashlar, P12_1_3_North_L2_Arch_Voussoirs, P12_1_3_North_L2_Engaged_Columns, P12_1_3_North_L2_Entablature, P12_1_3_North_L2_Pedestals_Piers, P12_1_3_North_L3_Arch_Voussoirs, P12_1_3_North_L3_Engaged_Columns, P12_1_3_North_L3_Entablature, P12_1_3_North_L3_Pedestals_Piers, P12_1_3_North_L4_Attic_Crown_Cornice, P12_1_3_North_L4_Attic_Pilasters, P12_1_3_North_L4_Attic_Wall_Window
+[P12_1_MASTER_PROTOTYPE] direct_objects=15 children=
+  P12_1_L1_Arch_Voussoirs, P12_1_L1_Engaged_Columns, P12_1_L1_Entablature, P12_1_L1_Piers_Ashlar, P12_1_L2_Arch_Voussoirs, P12_1_L2_Engaged_Columns, P12_1_L2_Entablature, P12_1_L2_Pedestals_Piers, P12_1_L3_Arch_Voussoirs, P12_1_L3_Engaged_Columns, P12_1_L3_Entablature, P12_1_L3_Pedestals_Piers, P12_1_L4_Attic_Crown_Cornice, P12_1_L4_Attic_Pilasters, P12_1_L4_Attic_Wall_Window
+[P12_1_TEST_POS1_NORTH] direct_objects=15 children=
+  P12_1_North_L1_Arch_Voussoirs, P12_1_North_L1_Engaged_Columns, P12_1_North_L1_Entablature, P12_1_North_L1_Piers_Ashlar, P12_1_North_L2_Arch_Voussoirs, P12_1_North_L2_Engaged_Columns, P12_1_North_L2_Entablature, P12_1_North_L2_Pedestals_Piers, P12_1_North_L3_Arch_Voussoirs, P12_1_North_L3_Engaged_Columns, P12_1_North_L3_Entablature, P12_1_North_L3_Pedestals_Piers, P12_1_North_L4_Attic_Crown_Cornice, P12_1_North_L4_Attic_Pilasters, P12_1_North_L4_Attic_Wall_Window
+[P12_1_TEST_POS2_EAST] direct_objects=15 children=
+  P12_1_East_L1_Arch_Voussoirs, P12_1_East_L1_Engaged_Columns, P12_1_East_L1_Entablature, P12_1_East_L1_Piers_Ashlar, P12_1_East_L2_Arch_Voussoirs, P12_1_East_L2_Engaged_Columns, P12_1_East_L2_Entablature, P12_1_East_L2_Pedestals_Piers, P12_1_East_L3_Arch_Voussoirs, P12_1_East_L3_Engaged_Columns, P12_1_East_L3_Entablature, P12_1_East_L3_Pedestals_Piers, P12_1_East_L4_Attic_Crown_Cornice, P12_1_East_L4_Attic_Pilasters, P12_1_East_L4_Attic_Wall_Window
+[P12_1_TEST_POS3_DIAGONAL] direct_objects=15 children=
+  P12_1_Diag_L1_Arch_Voussoirs, P12_1_Diag_L1_Engaged_Columns, P12_1_Diag_L1_Entablature, P12_1_Diag_L1_Piers_Ashlar, P12_1_Diag_L2_Arch_Voussoirs, P12_1_Diag_L2_Engaged_Columns, P12_1_Diag_L2_Entablature, P12_1_Diag_L2_Pedestals_Piers, P12_1_Diag_L3_Arch_Voussoirs, P12_1_Diag_L3_Engaged_Columns, P12_1_Diag_L3_Entablature, P12_1_Diag_L3_Pedestals_Piers, P12_1_Diag_L4_Attic_Crown_Cornice, P12_1_Diag_L4_Attic_Pilasters, P12_1_Diag_L4_Attic_Wall_Window
+[Radial_Guides] direct_objects=12 children=
+  Radial_Guide_01, Radial_Guide_02, Radial_Guide_03, Radial_Guide_04, Radial_Guide_05, Radial_Guide_06, Radial_Guide_07, Radial_Guide_08, Radial_Guide_09, Radial_Guide_10, Radial_Guide_11, Radial_Guide_12
+[Stone_Prototypes] direct_objects=5 children=
+  Stone_Arch_Proto, Stone_Column_1_Proto, Stone_Column_2_Proto, Stone_Pier_Left_Proto, Stone_Pier_Right_Proto
+[Underground_Guides] direct_objects=4 children=
+  External_Ramp, Underground_Gallery_1, Underground_Gallery_2, Underground_Staircase_1
+
+7. COMPLETE SCENE OBJECT INVENTORY
+Format: object | type | collection membership | dimensions (m for geometry; text/camera dimensions are Blender bounds) | mesh vertices/faces
+Arcade_Bay_Count_Text | FONT | 03_ARCADE_BAYS,Collection | (20.735, 0.924, 0.0) | -
+Arena_Dim_Annotation | FONT | 08_GUIDES,Collection | (15.89, 1.4, 0.0) | -
+Arena_Door_1 | MESH | Arena_Podium_Doors,Collection | (0.75, 0.25, 1.25) | 8/6
+Arena_Door_2 | MESH | Arena_Podium_Doors,Collection | (0.75, 0.25, 1.25) | 8/6
+Arena_Door_3 | MESH | Arena_Podium_Doors,Collection | (0.75, 0.25, 1.25) | 8/6
+Arena_Door_4 | MESH | Arena_Podium_Doors,Collection | (0.75, 0.25, 1.25) | 8/6
+Arena_Door_5 | MESH | Arena_Podium_Doors,Collection | (0.75, 0.25, 1.25) | 8/6
+Arena_Door_6 | MESH | Arena_Podium_Doors,Collection | (0.75, 0.25, 1.25) | 8/6
+Arena_Ellipse | MESH | 00_REFERENCES,00_REFERENCES.001 | (64.0, 39.0, 0.0) | 128/0
+Arena_Podium_Wall | MESH | 02_EXTERIOR_STRUCTURE | (176.0, 107.25, 0.0) | 256/0
+Audit_Fill_Light | LIGHT | Scene Collection | (0.0, 0.0, 0.0) | -
+Audit_Sun_Light | LIGHT | Scene Collection | (0.0, 0.0, 0.0) | -
+Axis_Empty | EMPTY | 08_GUIDES,Collection | (0.0, 0.0, 0.0) | -
+Bay_Arch | MESH | Arcade_Prototype,Collection | (10.6, 10.6, 0.6) | 576/576
+Bay_Arch_Bay1 | MESH | 03_ARCADE_BAYS | (10.6, 10.6, 0.6) | 576/576
+Bay_Arch_Bay10 | MESH | 03_ARCADE_BAYS | (10.6, 10.6, 0.6) | 576/576
+Bay_Arch_Bay11 | MESH | 03_ARCADE_BAYS | (10.6, 10.6, 0.6) | 576/576
+Bay_Arch_Bay12 | MESH | 03_ARCADE_BAYS | (10.6, 10.6, 0.6) | 576/576
+Bay_Arch_Bay2 | MESH | 03_ARCADE_BAYS | (10.6, 10.6, 0.6) | 576/576
+Bay_Arch_Bay3 | MESH | 03_ARCADE_BAYS | (10.6, 10.6, 0.6) | 576/576
+Bay_Arch_Bay4 | MESH | 03_ARCADE_BAYS | (10.6, 10.6, 0.6) | 576/576
+Bay_Arch_Bay5 | MESH | 03_ARCADE_BAYS | (10.6, 10.6, 0.6) | 576/576
+Bay_Arch_Bay6 | MESH | 03_ARCADE_BAYS | (10.6, 10.6, 0.6) | 576/576
+Bay_Arch_Bay7 | MESH | 03_ARCADE_BAYS | (10.6, 10.6, 0.6) | 576/576
+Bay_Arch_Bay8 | MESH | 03_ARCADE_BAYS | (10.6, 10.6, 0.6) | 576/576
+Bay_Arch_Bay9 | MESH | 03_ARCADE_BAYS | (10.6, 10.6, 0.6) | 576/576
+Bay_Engaged_Column_1 | MESH | Arcade_Prototype,Collection | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_1_Bay1 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_1_Bay10 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_1_Bay11 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_1_Bay12 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_1_Bay2 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_1_Bay3 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_1_Bay4 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_1_Bay5 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_1_Bay6 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_1_Bay7 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_1_Bay8 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_1_Bay9 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2 | MESH | Arcade_Prototype,Collection | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2_Bay1 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2_Bay10 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2_Bay11 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2_Bay12 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2_Bay2 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2_Bay3 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2_Bay4 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2_Bay5 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2_Bay6 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2_Bay7 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2_Bay8 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Engaged_Column_2_Bay9 | MESH | 03_ARCADE_BAYS | (0.5, 0.5, 10.0) | 64/34
+Bay_Pier_Left | MESH | Arcade_Prototype,Collection | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Left_Bay1 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Left_Bay10 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Left_Bay11 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Left_Bay12 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Left_Bay2 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Left_Bay3 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Left_Bay4 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Left_Bay5 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Left_Bay6 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Left_Bay7 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Left_Bay8 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Left_Bay9 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right | MESH | Arcade_Prototype,Collection | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right_Bay1 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right_Bay10 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right_Bay11 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right_Bay12 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right_Bay2 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right_Bay3 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right_Bay4 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right_Bay5 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right_Bay6 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right_Bay7 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right_Bay8 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Bay_Pier_Right_Bay9 | MESH | 03_ARCADE_BAYS | (1.0, 1.0, 10.0) | 64/34
+Cam_P12_1_01_Before | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_1_02_Front | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_1_03_Oblique | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_1_04_Closeup | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_1_05_Aerial | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_1_06_Context | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_2_01_OrigProto | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_2_02_L1_Closeup | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_2_03_L2_Details | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_2_04_L3_Details | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_2_05_Entablature | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_2_06_North_Joint | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_2_07_East_Joint | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_2_08_Diag_Joint | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_2_09_Comparison | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_2_10_StateA | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_2_11_StateB | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_2_12_CorrProto | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_3_01_North | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_3_02_East | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_3_03_Diag | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_3_04_InnerJoint | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_3_05_OuterFacade | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_3_06_RadialWall | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cam_P12_3_07_CorrProto | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Cube | MESH | Collection | (1.0, 1.0, 1.0) | 8/6
+Exterior_Dim_Annotation | FONT | 08_GUIDES,Collection | (24.428, 1.4, 0.0) | -
+Exterior_Ellipse | MESH | 00_REFERENCES,00_REFERENCES.001 | (147.9, 122.2, 0.0) | 128/0
+Exterior_Perimeter_Guide | MESH | Exterior_Perimeter | (147.9, 122.2, 0.0) | 128/0
+External_Ramp | MESH | Underground_Guides | (20.0, 8.0, 0.0) | 4/1
+Facade_Thickness_Text | FONT | 02_EXTERIOR_STRUCTURE,Collection | (17.064, 0.924, 0.0) | -
+Grid_Floor | MESH | 08_GUIDES,Collection | (100.0, 100.0, 0.0) | 4/1
+Ground_Plane | MESH | Collection | (100.0, 100.0, 0.0) | 4/1
+M1_Arena_Deck_Section | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 17.25, 0.2) | 8/6
+M1_Facade_Level_1_Ground | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 1.5, 15.6) | 8/6
+M1_Facade_Level_2_Second | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 1.5, 10.9) | 8/6
+M1_Facade_Level_3_Third | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 1.4, 9.7) | 8/6
+M1_Facade_Level_4_Attic | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 1.2, 4.3) | 8/6
+M1_Hypogeum_Interface | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 0.8, 4.0) | 8/6
+M1_Podium_Pluteus | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 0.305, 0.7) | 8/6
+M1_Podium_Wall_Segment | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 0.805, 3.5) | 8/6
+M1_Praecinctio_Media | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 2.5, 0.4) | 8/6
+M1_Prov_Attic_Backing_Wall | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 1.4, 4.3) | 8/6
+M1_Prov_Raking_Vault_Summa | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 9.0, 2.8) | 8/6
+M1_Prov_Upper_Gallery_Vault_L2 | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 5.6, 5.4) | 8/6
+M1_Prov_Upper_Porticus_Floor_L3 | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 2.7, 4.75) | 8/6
+M1_Prov_Upper_Radial_Wall_Left | MESH | 22_P11A_Module_1_Pos1_North | (0.6, 13.1, 10.2) | 8/6
+M1_Prov_Upper_Radial_Wall_Right | MESH | 22_P11A_Module_1_Pos1_North | (0.6, 13.1, 10.2) | 8/6
+M1_Radial_Staircase | MESH | 22_P11A_Module_1_Pos1_North | (2.0, 6.0, 9.0) | 8/6
+M1_Radial_Wall_Left | MESH | 22_P11A_Module_1_Pos1_North | (0.6, 41.6, 26.0) | 8/6
+M1_Radial_Wall_Right | MESH | 22_P11A_Module_1_Pos1_North | (0.6, 41.6, 26.0) | 8/6
+M1_Raking_Vault_Ima | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 11.0, 3.5) | 8/6
+M1_Raking_Vault_Media | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 13.5, 5.0) | 8/6
+M1_Seating_Tiers_Ima | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 11.0, 1.2) | 8/6
+M1_Seating_Tiers_Media | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 13.5, 1.5) | 8/6
+M1_Seating_Tiers_Summa | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 9.0, 2.0) | 8/6
+M1_Vault_Inner_Annular | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 5.0, 3.0) | 8/6
+M1_Vault_Middle_Annular | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 6.5, 3.5) | 8/6
+M1_Vault_Outer_Annular | MESH | 22_P11A_Module_1_Pos1_North | (4.5, 5.6, 4.5) | 8/6
+M1_Velarium_Mast | MESH | 22_P11A_Module_1_Pos1_North | (0.3, 0.3, 5.0) | 8/6
+M2_Arena_Deck_Section | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 17.25, 0.2) | 8/6
+M2_Facade_Level_1_Ground | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 1.5, 15.6) | 8/6
+M2_Facade_Level_2_Second | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 1.5, 10.9) | 8/6
+M2_Facade_Level_3_Third | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 1.4, 9.7) | 8/6
+M2_Facade_Level_4_Attic | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 1.2, 4.3) | 8/6
+M2_Hypogeum_Interface | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 0.8, 4.0) | 8/6
+M2_Podium_Pluteus | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 0.305, 0.7) | 8/6
+M2_Podium_Wall_Segment | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 0.805, 3.5) | 8/6
+M2_Praecinctio_Media | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 2.5, 0.4) | 8/6
+M2_Prov_Attic_Backing_Wall | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 1.4, 4.3) | 8/6
+M2_Prov_Raking_Vault_Summa | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 9.0, 2.8) | 8/6
+M2_Prov_Upper_Gallery_Vault_L2 | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 5.6, 5.4) | 8/6
+M2_Prov_Upper_Porticus_Floor_L3 | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 2.7, 4.75) | 8/6
+M2_Prov_Upper_Radial_Wall_Left | MESH | 22_P11A_Module_2_Pos2_South | (0.6, 13.1, 10.2) | 8/6
+M2_Prov_Upper_Radial_Wall_Right | MESH | 22_P11A_Module_2_Pos2_South | (0.6, 13.1, 10.2) | 8/6
+M2_Radial_Staircase | MESH | 22_P11A_Module_2_Pos2_South | (2.0, 6.0, 9.0) | 8/6
+M2_Radial_Wall_Left | MESH | 22_P11A_Module_2_Pos2_South | (0.6, 41.6, 26.0) | 8/6
+M2_Radial_Wall_Right | MESH | 22_P11A_Module_2_Pos2_South | (0.6, 41.6, 26.0) | 8/6
+M2_Raking_Vault_Ima | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 11.0, 3.5) | 8/6
+M2_Raking_Vault_Media | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 13.5, 5.0) | 8/6
+M2_Seating_Tiers_Ima | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 11.0, 1.2) | 8/6
+M2_Seating_Tiers_Media | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 13.5, 1.5) | 8/6
+M2_Seating_Tiers_Summa | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 9.0, 2.0) | 8/6
+M2_Vault_Inner_Annular | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 5.0, 3.0) | 8/6
+M2_Vault_Middle_Annular | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 6.5, 3.5) | 8/6
+M2_Vault_Outer_Annular | MESH | 22_P11A_Module_2_Pos2_South | (4.5, 5.6, 4.5) | 8/6
+M2_Velarium_Mast | MESH | 22_P11A_Module_2_Pos2_South | (0.3, 0.3, 5.0) | 8/6
+M3_Arena_Deck_Section | MESH | 22_P11A_Module_3_Pos3_East | (29.75, 4.5, 0.2) | 8/6
+M3_Facade_Level_1_Ground | MESH | 22_P11A_Module_3_Pos3_East | (1.513, 4.5, 15.6) | 8/6
+M3_Facade_Level_2_Second | MESH | 22_P11A_Module_3_Pos3_East | (1.513, 4.5, 10.9) | 8/6
+M3_Facade_Level_3_Third | MESH | 22_P11A_Module_3_Pos3_East | (1.412, 4.5, 9.7) | 8/6
+M3_Facade_Level_4_Attic | MESH | 22_P11A_Module_3_Pos3_East | (1.21, 4.5, 4.3) | 8/6
+M3_Hypogeum_Interface | MESH | 22_P11A_Module_3_Pos3_East | (1.086, 4.5, 4.0) | 8/6
+M3_Podium_Pluteus | MESH | 22_P11A_Module_3_Pos3_East | (0.419, 4.5, 0.7) | 8/6
+M3_Podium_Wall_Segment | MESH | 22_P11A_Module_3_Pos3_East | (1.102, 4.5, 3.5) | 8/6
+M3_Praecinctio_Media | MESH | 22_P11A_Module_3_Pos3_East | (2.521, 4.5, 0.4) | 8/6
+M3_Prov_Attic_Backing_Wall | MESH | 22_P11A_Module_3_Pos3_East | (1.412, 4.5, 4.3) | 8/6
+M3_Prov_Raking_Vault_Summa | MESH | 22_P11A_Module_3_Pos3_East | (9.076, 4.5, 2.8) | 8/6
+M3_Prov_Upper_Gallery_Vault_L2 | MESH | 22_P11A_Module_3_Pos3_East | (5.647, 4.5, 5.4) | 8/6
+M3_Prov_Upper_Porticus_Floor_L3 | MESH | 22_P11A_Module_3_Pos3_East | (2.723, 4.5, 4.75) | 8/6
+M3_Prov_Upper_Radial_Wall_Left | MESH | 22_P11A_Module_3_Pos3_East | (13.21, 0.6, 10.2) | 8/6
+M3_Prov_Upper_Radial_Wall_Right | MESH | 22_P11A_Module_3_Pos3_East | (13.21, 0.6, 10.2) | 8/6
+M3_Radial_Staircase | MESH | 22_P11A_Module_3_Pos3_East | (6.05, 2.0, 9.0) | 8/6
+M3_Radial_Wall_Left | MESH | 22_P11A_Module_3_Pos3_East | (41.95, 0.6, 26.0) | 8/6
+M3_Radial_Wall_Right | MESH | 22_P11A_Module_3_Pos3_East | (41.95, 0.6, 26.0) | 8/6
+M3_Raking_Vault_Ima | MESH | 22_P11A_Module_3_Pos3_East | (11.093, 4.5, 3.5) | 8/6
+M3_Raking_Vault_Media | MESH | 22_P11A_Module_3_Pos3_East | (13.614, 4.5, 5.0) | 8/6
+M3_Seating_Tiers_Ima | MESH | 22_P11A_Module_3_Pos3_East | (11.093, 4.5, 1.2) | 8/6
+M3_Seating_Tiers_Media | MESH | 22_P11A_Module_3_Pos3_East | (13.614, 4.5, 1.5) | 8/6
+M3_Seating_Tiers_Summa | MESH | 22_P11A_Module_3_Pos3_East | (9.076, 4.5, 2.0) | 8/6
+M3_Vault_Inner_Annular | MESH | 22_P11A_Module_3_Pos3_East | (5.042, 4.5, 3.0) | 8/6
+M3_Vault_Middle_Annular | MESH | 22_P11A_Module_3_Pos3_East | (6.555, 4.5, 3.5) | 8/6
+M3_Vault_Outer_Annular | MESH | 22_P11A_Module_3_Pos3_East | (5.647, 4.5, 4.5) | 8/6
+M3_Velarium_Mast | MESH | 22_P11A_Module_3_Pos3_East | (0.303, 0.3, 5.0) | 8/6
+M4_Arena_Deck_Section | MESH | 22_P11A_Module_4_Pos4_West | (29.75, 4.5, 0.2) | 8/6
+M4_Facade_Level_1_Ground | MESH | 22_P11A_Module_4_Pos4_West | (1.513, 4.5, 15.6) | 8/6
+M4_Facade_Level_2_Second | MESH | 22_P11A_Module_4_Pos4_West | (1.513, 4.5, 10.9) | 8/6
+M4_Facade_Level_3_Third | MESH | 22_P11A_Module_4_Pos4_West | (1.412, 4.5, 9.7) | 8/6
+M4_Facade_Level_4_Attic | MESH | 22_P11A_Module_4_Pos4_West | (1.21, 4.5, 4.3) | 8/6
+M4_Hypogeum_Interface | MESH | 22_P11A_Module_4_Pos4_West | (1.086, 4.5, 4.0) | 8/6
+M4_Podium_Pluteus | MESH | 22_P11A_Module_4_Pos4_West | (0.419, 4.5, 0.7) | 8/6
+M4_Podium_Wall_Segment | MESH | 22_P11A_Module_4_Pos4_West | (1.102, 4.5, 3.5) | 8/6
+M4_Praecinctio_Media | MESH | 22_P11A_Module_4_Pos4_West | (2.521, 4.5, 0.4) | 8/6
+M4_Prov_Attic_Backing_Wall | MESH | 22_P11A_Module_4_Pos4_West | (1.412, 4.5, 4.3) | 8/6
+M4_Prov_Raking_Vault_Summa | MESH | 22_P11A_Module_4_Pos4_West | (9.076, 4.5, 2.8) | 8/6
+M4_Prov_Upper_Gallery_Vault_L2 | MESH | 22_P11A_Module_4_Pos4_West | (5.647, 4.5, 5.4) | 8/6
+M4_Prov_Upper_Porticus_Floor_L3 | MESH | 22_P11A_Module_4_Pos4_West | (2.723, 4.5, 4.75) | 8/6
+M4_Prov_Upper_Radial_Wall_Left | MESH | 22_P11A_Module_4_Pos4_West | (13.21, 0.6, 10.2) | 8/6
+M4_Prov_Upper_Radial_Wall_Right | MESH | 22_P11A_Module_4_Pos4_West | (13.21, 0.6, 10.2) | 8/6
+M4_Radial_Staircase | MESH | 22_P11A_Module_4_Pos4_West | (6.05, 2.0, 9.0) | 8/6
+M4_Radial_Wall_Left | MESH | 22_P11A_Module_4_Pos4_West | (41.95, 0.6, 26.0) | 8/6
+M4_Radial_Wall_Right | MESH | 22_P11A_Module_4_Pos4_West | (41.95, 0.6, 26.0) | 8/6
+M4_Raking_Vault_Ima | MESH | 22_P11A_Module_4_Pos4_West | (11.093, 4.5, 3.5) | 8/6
+M4_Raking_Vault_Media | MESH | 22_P11A_Module_4_Pos4_West | (13.614, 4.5, 5.0) | 8/6
+M4_Seating_Tiers_Ima | MESH | 22_P11A_Module_4_Pos4_West | (11.093, 4.5, 1.2) | 8/6
+M4_Seating_Tiers_Media | MESH | 22_P11A_Module_4_Pos4_West | (13.614, 4.5, 1.5) | 8/6
+M4_Seating_Tiers_Summa | MESH | 22_P11A_Module_4_Pos4_West | (9.076, 4.5, 2.0) | 8/6
+M4_Vault_Inner_Annular | MESH | 22_P11A_Module_4_Pos4_West | (5.042, 4.5, 3.0) | 8/6
+M4_Vault_Middle_Annular | MESH | 22_P11A_Module_4_Pos4_West | (6.555, 4.5, 3.5) | 8/6
+M4_Vault_Outer_Annular | MESH | 22_P11A_Module_4_Pos4_West | (5.647, 4.5, 4.5) | 8/6
+M4_Velarium_Mast | MESH | 22_P11A_Module_4_Pos4_West | (0.303, 0.3, 5.0) | 8/6
+M5_Arena_Deck_Section | MESH | 22_P11A_Module_5_Pos5_NE | (27.718, 12.131, 0.2) | 8/6
+M5_Facade_Level_1_Ground | MESH | 22_P11A_Module_5_Pos5_NE | (4.429, 4.028, 15.6) | 8/6
+M5_Facade_Level_2_Second | MESH | 22_P11A_Module_5_Pos5_NE | (4.429, 4.028, 10.9) | 8/6
+M5_Facade_Level_3_Third | MESH | 22_P11A_Module_5_Pos5_NE | (4.365, 3.95, 9.7) | 8/6
+M5_Facade_Level_4_Attic | MESH | 22_P11A_Module_5_Pos5_NE | (4.237, 3.795, 4.3) | 8/6
+M5_Hypogeum_Interface | MESH | 22_P11A_Module_5_Pos5_NE | (4.212, 3.454, 4.0) | 8/6
+M5_Podium_Pluteus | MESH | 22_P11A_Module_5_Pos5_NE | (6.81, 5.431, 0.7) | 8/6
+M5_Podium_Wall_Segment | MESH | 22_P11A_Module_5_Pos5_NE | (7.277, 5.063, 3.5) | 8/6
+M5_Praecinctio_Media | MESH | 22_P11A_Module_5_Pos5_NE | (5.068, 4.802, 0.4) | 8/6
+M5_Prov_Attic_Backing_Wall | MESH | 22_P11A_Module_5_Pos5_NE | (4.365, 3.95, 4.3) | 8/6
+M5_Prov_Raking_Vault_Summa | MESH | 22_P11A_Module_5_Pos5_NE | (9.226, 9.834, 2.8) | 8/6
+M5_Prov_Upper_Gallery_Vault_L2 | MESH | 22_P11A_Module_5_Pos5_NE | (7.051, 7.202, 5.4) | 8/6
+M5_Prov_Upper_Porticus_Floor_L3 | MESH | 22_P11A_Module_5_Pos5_NE | (5.196, 4.956, 4.75) | 8/6
+M5_Prov_Upper_Radial_Wall_Left | MESH | 22_P11A_Module_5_Pos5_NE | (8.842, 10.524, 10.2) | 8/6
+M5_Prov_Upper_Radial_Wall_Right | MESH | 22_P11A_Module_5_Pos5_NE | (8.842, 10.524, 10.2) | 8/6
+M5_Radial_Staircase | MESH | 22_P11A_Module_5_Pos5_NE | (5.38, 5.919, 9.0) | 8/6
+M5_Radial_Wall_Left | MESH | 22_P11A_Module_5_Pos5_NE | (27.071, 32.587, 26.0) | 8/6
+M5_Radial_Wall_Right | MESH | 22_P11A_Module_5_Pos5_NE | (27.071, 32.587, 26.0) | 8/6
+M5_Raking_Vault_Ima | MESH | 22_P11A_Module_5_Pos5_NE | (10.505, 11.382, 3.5) | 8/6
+M5_Raking_Vault_Media | MESH | 22_P11A_Module_5_Pos5_NE | (12.104, 13.317, 5.0) | 8/6
+M5_Seating_Tiers_Ima | MESH | 22_P11A_Module_5_Pos5_NE | (10.505, 11.382, 1.2) | 8/6
+M5_Seating_Tiers_Media | MESH | 22_P11A_Module_5_Pos5_NE | (12.104, 13.317, 1.5) | 8/6
+M5_Seating_Tiers_Summa | MESH | 22_P11A_Module_5_Pos5_NE | (9.226, 9.834, 2.0) | 8/6
+M5_Vault_Inner_Annular | MESH | 22_P11A_Module_5_Pos5_NE | (6.667, 6.737, 3.0) | 8/6
+M5_Vault_Middle_Annular | MESH | 22_P11A_Module_5_Pos5_NE | (7.627, 7.898, 3.5) | 8/6
+M5_Vault_Outer_Annular | MESH | 22_P11A_Module_5_Pos5_NE | (7.051, 7.202, 4.5) | 8/6
+M5_Velarium_Mast | MESH | 22_P11A_Module_5_Pos5_NE | (0.423, 0.423, 5.0) | 8/6
+M6_Arena_Deck_Section | MESH | 22_P11A_Module_6_Pos6_NW | (27.718, 12.131, 0.2) | 8/6
+M6_Facade_Level_1_Ground | MESH | 22_P11A_Module_6_Pos6_NW | (4.429, 4.028, 15.6) | 8/6
+M6_Facade_Level_2_Second | MESH | 22_P11A_Module_6_Pos6_NW | (4.429, 4.028, 10.9) | 8/6
+M6_Facade_Level_3_Third | MESH | 22_P11A_Module_6_Pos6_NW | (4.365, 3.95, 9.7) | 8/6
+M6_Facade_Level_4_Attic | MESH | 22_P11A_Module_6_Pos6_NW | (4.237, 3.795, 4.3) | 8/6
+M6_Hypogeum_Interface | MESH | 22_P11A_Module_6_Pos6_NW | (4.212, 3.454, 4.0) | 8/6
+M6_Podium_Pluteus | MESH | 22_P11A_Module_6_Pos6_NW | (6.81, 5.431, 0.7) | 8/6
+M6_Podium_Wall_Segment | MESH | 22_P11A_Module_6_Pos6_NW | (7.277, 5.063, 3.5) | 8/6
+M6_Praecinctio_Media | MESH | 22_P11A_Module_6_Pos6_NW | (5.068, 4.802, 0.4) | 8/6
+M6_Prov_Attic_Backing_Wall | MESH | 22_P11A_Module_6_Pos6_NW | (4.365, 3.95, 4.3) | 8/6
+M6_Prov_Raking_Vault_Summa | MESH | 22_P11A_Module_6_Pos6_NW | (9.226, 9.834, 2.8) | 8/6
+M6_Prov_Upper_Gallery_Vault_L2 | MESH | 22_P11A_Module_6_Pos6_NW | (7.051, 7.202, 5.4) | 8/6
+M6_Prov_Upper_Porticus_Floor_L3 | MESH | 22_P11A_Module_6_Pos6_NW | (5.196, 4.956, 4.75) | 8/6
+M6_Prov_Upper_Radial_Wall_Left | MESH | 22_P11A_Module_6_Pos6_NW | (8.842, 10.524, 10.2) | 8/6
+M6_Prov_Upper_Radial_Wall_Right | MESH | 22_P11A_Module_6_Pos6_NW | (8.842, 10.524, 10.2) | 8/6
+M6_Radial_Staircase | MESH | 22_P11A_Module_6_Pos6_NW | (5.38, 5.919, 9.0) | 8/6
+M6_Radial_Wall_Left | MESH | 22_P11A_Module_6_Pos6_NW | (27.071, 32.587, 26.0) | 8/6
+M6_Radial_Wall_Right | MESH | 22_P11A_Module_6_Pos6_NW | (27.071, 32.587, 26.0) | 8/6
+M6_Raking_Vault_Ima | MESH | 22_P11A_Module_6_Pos6_NW | (10.505, 11.382, 3.5) | 8/6
+M6_Raking_Vault_Media | MESH | 22_P11A_Module_6_Pos6_NW | (12.104, 13.317, 5.0) | 8/6
+M6_Seating_Tiers_Ima | MESH | 22_P11A_Module_6_Pos6_NW | (10.505, 11.382, 1.2) | 8/6
+M6_Seating_Tiers_Media | MESH | 22_P11A_Module_6_Pos6_NW | (12.104, 13.317, 1.5) | 8/6
+M6_Seating_Tiers_Summa | MESH | 22_P11A_Module_6_Pos6_NW | (9.226, 9.834, 2.0) | 8/6
+M6_Vault_Inner_Annular | MESH | 22_P11A_Module_6_Pos6_NW | (6.667, 6.737, 3.0) | 8/6
+M6_Vault_Middle_Annular | MESH | 22_P11A_Module_6_Pos6_NW | (7.627, 7.898, 3.5) | 8/6
+M6_Vault_Outer_Annular | MESH | 22_P11A_Module_6_Pos6_NW | (7.051, 7.202, 4.5) | 8/6
+M6_Velarium_Mast | MESH | 22_P11A_Module_6_Pos6_NW | (0.423, 0.423, 5.0) | 8/6
+M7_Arena_Deck_Section | MESH | 22_P11A_Module_7_Pos7_SW | (27.718, 12.131, 0.2) | 8/6
+M7_Facade_Level_1_Ground | MESH | 22_P11A_Module_7_Pos7_SW | (4.429, 4.028, 15.6) | 8/6
+M7_Facade_Level_2_Second | MESH | 22_P11A_Module_7_Pos7_SW | (4.429, 4.028, 10.9) | 8/6
+M7_Facade_Level_3_Third | MESH | 22_P11A_Module_7_Pos7_SW | (4.365, 3.95, 9.7) | 8/6
+M7_Facade_Level_4_Attic | MESH | 22_P11A_Module_7_Pos7_SW | (4.237, 3.795, 4.3) | 8/6
+M7_Hypogeum_Interface | MESH | 22_P11A_Module_7_Pos7_SW | (4.212, 3.454, 4.0) | 8/6
+M7_Podium_Pluteus | MESH | 22_P11A_Module_7_Pos7_SW | (6.81, 5.431, 0.7) | 8/6
+M7_Podium_Wall_Segment | MESH | 22_P11A_Module_7_Pos7_SW | (7.277, 5.063, 3.5) | 8/6
+M7_Praecinctio_Media | MESH | 22_P11A_Module_7_Pos7_SW | (5.068, 4.802, 0.4) | 8/6
+M7_Prov_Attic_Backing_Wall | MESH | 22_P11A_Module_7_Pos7_SW | (4.365, 3.95, 4.3) | 8/6
+M7_Prov_Raking_Vault_Summa | MESH | 22_P11A_Module_7_Pos7_SW | (9.226, 9.834, 2.8) | 8/6
+M7_Prov_Upper_Gallery_Vault_L2 | MESH | 22_P11A_Module_7_Pos7_SW | (7.051, 7.202, 5.4) | 8/6
+M7_Prov_Upper_Porticus_Floor_L3 | MESH | 22_P11A_Module_7_Pos7_SW | (5.196, 4.956, 4.75) | 8/6
+M7_Prov_Upper_Radial_Wall_Left | MESH | 22_P11A_Module_7_Pos7_SW | (8.842, 10.524, 10.2) | 8/6
+M7_Prov_Upper_Radial_Wall_Right | MESH | 22_P11A_Module_7_Pos7_SW | (8.842, 10.524, 10.2) | 8/6
+M7_Radial_Staircase | MESH | 22_P11A_Module_7_Pos7_SW | (5.38, 5.919, 9.0) | 8/6
+M7_Radial_Wall_Left | MESH | 22_P11A_Module_7_Pos7_SW | (27.071, 32.587, 26.0) | 8/6
+M7_Radial_Wall_Right | MESH | 22_P11A_Module_7_Pos7_SW | (27.071, 32.587, 26.0) | 8/6
+M7_Raking_Vault_Ima | MESH | 22_P11A_Module_7_Pos7_SW | (10.505, 11.382, 3.5) | 8/6
+M7_Raking_Vault_Media | MESH | 22_P11A_Module_7_Pos7_SW | (12.104, 13.317, 5.0) | 8/6
+M7_Seating_Tiers_Ima | MESH | 22_P11A_Module_7_Pos7_SW | (10.505, 11.382, 1.2) | 8/6
+M7_Seating_Tiers_Media | MESH | 22_P11A_Module_7_Pos7_SW | (12.104, 13.317, 1.5) | 8/6
+M7_Seating_Tiers_Summa | MESH | 22_P11A_Module_7_Pos7_SW | (9.226, 9.834, 2.0) | 8/6
+M7_Vault_Inner_Annular | MESH | 22_P11A_Module_7_Pos7_SW | (6.667, 6.737, 3.0) | 8/6
+M7_Vault_Middle_Annular | MESH | 22_P11A_Module_7_Pos7_SW | (7.627, 7.898, 3.5) | 8/6
+M7_Vault_Outer_Annular | MESH | 22_P11A_Module_7_Pos7_SW | (7.051, 7.202, 4.5) | 8/6
+M7_Velarium_Mast | MESH | 22_P11A_Module_7_Pos7_SW | (0.423, 0.423, 5.0) | 8/6
+M8_Arena_Deck_Section | MESH | 22_P11A_Module_8_Pos8_SE | (27.718, 12.131, 0.2) | 8/6
+M8_Facade_Level_1_Ground | MESH | 22_P11A_Module_8_Pos8_SE | (4.429, 4.028, 15.6) | 8/6
+M8_Facade_Level_2_Second | MESH | 22_P11A_Module_8_Pos8_SE | (4.429, 4.028, 10.9) | 8/6
+M8_Facade_Level_3_Third | MESH | 22_P11A_Module_8_Pos8_SE | (4.365, 3.95, 9.7) | 8/6
+M8_Facade_Level_4_Attic | MESH | 22_P11A_Module_8_Pos8_SE | (4.237, 3.795, 4.3) | 8/6
+M8_Hypogeum_Interface | MESH | 22_P11A_Module_8_Pos8_SE | (4.212, 3.454, 4.0) | 8/6
+M8_Podium_Pluteus | MESH | 22_P11A_Module_8_Pos8_SE | (6.81, 5.431, 0.7) | 8/6
+M8_Podium_Wall_Segment | MESH | 22_P11A_Module_8_Pos8_SE | (7.277, 5.063, 3.5) | 8/6
+M8_Praecinctio_Media | MESH | 22_P11A_Module_8_Pos8_SE | (5.068, 4.802, 0.4) | 8/6
+M8_Prov_Attic_Backing_Wall | MESH | 22_P11A_Module_8_Pos8_SE | (4.365, 3.95, 4.3) | 8/6
+M8_Prov_Raking_Vault_Summa | MESH | 22_P11A_Module_8_Pos8_SE | (9.226, 9.834, 2.8) | 8/6
+M8_Prov_Upper_Gallery_Vault_L2 | MESH | 22_P11A_Module_8_Pos8_SE | (7.051, 7.202, 5.4) | 8/6
+M8_Prov_Upper_Porticus_Floor_L3 | MESH | 22_P11A_Module_8_Pos8_SE | (5.196, 4.956, 4.75) | 8/6
+M8_Prov_Upper_Radial_Wall_Left | MESH | 22_P11A_Module_8_Pos8_SE | (8.842, 10.524, 10.2) | 8/6
+M8_Prov_Upper_Radial_Wall_Right | MESH | 22_P11A_Module_8_Pos8_SE | (8.842, 10.524, 10.2) | 8/6
+M8_Radial_Staircase | MESH | 22_P11A_Module_8_Pos8_SE | (5.38, 5.919, 9.0) | 8/6
+M8_Radial_Wall_Left | MESH | 22_P11A_Module_8_Pos8_SE | (27.071, 32.587, 26.0) | 8/6
+M8_Radial_Wall_Right | MESH | 22_P11A_Module_8_Pos8_SE | (27.071, 32.587, 26.0) | 8/6
+M8_Raking_Vault_Ima | MESH | 22_P11A_Module_8_Pos8_SE | (10.505, 11.382, 3.5) | 8/6
+M8_Raking_Vault_Media | MESH | 22_P11A_Module_8_Pos8_SE | (12.104, 13.317, 5.0) | 8/6
+M8_Seating_Tiers_Ima | MESH | 22_P11A_Module_8_Pos8_SE | (10.505, 11.382, 1.2) | 8/6
+M8_Seating_Tiers_Media | MESH | 22_P11A_Module_8_Pos8_SE | (12.104, 13.317, 1.5) | 8/6
+M8_Seating_Tiers_Summa | MESH | 22_P11A_Module_8_Pos8_SE | (9.226, 9.834, 2.0) | 8/6
+M8_Vault_Inner_Annular | MESH | 22_P11A_Module_8_Pos8_SE | (6.667, 6.737, 3.0) | 8/6
+M8_Vault_Middle_Annular | MESH | 22_P11A_Module_8_Pos8_SE | (7.627, 7.898, 3.5) | 8/6
+M8_Vault_Outer_Annular | MESH | 22_P11A_Module_8_Pos8_SE | (7.051, 7.202, 4.5) | 8/6
+M8_Velarium_Mast | MESH | 22_P11A_Module_8_Pos8_SE | (0.423, 0.423, 5.0) | 8/6
+MethodA_Diag_Left_C1 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Diag_Left_C2 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Diag_Left_C3 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Diag_Left_C4 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Diag_Left_C5 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Diag_Left_C6 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Diag_Right_C1 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Diag_Right_C2 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Diag_Right_C3 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Diag_Right_C4 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Diag_Right_C5 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Diag_Right_C6 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_East_Left_C1 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_East_Left_C2 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_East_Left_C3 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_East_Left_C4 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_East_Left_C5 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_East_Left_C6 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_East_Right_C1 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_East_Right_C2 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_East_Right_C3 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_East_Right_C4 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_East_Right_C5 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_East_Right_C6 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Left_Course_1 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodA_Left_Course_2 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodA_Left_Course_3 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodA_Left_Course_4 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodA_Left_Course_5 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodA_Left_Course_6 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodA_North_Left_C1 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_North_Left_C2 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_North_Left_C3 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_North_Left_C4 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_North_Left_C5 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_North_Left_C6 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_North_Right_C1 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_North_Right_C2 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_North_Right_C3 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_North_Right_C4 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_North_Right_C5 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_North_Right_C6 | MESH | P12_1_3_METHOD_A_RIGID | (1.27, 1.5, 0.813) | 8/6
+MethodA_Right_Course_1 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodA_Right_Course_2 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodA_Right_Course_3 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodA_Right_Course_4 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodA_Right_Course_5 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodA_Right_Course_6 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodB_Diag_Left_C1 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Diag_Left_C2 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Diag_Left_C3 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Diag_Left_C4 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Diag_Left_C5 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Diag_Left_C6 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Diag_Right_C1 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Diag_Right_C2 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Diag_Right_C3 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Diag_Right_C4 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Diag_Right_C5 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Diag_Right_C6 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_East_Left_C1 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_East_Left_C2 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_East_Left_C3 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_East_Left_C4 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_East_Left_C5 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_East_Left_C6 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_East_Right_C1 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_East_Right_C2 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_East_Right_C3 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_East_Right_C4 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_East_Right_C5 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_East_Right_C6 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Left_Course_1 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodB_Left_Course_2 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodB_Left_Course_3 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodB_Left_Course_4 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodB_Left_Course_5 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodB_Left_Course_6 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodB_North_Left_C1 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_North_Left_C2 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_North_Left_C3 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_North_Left_C4 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_North_Left_C5 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_North_Left_C6 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_North_Right_C1 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_North_Right_C2 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_North_Right_C3 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_North_Right_C4 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_North_Right_C5 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_North_Right_C6 | MESH | P12_1_3_METHOD_B_CURVATURE | (1.27, 1.5, 0.813) | 8/6
+MethodB_Right_Course_1 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodB_Right_Course_2 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodB_Right_Course_3 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodB_Right_Course_4 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodB_Right_Course_5 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodB_Right_Course_6 | MESH | P12_1_2_RADIAL_EXPERIMENT | (1.27, 1.5, 0.813) | 8/6
+MethodC_Diag_Left_C1 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_Diag_Left_C2 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_Diag_Left_C3 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_Diag_Left_C4 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_Diag_Left_C5 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_Diag_Left_C6 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_Diag_Right_C1 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_Diag_Right_C2 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_Diag_Right_C3 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_Diag_Right_C4 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_Diag_Right_C5 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_Diag_Right_C6 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_East_Left_C1 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_East_Left_C2 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_East_Left_C3 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_East_Left_C4 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_East_Left_C5 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_East_Left_C6 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_East_Right_C1 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_East_Right_C2 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_East_Right_C3 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_East_Right_C4 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_East_Right_C5 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_East_Right_C6 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_North_Left_C1 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_North_Left_C2 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_North_Left_C3 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_North_Left_C4 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_North_Left_C5 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_North_Left_C6 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_North_Right_C1 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_North_Right_C2 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_North_Right_C3 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_North_Right_C4 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_North_Right_C5 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+MethodC_North_Right_C6 | MESH | P12_1_3_METHOD_C_ORIGIN_RADIAL | (1.27, 1.5, 0.813) | 8/6
+P10_2_Audit_Discrepancy_Indicator | MESH | 19_PHASE10_2_PROVISIONAL_STRUCTURE | (4.6, 0.75, 15.6) | 8/6
+P10_2_Audit_Discrepancy_Label | FONT | 19_PHASE10_2_PROVISIONAL_STRUCTURE | (16.853, 0.508, 0.1) | -
+P10_2_Prov_Attic_Backing_Wall | MESH | 19_PHASE10_2_PROVISIONAL_STRUCTURE | (4.5, 2.0, 4.3) | 8/6
+P10_2_Prov_Raking_Vault_Summa | MESH | 19_PHASE10_2_PROVISIONAL_STRUCTURE | (4.5, 9.0, 2.8) | 8/6
+P10_2_Prov_Upper_Gallery_Vault_L2 | MESH | 19_PHASE10_2_PROVISIONAL_STRUCTURE | (4.5, 6.35, 5.4) | 8/6
+P10_2_Prov_Upper_Porticus_Floor_L3 | MESH | 19_PHASE10_2_PROVISIONAL_STRUCTURE | (4.5, 3.35, 4.75) | 8/6
+P10_2_Prov_Upper_Radial_Wall_Left | MESH | 19_PHASE10_2_PROVISIONAL_STRUCTURE | (0.6, 12.35, 10.2) | 8/6
+P10_2_Prov_Upper_Radial_Wall_Right | MESH | 19_PHASE10_2_PROVISIONAL_STRUCTURE | (0.6, 12.35, 10.2) | 8/6
+P10_3_Arena_Deck_Section | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 17.25, 0.2) | 8/6
+P10_3_Arena_Podium_Perimeter | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION,22_PHASE11A_CIRCUMFERENTIAL_TEST,P11B_06_REFERENCE_GEOMETRY | (64.0, 39.0, 0.0) | 128/0
+P10_3_Exterior_Perimeter | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION,22_PHASE11A_CIRCUMFERENTIAL_TEST,P11B_06_REFERENCE_GEOMETRY | (147.9, 122.2, 0.0) | 128/0
+P10_3_Facade_Level_1_Ground | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 1.5, 15.6) | 8/6
+P10_3_Facade_Level_2_Second | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 1.5, 10.9) | 8/6
+P10_3_Facade_Level_3_Third | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 1.4, 9.7) | 8/6
+P10_3_Facade_Level_4_Attic | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 1.2, 4.3) | 8/6
+P10_3_Hypogeum_Interface | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 0.8, 4.0) | 8/6
+P10_3_Podium_Pluteus | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 0.3, 0.7) | 8/6
+P10_3_Podium_Wall_Segment | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 0.8, 3.5) | 8/6
+P10_3_Praecinctio_Media | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 2.5, 0.4) | 8/6
+P10_3_Prov_Attic_Backing_Wall | MESH | 21_PHASE10_3_PROVISIONAL_STRUCTURE | (4.5, 1.4, 4.3) | 8/6
+P10_3_Prov_Raking_Vault_Summa | MESH | 21_PHASE10_3_PROVISIONAL_STRUCTURE | (4.5, 9.0, 2.8) | 8/6
+P10_3_Prov_Upper_Gallery_Vault_L2 | MESH | 21_PHASE10_3_PROVISIONAL_STRUCTURE | (4.5, 5.6, 5.4) | 8/6
+P10_3_Prov_Upper_Porticus_Floor_L3 | MESH | 21_PHASE10_3_PROVISIONAL_STRUCTURE | (4.5, 2.7, 4.75) | 8/6
+P10_3_Prov_Upper_Radial_Wall_Left | MESH | 21_PHASE10_3_PROVISIONAL_STRUCTURE | (0.6, 13.1, 10.2) | 8/6
+P10_3_Prov_Upper_Radial_Wall_Right | MESH | 21_PHASE10_3_PROVISIONAL_STRUCTURE | (0.6, 13.1, 10.2) | 8/6
+P10_3_Radial_Staircase | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (2.0, 6.0, 9.0) | 8/6
+P10_3_Radial_Wall_Left | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (0.6, 41.6, 26.0) | 8/6
+P10_3_Radial_Wall_Right | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (0.6, 41.6, 26.0) | 8/6
+P10_3_Raking_Vault_Ima | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 11.0, 3.5) | 8/6
+P10_3_Raking_Vault_Media | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 13.5, 5.0) | 8/6
+P10_3_Seating_Tiers_Ima | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 11.0, 1.2) | 8/6
+P10_3_Seating_Tiers_Media | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 13.5, 1.5) | 8/6
+P10_3_Seating_Tiers_Summa | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 9.0, 2.0) | 8/6
+P10_3_Vault_Inner_Annular | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 5.0, 3.0) | 8/6
+P10_3_Vault_Middle_Annular | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 6.5, 3.5) | 8/6
+P10_3_Vault_Outer_Annular | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (4.5, 5.6, 4.5) | 8/6
+P10_3_Velarium_Mast | MESH | 20_PHASE10_3_CORRECTED_INTEGRATION | (0.3, 0.3, 5.0) | 8/6
+P10_Integ_Arena_Deck_Section | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 17.25, 0.2) | 8/6
+P10_Integ_Arena_Podium_Perimeter | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (64.0, 39.0, 0.0) | 128/0
+P10_Integ_Exterior_Perimeter | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (147.9, 122.2, 0.0) | 128/0
+P10_Integ_Facade_Level_1_Ground | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 1.5, 15.6) | 8/6
+P10_Integ_Facade_Level_2_Second | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 1.5, 10.9) | 8/6
+P10_Integ_Facade_Level_3_Third | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 1.4, 9.7) | 8/6
+P10_Integ_Facade_Level_4_Attic | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 1.2, 4.3) | 8/6
+P10_Integ_Hypogeum_Interface | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 0.8, 4.0) | 8/6
+P10_Integ_Podium_Pluteus | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 0.3, 0.7) | 8/6
+P10_Integ_Podium_Wall_Segment | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 0.8, 3.5) | 8/6
+P10_Integ_Praecinctio_Media | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 2.5, 0.4) | 8/6
+P10_Integ_Radial_Staircase | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (2.0, 6.0, 9.0) | 8/6
+P10_Integ_Radial_Wall_Left | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (0.6, 41.6, 26.0) | 8/6
+P10_Integ_Radial_Wall_Right | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (0.6, 41.6, 26.0) | 8/6
+P10_Integ_Raking_Vault_Ima | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 11.0, 3.5) | 8/6
+P10_Integ_Raking_Vault_Media | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 13.5, 5.0) | 8/6
+P10_Integ_Seating_Tiers_Ima | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 11.0, 1.2) | 8/6
+P10_Integ_Seating_Tiers_Media | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 13.5, 1.5) | 8/6
+P10_Integ_Seating_Tiers_Summa | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 9.0, 2.0) | 8/6
+P10_Integ_Vault_Inner_Annular | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 5.0, 3.0) | 8/6
+P10_Integ_Vault_Middle_Annular | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 6.5, 3.5) | 8/6
+P10_Integ_Vault_Outer_Annular | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (4.5, 6.5, 4.5) | 8/6
+P10_Integ_Velarium_Mast | MESH | 18_PHASE10_GLOBAL_INTEGRATION | (0.3, 0.3, 5.0) | 8/6
+P11B_3_Level_2_Ambulatory_Floor_Slab_Ring | MESH | 24_PHASE11B_3_CORRECTIONS | (144.9, 119.2, 2.1) | 256/256
+P11B_64_Radial_Walls | MESH | P11B_01_PRIMARY_ARCHITECTURE | (147.9, 122.2, 26.0) | 512/384
+P11B_64_Upper_Radial_Buttresses | MESH | P11B_04_ESTIMATED_INTERNAL_STRUCTURE | (145.1, 119.4, 10.2) | 512/384
+P11B_Arena_Sand_Floor | MESH | P11B_01_PRIMARY_ARCHITECTURE | (64.0, 39.0, 0.2) | 130/192
+P11B_Attic_Backing_Wall_Ring | MESH | P11B_04_ESTIMATED_INTERNAL_STRUCTURE | (145.5, 119.8, 4.3) | 256/256
+P11B_Cavea_Seating_Ima_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (88.9, 63.2, 1.2) | 256/256
+P11B_Cavea_Seating_Media_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (120.9, 95.2, 1.5) | 256/256
+P11B_Cavea_Seating_Summa_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (138.9, 113.2, 2.0) | 256/256
+P11B_Facade_Level_1_Ground_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (147.9, 122.2, 15.6) | 256/256
+P11B_Facade_Level_2_Second_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (147.9, 122.2, 10.9) | 256/256
+P11B_Facade_Level_3_Third_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (147.9, 122.2, 9.7) | 256/256
+P11B_Facade_Level_4_Attic_Ring | MESH | P11B_02_ESTIMATED_FOURTH_ATTIC | (147.9, 122.2, 4.3) | 256/256
+P11B_Hypogeum_Central_Trench | MESH | P11B_05_HYPOGEUM_SUBSTRUCTURES | (56.0, 4.5, 4.0) | 8/5
+P11B_Hypogeum_Transverse_Corridor | MESH | P11B_05_HYPOGEUM_SUBSTRUCTURES | (3.5, 18.0, 4.0) | 8/5
+P11B_Podium_Pluteus_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (64.6, 39.6, 0.7) | 256/256
+P11B_Podium_Wall_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (65.6, 40.6, 3.5) | 256/256
+P11B_Praecinctio_Media_Promenade | MESH | P11B_01_PRIMARY_ARCHITECTURE | (93.9, 68.2, 0.4) | 256/256
+P11B_Raking_Vault_Ima_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (88.9, 63.2, 3.5) | 256/256
+P11B_Raking_Vault_Media_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (120.9, 95.2, 5.0) | 256/256
+P11B_Summa_Cavea_Raking_Vault_Ring | MESH | P11B_04_ESTIMATED_INTERNAL_STRUCTURE | (138.9, 113.2, 2.8) | 256/256
+P11B_Upper_Gallery_Vault_L2_Ring | MESH | P11B_04_ESTIMATED_INTERNAL_STRUCTURE | (144.9, 119.2, 5.4) | 256/256
+P11B_Upper_Porticus_Floor_L3_Ring | MESH | P11B_04_ESTIMATED_INTERNAL_STRUCTURE | (145.1, 119.4, 4.75) | 256/256
+P11B_Vault_Inner_Annular_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (90.9, 65.2, 3.0) | 256/256
+P11B_Vault_Middle_Annular_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (117.9, 92.2, 3.5) | 256/256
+P11B_Vault_Outer_Annular_Ring | MESH | P11B_01_PRIMARY_ARCHITECTURE | (144.9, 119.2, 4.5) | 256/256
+P11B_Velarium_Masts_64 | MESH | P11B_03_CONJECTURAL_VELARIUM_RIGGING | (147.0, 121.3, 5.0) | 512/384
+P12_1_2_L1_Arch_Voussoirs | MESH | P12_1_2_CORRECTED_MASTER | (6.2, 1.59, 3.139) | 136/102
+P12_1_2_L1_Engaged_Columns | MESH | P12_1_2_CORRECTED_MASTER | (6.64, 0.55, 10.4) | 72/74
+P12_1_2_L1_Entablature | MESH | P12_1_2_CORRECTED_MASTER | (6.64, 1.75, 1.2) | 24/18
+P12_1_2_L1_Piers_Ashlar | MESH | P12_1_2_CORRECTED_MASTER | (6.64, 1.55, 14.4) | 376/282
+P12_1_2_L2_Arch_Voussoirs | MESH | P12_1_2_CORRECTED_MASTER | (6.2, 1.59, 3.139) | 136/102
+P12_1_2_L2_Engaged_Columns | MESH | P12_1_2_CORRECTED_MASTER | (6.64, 0.52, 6.3) | 72/74
+P12_1_2_L2_Entablature | MESH | P12_1_2_CORRECTED_MASTER | (6.64, 1.75, 1.2) | 24/18
+P12_1_2_L2_Pedestals_Piers | MESH | P12_1_2_CORRECTED_MASTER | (6.64, 1.58, 9.7) | 248/186
+P12_1_2_L3_Arch_Voussoirs | MESH | P12_1_2_CORRECTED_MASTER | (6.0, 1.59, 3.039) | 136/102
+P12_1_2_L3_Engaged_Columns | MESH | P12_1_2_CORRECTED_MASTER | (6.64, 0.5, 5.7) | 72/74
+P12_1_2_L3_Entablature | MESH | P12_1_2_CORRECTED_MASTER | (6.64, 1.75, 1.2) | 24/18
+P12_1_2_L3_Pedestals_Piers | MESH | P12_1_2_CORRECTED_MASTER | (6.64, 1.58, 8.5) | 216/162
+P12_1_2_L4_Attic_Crown_Cornice | MESH | P12_1_2_CORRECTED_MASTER | (6.64, 1.85, 0.7) | 16/12
+P12_1_2_L4_Attic_Pilasters | MESH | P12_1_2_CORRECTED_MASTER | (6.64, 0.12, 3.2) | 16/12
+P12_1_2_L4_Attic_Wall_Window | MESH | P12_1_2_CORRECTED_MASTER | (6.64, 1.58, 3.6) | 136/102
+P12_1_2_North_L1_Arch_Voussoirs | MESH | P12_1_2_CORRECTED_NORTH | (6.2, 1.59, 3.139) | 136/102
+P12_1_2_North_L1_Engaged_Columns | MESH | P12_1_2_CORRECTED_NORTH | (6.64, 0.55, 10.4) | 72/74
+P12_1_2_North_L1_Entablature | MESH | P12_1_2_CORRECTED_NORTH | (6.64, 1.75, 1.2) | 24/18
+P12_1_2_North_L1_Piers_Ashlar | MESH | P12_1_2_CORRECTED_NORTH | (6.64, 1.55, 14.4) | 376/282
+P12_1_2_North_L2_Arch_Voussoirs | MESH | P12_1_2_CORRECTED_NORTH | (6.2, 1.59, 3.139) | 136/102
+P12_1_2_North_L2_Engaged_Columns | MESH | P12_1_2_CORRECTED_NORTH | (6.64, 0.52, 6.3) | 72/74
+P12_1_2_North_L2_Entablature | MESH | P12_1_2_CORRECTED_NORTH | (6.64, 1.75, 1.2) | 24/18
+P12_1_2_North_L2_Pedestals_Piers | MESH | P12_1_2_CORRECTED_NORTH | (6.64, 1.58, 9.7) | 248/186
+P12_1_2_North_L3_Arch_Voussoirs | MESH | P12_1_2_CORRECTED_NORTH | (6.0, 1.59, 3.039) | 136/102
+P12_1_2_North_L3_Engaged_Columns | MESH | P12_1_2_CORRECTED_NORTH | (6.64, 0.5, 5.7) | 72/74
+P12_1_2_North_L3_Entablature | MESH | P12_1_2_CORRECTED_NORTH | (6.64, 1.75, 1.2) | 24/18
+P12_1_2_North_L3_Pedestals_Piers | MESH | P12_1_2_CORRECTED_NORTH | (6.64, 1.58, 8.5) | 216/162
+P12_1_2_North_L4_Attic_Crown_Cornice | MESH | P12_1_2_CORRECTED_NORTH | (6.64, 1.85, 0.7) | 16/12
+P12_1_2_North_L4_Attic_Pilasters | MESH | P12_1_2_CORRECTED_NORTH | (6.64, 0.12, 3.2) | 16/12
+P12_1_2_North_L4_Attic_Wall_Window | MESH | P12_1_2_CORRECTED_NORTH | (6.64, 1.58, 3.6) | 136/102
+P12_1_3_L1_Arch_Voussoirs | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.2, 1.59, 3.139) | 136/102
+P12_1_3_L1_Engaged_Columns | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.64, 0.55, 10.4) | 72/74
+P12_1_3_L1_Entablature | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.64, 1.75, 1.2) | 24/18
+P12_1_3_L1_Piers_Ashlar | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.64, 1.55, 14.4) | 376/282
+P12_1_3_L2_Arch_Voussoirs | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.2, 1.59, 3.139) | 136/102
+P12_1_3_L2_Engaged_Columns | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.64, 0.52, 6.3) | 72/74
+P12_1_3_L2_Entablature | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.64, 1.75, 1.2) | 24/18
+P12_1_3_L2_Pedestals_Piers | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.64, 1.58, 9.7) | 248/186
+P12_1_3_L3_Arch_Voussoirs | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.0, 1.59, 3.039) | 136/102
+P12_1_3_L3_Engaged_Columns | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.64, 0.5, 5.7) | 72/74
+P12_1_3_L3_Entablature | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.64, 1.75, 1.2) | 24/18
+P12_1_3_L3_Pedestals_Piers | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.64, 1.58, 8.5) | 216/162
+P12_1_3_L4_Attic_Crown_Cornice | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.64, 1.85, 0.7) | 16/12
+P12_1_3_L4_Attic_Pilasters | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.64, 0.12, 3.2) | 16/12
+P12_1_3_L4_Attic_Wall_Window | MESH | P12_1_3_CORRECTED_PROTOTYPE | (6.64, 1.58, 3.6) | 136/102
+P12_1_3_North_L1_Arch_Voussoirs | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.2, 1.59, 3.139) | 136/102
+P12_1_3_North_L1_Engaged_Columns | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.64, 0.55, 10.4) | 72/74
+P12_1_3_North_L1_Entablature | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.64, 1.75, 1.2) | 24/18
+P12_1_3_North_L1_Piers_Ashlar | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.64, 1.55, 14.4) | 376/282
+P12_1_3_North_L2_Arch_Voussoirs | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.2, 1.59, 3.139) | 136/102
+P12_1_3_North_L2_Engaged_Columns | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.64, 0.52, 6.3) | 72/74
+P12_1_3_North_L2_Entablature | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.64, 1.75, 1.2) | 24/18
+P12_1_3_North_L2_Pedestals_Piers | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.64, 1.58, 9.7) | 248/186
+P12_1_3_North_L3_Arch_Voussoirs | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.0, 1.59, 3.039) | 136/102
+P12_1_3_North_L3_Engaged_Columns | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.64, 0.5, 5.7) | 72/74
+P12_1_3_North_L3_Entablature | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.64, 1.75, 1.2) | 24/18
+P12_1_3_North_L3_Pedestals_Piers | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.64, 1.58, 8.5) | 216/162
+P12_1_3_North_L4_Attic_Crown_Cornice | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.64, 1.85, 0.7) | 16/12
+P12_1_3_North_L4_Attic_Pilasters | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.64, 0.12, 3.2) | 16/12
+P12_1_3_North_L4_Attic_Wall_Window | MESH | P12_1_3_METHOD_C_PLACED_NORTH | (6.64, 1.58, 3.6) | 136/102
+P12_1_Diag_L1_Arch_Voussoirs | MESH | P12_1_TEST_POS3_DIAGONAL | (6.2, 1.59, 3.139) | 136/102
+P12_1_Diag_L1_Engaged_Columns | MESH | P12_1_TEST_POS3_DIAGONAL | (6.64, 0.55, 10.4) | 72/74
+P12_1_Diag_L1_Entablature | MESH | P12_1_TEST_POS3_DIAGONAL | (6.64, 1.75, 1.2) | 24/18
+P12_1_Diag_L1_Piers_Ashlar | MESH | P12_1_TEST_POS3_DIAGONAL | (6.64, 1.55, 14.4) | 376/282
+P12_1_Diag_L2_Arch_Voussoirs | MESH | P12_1_TEST_POS3_DIAGONAL | (6.2, 1.59, 3.139) | 136/102
+P12_1_Diag_L2_Engaged_Columns | MESH | P12_1_TEST_POS3_DIAGONAL | (6.64, 0.52, 6.3) | 72/74
+P12_1_Diag_L2_Entablature | MESH | P12_1_TEST_POS3_DIAGONAL | (6.64, 1.75, 1.2) | 24/18
+P12_1_Diag_L2_Pedestals_Piers | MESH | P12_1_TEST_POS3_DIAGONAL | (6.64, 1.58, 9.7) | 248/186
+P12_1_Diag_L3_Arch_Voussoirs | MESH | P12_1_TEST_POS3_DIAGONAL | (6.0, 1.59, 3.039) | 136/102
+P12_1_Diag_L3_Engaged_Columns | MESH | P12_1_TEST_POS3_DIAGONAL | (6.64, 0.5, 5.7) | 72/74
+P12_1_Diag_L3_Entablature | MESH | P12_1_TEST_POS3_DIAGONAL | (6.64, 1.75, 1.2) | 24/18
+P12_1_Diag_L3_Pedestals_Piers | MESH | P12_1_TEST_POS3_DIAGONAL | (6.64, 1.58, 8.5) | 216/162
+P12_1_Diag_L4_Attic_Crown_Cornice | MESH | P12_1_TEST_POS3_DIAGONAL | (6.64, 1.85, 0.7) | 16/12
+P12_1_Diag_L4_Attic_Pilasters | MESH | P12_1_TEST_POS3_DIAGONAL | (6.64, 0.12, 3.2) | 16/12
+P12_1_Diag_L4_Attic_Wall_Window | MESH | P12_1_TEST_POS3_DIAGONAL | (6.64, 1.58, 3.6) | 136/102
+P12_1_East_L1_Arch_Voussoirs | MESH | P12_1_TEST_POS2_EAST | (6.2, 1.59, 3.139) | 136/102
+P12_1_East_L1_Engaged_Columns | MESH | P12_1_TEST_POS2_EAST | (6.64, 0.55, 10.4) | 72/74
+P12_1_East_L1_Entablature | MESH | P12_1_TEST_POS2_EAST | (6.64, 1.75, 1.2) | 24/18
+P12_1_East_L1_Piers_Ashlar | MESH | P12_1_TEST_POS2_EAST | (6.64, 1.55, 14.4) | 376/282
+P12_1_East_L2_Arch_Voussoirs | MESH | P12_1_TEST_POS2_EAST | (6.2, 1.59, 3.139) | 136/102
+P12_1_East_L2_Engaged_Columns | MESH | P12_1_TEST_POS2_EAST | (6.64, 0.52, 6.3) | 72/74
+P12_1_East_L2_Entablature | MESH | P12_1_TEST_POS2_EAST | (6.64, 1.75, 1.2) | 24/18
+P12_1_East_L2_Pedestals_Piers | MESH | P12_1_TEST_POS2_EAST | (6.64, 1.58, 9.7) | 248/186
+P12_1_East_L3_Arch_Voussoirs | MESH | P12_1_TEST_POS2_EAST | (6.0, 1.59, 3.039) | 136/102
+P12_1_East_L3_Engaged_Columns | MESH | P12_1_TEST_POS2_EAST | (6.64, 0.5, 5.7) | 72/74
+P12_1_East_L3_Entablature | MESH | P12_1_TEST_POS2_EAST | (6.64, 1.75, 1.2) | 24/18
+P12_1_East_L3_Pedestals_Piers | MESH | P12_1_TEST_POS2_EAST | (6.64, 1.58, 8.5) | 216/162
+P12_1_East_L4_Attic_Crown_Cornice | MESH | P12_1_TEST_POS2_EAST | (6.64, 1.85, 0.7) | 16/12
+P12_1_East_L4_Attic_Pilasters | MESH | P12_1_TEST_POS2_EAST | (6.64, 0.12, 3.2) | 16/12
+P12_1_East_L4_Attic_Wall_Window | MESH | P12_1_TEST_POS2_EAST | (6.64, 1.58, 3.6) | 136/102
+P12_1_L1_Arch_Voussoirs | MESH | P12_1_MASTER_PROTOTYPE | (6.2, 1.59, 3.139) | 136/102
+P12_1_L1_Engaged_Columns | MESH | P12_1_MASTER_PROTOTYPE | (6.64, 0.55, 10.4) | 72/74
+P12_1_L1_Entablature | MESH | P12_1_MASTER_PROTOTYPE | (6.64, 1.75, 1.2) | 24/18
+P12_1_L1_Piers_Ashlar | MESH | P12_1_MASTER_PROTOTYPE | (6.64, 1.55, 14.4) | 376/282
+P12_1_L2_Arch_Voussoirs | MESH | P12_1_MASTER_PROTOTYPE | (6.2, 1.59, 3.139) | 136/102
+P12_1_L2_Engaged_Columns | MESH | P12_1_MASTER_PROTOTYPE | (6.64, 0.52, 6.3) | 72/74
+P12_1_L2_Entablature | MESH | P12_1_MASTER_PROTOTYPE | (6.64, 1.75, 1.2) | 24/18
+P12_1_L2_Pedestals_Piers | MESH | P12_1_MASTER_PROTOTYPE | (6.64, 1.58, 9.7) | 248/186
+P12_1_L3_Arch_Voussoirs | MESH | P12_1_MASTER_PROTOTYPE | (6.0, 1.59, 3.039) | 136/102
+P12_1_L3_Engaged_Columns | MESH | P12_1_MASTER_PROTOTYPE | (6.64, 0.5, 5.7) | 72/74
+P12_1_L3_Entablature | MESH | P12_1_MASTER_PROTOTYPE | (6.64, 1.75, 1.2) | 24/18
+P12_1_L3_Pedestals_Piers | MESH | P12_1_MASTER_PROTOTYPE | (6.64, 1.58, 8.5) | 216/162
+P12_1_L4_Attic_Crown_Cornice | MESH | P12_1_MASTER_PROTOTYPE | (6.64, 1.85, 0.7) | 16/12
+P12_1_L4_Attic_Pilasters | MESH | P12_1_MASTER_PROTOTYPE | (6.64, 0.12, 3.2) | 16/12
+P12_1_L4_Attic_Wall_Window | MESH | P12_1_MASTER_PROTOTYPE | (6.64, 1.58, 3.6) | 136/102
+P12_1_North_L1_Arch_Voussoirs | MESH | P12_1_TEST_POS1_NORTH | (6.2, 1.59, 3.139) | 136/102
+P12_1_North_L1_Engaged_Columns | MESH | P12_1_TEST_POS1_NORTH | (6.64, 0.55, 10.4) | 72/74
+P12_1_North_L1_Entablature | MESH | P12_1_TEST_POS1_NORTH | (6.64, 1.75, 1.2) | 24/18
+P12_1_North_L1_Piers_Ashlar | MESH | P12_1_TEST_POS1_NORTH | (6.64, 1.55, 14.4) | 376/282
+P12_1_North_L2_Arch_Voussoirs | MESH | P12_1_TEST_POS1_NORTH | (6.2, 1.59, 3.139) | 136/102
+P12_1_North_L2_Engaged_Columns | MESH | P12_1_TEST_POS1_NORTH | (6.64, 0.52, 6.3) | 72/74
+P12_1_North_L2_Entablature | MESH | P12_1_TEST_POS1_NORTH | (6.64, 1.75, 1.2) | 24/18
+P12_1_North_L2_Pedestals_Piers | MESH | P12_1_TEST_POS1_NORTH | (6.64, 1.58, 9.7) | 248/186
+P12_1_North_L3_Arch_Voussoirs | MESH | P12_1_TEST_POS1_NORTH | (6.0, 1.59, 3.039) | 136/102
+P12_1_North_L3_Engaged_Columns | MESH | P12_1_TEST_POS1_NORTH | (6.64, 0.5, 5.7) | 72/74
+P12_1_North_L3_Entablature | MESH | P12_1_TEST_POS1_NORTH | (6.64, 1.75, 1.2) | 24/18
+P12_1_North_L3_Pedestals_Piers | MESH | P12_1_TEST_POS1_NORTH | (6.64, 1.58, 8.5) | 216/162
+P12_1_North_L4_Attic_Crown_Cornice | MESH | P12_1_TEST_POS1_NORTH | (6.64, 1.85, 0.7) | 16/12
+P12_1_North_L4_Attic_Pilasters | MESH | P12_1_TEST_POS1_NORTH | (6.64, 0.12, 3.2) | 16/12
+P12_1_North_L4_Attic_Wall_Window | MESH | P12_1_TEST_POS1_NORTH | (6.64, 1.58, 3.6) | 136/102
+P5_Arch | MESH | 11_PHASE5_ARCHITECTURAL_BAY | (11.2, 1.5, 5.6) | 132/130
+P5_BarrelVault | MESH | 12_PHASE5_VAULTED_GALLERY | (4.7, 10.0, 2.35) | 1050/1048
+P5_Base_Left | MESH | 11_PHASE5_ARCHITECTURAL_BAY | (0.7, 0.7, 0.2) | 8/6
+P5_Base_Right | MESH | 11_PHASE5_ARCHITECTURAL_BAY | (0.7, 0.7, 0.2) | 8/6
+P5_Capital_Left | MESH | 11_PHASE5_ARCHITECTURAL_BAY | (0.65, 0.65, 0.3) | 8/6
+P5_Capital_Right | MESH | 11_PHASE5_ARCHITECTURAL_BAY | (0.65, 0.65, 0.3) | 8/6
+P5_Col_Left | MESH | 11_PHASE5_ARCHITECTURAL_BAY | (0.6, 0.6, 10.0) | 48/26
+P5_Col_Right | MESH | 11_PHASE5_ARCHITECTURAL_BAY | (0.6, 0.6, 10.0) | 48/26
+P5_GalArch_Mid | MESH | 12_PHASE5_VAULTED_GALLERY | (4.8, 0.5, 2.4) | 100/98
+P5_GalArch_North | MESH | 12_PHASE5_VAULTED_GALLERY | (4.8, 0.5, 2.4) | 100/98
+P5_GalArch_South | MESH | 12_PHASE5_VAULTED_GALLERY | (4.8, 0.5, 2.4) | 100/98
+P5_GalFloor | MESH | 12_PHASE5_VAULTED_GALLERY | (6.4, 10.0, 0.3) | 8/6
+P5_GalWall_Left | MESH | 12_PHASE5_VAULTED_GALLERY | (1.2, 10.0, 3.5) | 8/6
+P5_GalWall_Right | MESH | 12_PHASE5_VAULTED_GALLERY | (1.2, 10.0, 3.5) | 8/6
+P5_Pier_Left | MESH | 11_PHASE5_ARCHITECTURAL_BAY | (1.2, 1.5, 10.0) | 8/6
+P5_Pier_Right | MESH | 11_PHASE5_ARCHITECTURAL_BAY | (1.2, 1.5, 10.0) | 8/6
+P6_Circ_Floor_Lower | MESH | 14_PHASE6_CIRCULATION | (4.0, 5.0, 0.3) | 8/6
+P6_Circ_Vault_Lower | MESH | 14_PHASE6_CIRCULATION | (4.7, 5.0, 2.35) | 462/460
+P6_Circ_Wall_Lower_L | MESH | 14_PHASE6_CIRCULATION | (1.2, 5.0, 3.5) | 8/6
+P6_Circ_Wall_Lower_R | MESH | 14_PHASE6_CIRCULATION | (1.2, 5.0, 3.5) | 8/6
+P6_Gal_Connect_Arch | MESH | 14_PHASE6_CIRCULATION | (4.8, 0.4, 2.4) | 100/98
+P6_Stair_Entry_Arch | MESH | 14_PHASE6_CIRCULATION | (2.4, 0.4, 1.2) | 100/98
+P6_Stair_Landing_Upper | MESH | 13_PHASE6_STAIRCASES | (1.8, 2.2, 0.4) | 8/6
+P6_Stair_Portal_Jamb_L | MESH | 14_PHASE6_CIRCULATION | (1.1, 0.4, 3.5) | 8/6
+P6_Stair_Portal_Jamb_R | MESH | 14_PHASE6_CIRCULATION | (1.1, 0.4, 3.5) | 8/6
+P6_Stair_Raking_Vault | MESH | 13_PHASE6_STAIRCASES | (1.8, 4.8, 3.0) | 6/5
+P6_Stair_Wall_Left | MESH | 13_PHASE6_STAIRCASES | (0.4, 7.0, 5.5) | 8/6
+P6_Stair_Wall_Right | MESH | 13_PHASE6_STAIRCASES | (0.4, 7.0, 5.5) | 8/6
+P6_Step_01 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_02 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_03 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_04 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_05 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_06 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_07 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_08 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_09 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_10 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_11 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_12 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_13 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_14 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_15 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Step_16 | MESH | 13_PHASE6_STAIRCASES | (1.8, 0.3, 0.2) | 8/6
+P6_Vomitorium_Exit_Arch | MESH | 14_PHASE6_CIRCULATION | (2.5, 0.4, 1.25) | 100/98
+P6_Vomitorium_Floor | MESH | 14_PHASE6_CIRCULATION | (1.8, 4.0, 0.3) | 8/6
+P6_Vomitorium_Vault | MESH | 14_PHASE6_CIRCULATION | (2.3, 4.0, 1.15) | 462/460
+P6_Vomitorium_Wall_L | MESH | 14_PHASE6_CIRCULATION | (0.4, 4.0, 2.5) | 8/6
+P6_Vomitorium_Wall_R | MESH | 14_PHASE6_CIRCULATION | (0.4, 4.0, 2.5) | 8/6
+P7_Balustrade_L | MESH | 15_PHASE7_CAVEA_SEATING | (0.3, 2.0, 0.9) | 8/6
+P7_Balustrade_R | MESH | 15_PHASE7_CAVEA_SEATING | (0.3, 2.0, 0.9) | 8/6
+P7_Bench_L_Tier_01 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_L_Tier_02 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_L_Tier_03 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_L_Tier_04 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_L_Tier_05 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_L_Tier_06 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_L_Tier_07 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_L_Tier_08 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_R_Tier_01 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_R_Tier_02 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_R_Tier_03 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_R_Tier_04 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_R_Tier_05 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_R_Tier_06 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_R_Tier_07 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Bench_R_Tier_08 | MESH | 15_PHASE7_CAVEA_SEATING | (2.5, 0.75, 0.4) | 8/6
+P7_Cavea_Support_Vault | MESH | 15_PHASE7_CAVEA_SEATING | (6.0, 6.0, 2.8) | 6/5
+P7_Cavea_Wall_Left | MESH | 15_PHASE7_CAVEA_SEATING | (0.5, 8.0, 4.5) | 8/6
+P7_Cavea_Wall_Right | MESH | 15_PHASE7_CAVEA_SEATING | (0.5, 8.0, 4.5) | 8/6
+P7_Praecinctio_Walkway | MESH | 15_PHASE7_CAVEA_SEATING | (6.0, 2.0, 0.3) | 8/6
+P7_Scalaria_Step_01 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_02 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_03 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_04 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_05 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_06 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_07 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_08 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_09 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_10 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_11 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_12 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_13 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_14 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_15 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Scalaria_Step_16 | MESH | 15_PHASE7_CAVEA_SEATING | (1.0, 0.375, 0.2) | 8/6
+P7_Upper_Balteus | MESH | 15_PHASE7_CAVEA_SEATING | (6.0, 0.3, 0.9) | 8/6
+P7_Vomitorium_Frame_L | MESH | 15_PHASE7_CAVEA_SEATING | (1.7, 0.4, 2.5) | 8/6
+P7_Vomitorium_Frame_R | MESH | 15_PHASE7_CAVEA_SEATING | (1.7, 0.4, 2.5) | 8/6
+P8_Attic_Crown_Cornice | MESH | 16_PHASE8_FACADE_ELEVATION | (13.4, 1.6, 0.7) | 8/6
+P8_Attic_Pilaster_Left | MESH | 16_PHASE8_FACADE_ELEVATION | (0.7, 0.2, 3.8) | 8/6
+P8_Attic_Pilaster_Right | MESH | 16_PHASE8_FACADE_ELEVATION | (0.7, 0.2, 3.8) | 8/6
+P8_Attic_Wall | MESH | 16_PHASE8_FACADE_ELEVATION | (13.0, 1.2, 3.8) | 8/6
+P8_Attic_Window_Frame | MESH | 16_PHASE8_FACADE_ELEVATION | (1.8, 0.25, 1.8) | 8/6
+P8_Entablature_L1 | MESH | 16_PHASE8_FACADE_ELEVATION | (13.0, 1.8, 1.2) | 8/6
+P8_Entablature_L2 | MESH | 16_PHASE8_FACADE_ELEVATION | (13.0, 1.8, 1.2) | 8/6
+P8_Entablature_L3 | MESH | 16_PHASE8_FACADE_ELEVATION | (13.0, 1.7, 1.2) | 8/6
+P8_L2_Arch | MESH | 16_PHASE8_FACADE_ELEVATION | (11.0, 1.5, 5.5) | 116/114
+P8_L2_Capital_Left | MESH | 16_PHASE8_FACADE_ELEVATION | (0.65, 0.65, 0.5) | 8/6
+P8_L2_Capital_Right | MESH | 16_PHASE8_FACADE_ELEVATION | (0.65, 0.65, 0.5) | 8/6
+P8_L2_Col_Left | MESH | 16_PHASE8_FACADE_ELEVATION | (0.56, 0.56, 8.0) | 48/26
+P8_L2_Col_Right | MESH | 16_PHASE8_FACADE_ELEVATION | (0.56, 0.56, 8.0) | 48/26
+P8_L2_Pedestal_Left | MESH | 16_PHASE8_FACADE_ELEVATION | (1.5, 1.8, 1.2) | 8/6
+P8_L2_Pedestal_Right | MESH | 16_PHASE8_FACADE_ELEVATION | (1.5, 1.8, 1.2) | 8/6
+P8_L2_Pier_Left | MESH | 16_PHASE8_FACADE_ELEVATION | (1.2, 1.5, 8.0) | 8/6
+P8_L2_Pier_Right | MESH | 16_PHASE8_FACADE_ELEVATION | (1.2, 1.5, 8.0) | 8/6
+P8_L3_Arch | MESH | 16_PHASE8_FACADE_ELEVATION | (10.8, 1.5, 5.4) | 116/114
+P8_L3_Capital_Left | MESH | 16_PHASE8_FACADE_ELEVATION | (0.6, 0.6, 0.5) | 8/6
+P8_L3_Capital_Right | MESH | 16_PHASE8_FACADE_ELEVATION | (0.6, 0.6, 0.5) | 8/6
+P8_L3_Col_Left | MESH | 16_PHASE8_FACADE_ELEVATION | (0.5, 0.5, 7.0) | 48/26
+P8_L3_Col_Right | MESH | 16_PHASE8_FACADE_ELEVATION | (0.5, 0.5, 7.0) | 48/26
+P8_L3_Pedestal_Left | MESH | 16_PHASE8_FACADE_ELEVATION | (1.4, 1.7, 1.0) | 8/6
+P8_L3_Pedestal_Right | MESH | 16_PHASE8_FACADE_ELEVATION | (1.4, 1.7, 1.0) | 8/6
+P8_L3_Pier_Left | MESH | 16_PHASE8_FACADE_ELEVATION | (1.2, 1.5, 7.0) | 8/6
+P8_L3_Pier_Right | MESH | 16_PHASE8_FACADE_ELEVATION | (1.2, 1.5, 7.0) | 8/6
+P8_Velarium_Corbel_Left | MESH | 16_PHASE8_FACADE_ELEVATION | (0.5, 0.6, 0.6) | 8/6
+P8_Velarium_Corbel_Right | MESH | 16_PHASE8_FACADE_ELEVATION | (0.5, 0.6, 0.6) | 8/6
+P8_Velarium_Mast_Left | MESH | 16_PHASE8_FACADE_ELEVATION | (0.3, 0.3, 5.5) | 32/18
+P8_Velarium_Mast_Right | MESH | 16_PHASE8_FACADE_ELEVATION | (0.3, 0.3, 5.5) | 32/18
+P9_Arena_Timber_Beam_01 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.35, 4.6, 0.3) | 8/6
+P9_Arena_Timber_Beam_02 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.35, 4.6, 0.3) | 8/6
+P9_Arena_Timber_Beam_03 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.35, 4.6, 0.3) | 8/6
+P9_Arena_Timber_Beam_04 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.35, 4.6, 0.3) | 8/6
+P9_Carcer_North_01 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (3.6, 3.0, 2.8) | 8/6
+P9_Carcer_North_02 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (3.6, 3.0, 2.8) | 8/6
+P9_Carcer_South_01 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (3.6, 3.0, 2.8) | 8/6
+P9_Carcer_South_02 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (3.6, 3.0, 2.8) | 8/6
+P9_Drainage_Channel | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (56.0, 0.5, 0.2) | 8/6
+P9_External_Access_Ramp | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (10.0, 3.6, 4.0) | 6/5
+P9_External_Ramp_Wall_N | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (10.0, 0.6, 4.5) | 8/6
+P9_External_Ramp_Wall_S | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (10.0, 0.6, 4.5) | 8/6
+P9_Hoist_Shaft_01 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (1.4, 1.4, 1.2) | 8/6
+P9_Hoist_Shaft_02 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (1.4, 1.4, 1.2) | 8/6
+P9_Hoist_Shaft_03 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (1.4, 1.4, 1.2) | 8/6
+P9_Hoist_Shaft_04 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (1.4, 1.4, 1.2) | 8/6
+P9_Hypo_Floor_Longitudinal | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (60.0, 4.5, 0.2) | 8/6
+P9_Hypo_Floor_Transverse | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (4.0, 34.0, 0.2) | 8/6
+P9_Hypo_Long_Wall_North | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (60.0, 0.8, 3.0) | 16/12
+P9_Hypo_Long_Wall_South | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (60.0, 0.8, 3.0) | 16/12
+P9_Hypo_Stair_Support | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (6.0, 2.0, 3.8) | 6/5
+P9_Hypo_Step_01 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_02 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_03 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_04 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_05 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_06 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_07 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_08 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_09 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_10 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_11 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_12 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_13 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_14 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_15 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_16 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_17 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_18 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_19 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Step_20 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.3, 2.0, 0.2) | 8/6
+P9_Hypo_Trans_Arch_01 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.6, 5.4, 2.7) | 100/98
+P9_Hypo_Trans_Arch_02 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.6, 5.4, 2.7) | 100/98
+P9_Hypo_Trans_Arch_03 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.6, 5.4, 2.7) | 100/98
+P9_Hypo_Trans_Arch_04 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.6, 5.4, 2.7) | 100/98
+P9_Hypo_Trans_Wall_East | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.8, 34.0, 3.0) | 16/12
+P9_Hypo_Trans_Wall_West | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (0.8, 34.0, 3.0) | 16/12
+P9_Hypo_Vault_East | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (7.0, 5.2, 2.6) | 306/304
+P9_Hypo_Vault_West | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (8.0, 5.2, 2.6) | 306/304
+P9_Trapdoor_Hatch_01 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (1.35, 1.35, 0.08) | 8/6
+P9_Trapdoor_Hatch_02 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (1.35, 1.35, 0.08) | 8/6
+P9_Trapdoor_Hatch_03 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (1.35, 1.35, 0.08) | 8/6
+P9_Trapdoor_Hatch_04 | MESH | 17_PHASE9_HYPOGEUM_SUBSTRUCTURES,P11B_05_HYPOGEUM_FULL | (1.35, 1.35, 0.08) | 8/6
+Phase10_2_Audit_Cam | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Phase10_3_Validation_Cam | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Phase11A_Cam | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Phase11B_Cam | CAMERA | Scene Collection | (0.0, 0.0, 0.0) | -
+Radial_Guide_01 | MESH | Radial_Guides | (0.3, 0.3, 73.95) | 64/34
+Radial_Guide_02 | MESH | Radial_Guides | (0.3, 0.3, 70.956) | 64/34
+Radial_Guide_03 | MESH | Radial_Guides | (0.3, 0.3, 64.553) | 64/34
+Radial_Guide_04 | MESH | Radial_Guides | (0.3, 0.3, 61.1) | 64/34
+Radial_Guide_05 | MESH | Radial_Guides | (0.3, 0.3, 64.553) | 64/34
+Radial_Guide_06 | MESH | Radial_Guides | (0.3, 0.3, 70.956) | 64/34
+Radial_Guide_07 | MESH | Radial_Guides | (0.3, 0.3, 73.95) | 64/34
+Radial_Guide_08 | MESH | Radial_Guides | (0.3, 0.3, 70.956) | 64/34
+Radial_Guide_09 | MESH | Radial_Guides | (0.3, 0.3, 64.553) | 64/34
+Radial_Guide_10 | MESH | Radial_Guides | (0.3, 0.3, 61.1) | 64/34
+Radial_Guide_11 | MESH | Radial_Guides | (0.3, 0.3, 64.553) | 64/34
+Radial_Guide_12 | MESH | Radial_Guides | (0.3, 0.3, 70.956) | 64/34
+Reference_Zone | MESH | 08_GUIDES | (0.0, 0.0, 0.0) | 0/0
+Stone_Arch_Proto | MESH | Stone_Prototypes | (10.6, 10.6, 0.6) | 576/576
+Stone_Column_1_Proto | MESH | Stone_Prototypes | (0.5, 0.5, 10.0) | 64/34
+Stone_Column_2_Proto | MESH | Stone_Prototypes | (0.5, 0.5, 10.0) | 64/34
+Stone_Pier_Left_Proto | MESH | Stone_Prototypes | (1.0, 1.0, 10.0) | 64/34
+Stone_Pier_Right_Proto | MESH | Stone_Prototypes | (1.0, 1.0, 10.0) | 64/34
+Structural_Footprint_Inner | MESH | 02_EXTERIOR_STRUCTURE,Collection | (138.78, 113.08, 0.0) | 128/0
+Structural_Footprint_Inner.001 | MESH | 02_EXTERIOR_STRUCTURE | (138.78, 113.08, 0.0) | 256/0
+Structural_Footprint_Outer | MESH | 02_EXTERIOR_STRUCTURE | (147.9, 122.2, 0.0) | 128/0
+Structural_Footprint_Outer.001 | MESH | 02_EXTERIOR_STRUCTURE | (147.9, 122.2, 0.0) | 128/0
+Underground_Gallery_1 | MESH | Underground_Guides | (60.0, 5.0, 4.0) | 8/6
+Underground_Gallery_2 | MESH | Underground_Guides | (5.0, 40.0, 4.0) | 8/6
+Underground_Staircase_1 | MESH | Underground_Guides | (5.0, 3.0, 8.0) | 8/6
+X_Axis_Shaft | MESH | 08_GUIDES,Collection | (0.1, 0.1, 5.0) | 64/34
+X_Axis_Tip | MESH | 08_GUIDES,Collection | (0.3, 0.3, 0.4) | 33/33
+X_Label | FONT | 08_GUIDES,Collection | (0.352, 0.341, 0.0) | -
+Y_Axis_Shaft | MESH | 08_GUIDES,Collection | (0.1, 0.1, 5.0) | 64/34
+Y_Axis_Tip | MESH | 08_GUIDES,Collection | (0.3, 0.3, 0.4) | 33/33
+Y_Label | FONT | 08_GUIDES,Collection | (0.302, 0.341, 0.0) | -

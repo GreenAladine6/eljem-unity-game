@@ -1,0 +1,119 @@
+================================================================================
+PHASE 10 — GLOBAL ARCHITECTURAL INTEGRATION FINAL REPORT
+EL JEM AMPHITHEATRE RECONSTRUCTION (TUNISIA)
+================================================================================
+
+1. GLOBAL COORDINATE SYSTEM AND SPATIAL BASELINE
+  - World Origin (0, 0, 0): Center of the elliptical arena and geometric center of the monument.
+  - Metric Standard: SI Meters, Unit Scale = 1.000.
+  - Major Axis (X-axis): Alignment along East-West.
+    * Exterior ellipse semi-major axis a = 73.95 m (total length 147.90 m).
+    * Arena ellipse semi-major axis a = 32.00 m (total length 64.00 m).
+  - Minor Axis (Y-axis): Alignment along North-South.
+    * Exterior ellipse semi-minor axis b = 61.10 m (total width 122.20 m).
+    * Arena ellipse semi-minor axis b = 19.50 m (total width 39.00 m).
+  - Radial Distance from Arena to Exterior Facade along Minor Axis: 41.60 m (Y = 19.50 to 61.10 m).
+  - Vertical Levels (Z-axis):
+    * Subterranean Hypogeum Floor: Z = -4.00 m (drainage invert Z = -4.25 m).
+    * Arena Sand Deck & Natural Ground: Z = 0.00 m.
+    * Arena Stone Podium Retaining Wall: Z = 0.00 to 3.50 m (pluteus to 4.20 m).
+    * Level 1 Ground Arcade: Z = 0.00 to 15.60 m (arch crown 14.40 m).
+    * Level 2 Second Arcade: Z = 15.60 to 26.50 m (arch crown 25.30 m).
+    * Level 3 Third Arcade: Z = 26.50 to 36.20 m (arch crown 35.00 m).
+    * Level 4 Solid Ashlar Attic Story: Z = 36.20 to 40.50 m (timber mast tip Z = 43.50 m).
+
+2. INTEGRATED COLLECTIONS
+  - New Integration Collection: '18_PHASE10_GLOBAL_INTEGRATION' (23 objects).
+    Contains the unified radial structural slice and footprint reference duplicates:
+    * Footprint & Boundaries: 2 objects (Exterior perimeter wire, Arena podium perimeter wire).
+    * Arena Podium Retaining Wall & Dignitary Pluteus: 2 objects (Y = 19.50 m).
+    * Continuous Radial Load-Bearing Ashlar Walls: 2 objects (Left and Right, length 41.60 m).
+    * Three Concentric Annular Vaulted Galleries: 3 objects (Inner, Middle, Outer).
+    * Cavea Seating Tiers & Raking Substructures: 5 objects (Ima, Media, Summa + Praecinctio).
+    * Exterior 4-Tier Facade Wall Section: 4 objects (Levels 1 to 4) + 1 Velarium Mast.
+    * Radial Spectator Staircase: 1 object.
+    * Arena Floor Deck & Hypogeum Interface Wall: 2 objects.
+
+3. OBJECTS PRESERVED AS PROTOTYPES (ORIGINAL COLLECTIONS UNTOUCHED)
+  - 11_PHASE5_ARCHITECTURAL_BAY: 9 objects intact (P5_Pier_Left/Right, P5_Arch, P5_Col_Left/Right, etc.).
+  - 12_PHASE5_VAULTED_GALLERY: 7 objects intact (P5_GalWall_Left/Right, P5_BarrelVault, P5_GalArch_XXX).
+  - 13_PHASE6_STAIRCASES: 20 objects intact (P6_Step_01 to 16, P6_Stair_Raking_Vault, P6_Stair_Wall_XXX).
+  - 14_PHASE6_CIRCULATION: 13 objects intact (P6_Circ_Floor_Lower, P6_Circ_Vault_Lower, P6_Vomitorium_XXX).
+  - 15_PHASE7_CAVEA_SEATING: 41 objects intact (P7_Bench_L/R_Tier_XX, P7_Scalaria_Step_XX, P7_Praecinctio_XXX).
+  - 16_PHASE8_FACADE_ELEVATION: 30 objects intact (P8_L2_Arch, P8_L3_Arch, P8_Attic_Wall, etc.).
+  - 17_PHASE9_HYPOGEUM_SUBSTRUCTURES: 53 objects intact (Long/Trans galleries, carceres, trapdoors, stairs, ramp).
+  Total preserved prototype objects: 173 objects. Zero original prototypes modified or deleted.
+
+4. COMPONENTS SUCCESSFULLY ALIGNED IN THE INTEGRATED SLICE
+  - Facade-to-Footprint: Integrated 4-tier facade is anchored exactly on the exterior ellipse minor axis (Y = 61.10 m).
+  - Podium-to-Footprint: Integrated podium wall is anchored exactly on the arena ellipse minor axis (Y = 19.50 m).
+  - Radial Continuity: Continuous radial ashlar walls span 41.60 m without gap between Y = 19.50 m and 61.10 m.
+  - Raking Substructures: Lower, middle, and upper raking vaults slope continuously at ~28.1 deg to 33 deg.
+  - Vertical Stacking: Level 1 (0-15.6 m) -> Level 2 (15.6-26.5 m) -> Level 3 (26.5-36.2 m) -> Level 4 Attic (36.2-40.5 m).
+  - Hypogeum Connection: Arena floor deck connects flush to the subterranean trench at Y = 2.25 m, Z = -4.00 m.
+
+5. COMPONENTS STILL DISCONNECTED / DELIBERATELY POSTPONED
+  - Full 360-degree Circumferential Replication: The 64 exterior arcade bays and radial bays remain
+    deliberately non-replicated to preserve interactive viewport performance and allow modular inspection.
+  - External Stables Connection: Subterranean ramp terminus outside the arena remains unjoined to
+    hypothetical exterior beast yards pending measured excavation plans from INP.
+  - Velarium Canvas Rigging: Ropes, pulleys, and fabric sheets over the cavea are excluded.
+
+6. ARCHAEOLOGICAL UNCERTAINTIES & EVIDENCE AUDIT
+  - Level 4 Attic Organization: The attic story is documented as a solid ashlar wall with Corinthian
+    pilasters and velarium corbels. It is confirmed as a distinct solid tier, NOT a fourth open arcade.
+  - Column Capital Order: Corinthian order is confirmed on Level 2 & 3 by UNESCO and Slim; ground level
+    capitals are simplified Doric/Tuscan block approximations.
+  - Hypogeum Trapdoor Count: AMVPPC records two primary trapdoors with hoists along the axial trench;
+    the two secondary modeled trapdoors are classified as hypothetical/estimated variant configurations.
+
+7. WORLD-SPACE DIMENSIONS OF INTEGRATED OBJECTS
+Object Name                          | Center Location (X, Y, Z)  | Dimensions (X, Y, Z)    
+--------------------------------------------------------------------------------------------
+P10_Integ_Arena_Deck_Section         | (  0.00,  10.88,  -0.10)   | (  4.50,  17.25,   0.20)
+P10_Integ_Arena_Podium_Perimeter     | (  0.00,   0.00,   0.00)   | ( 64.00,  39.00,   0.00)
+P10_Integ_Exterior_Perimeter         | (  0.00,   0.00,   0.00)   | (147.90, 122.20,   0.00)
+P10_Integ_Facade_Level_1_Ground      | (  0.00,  61.10,   7.80)   | (  4.50,   1.50,  15.60)
+P10_Integ_Facade_Level_2_Second      | (  0.00,  61.10,  21.05)   | (  4.50,   1.50,  10.90)
+P10_Integ_Facade_Level_3_Third       | (  0.00,  61.10,  31.35)   | (  4.50,   1.40,   9.70)
+P10_Integ_Facade_Level_4_Attic       | (  0.00,  61.10,  38.35)   | (  4.50,   1.20,   4.30)
+P10_Integ_Hypogeum_Interface         | (  0.00,   2.25,  -2.00)   | (  4.50,   0.80,   4.00)
+P10_Integ_Podium_Pluteus             | (  0.00,  19.50,   3.85)   | (  4.50,   0.30,   0.70)
+P10_Integ_Podium_Wall_Segment        | (  0.00,  19.50,   1.75)   | (  4.50,   0.80,   3.50)
+P10_Integ_Praecinctio_Media          | (  0.00,  33.25,   8.85)   | (  4.50,   2.50,   0.40)
+P10_Integ_Radial_Staircase           | (  0.00,  36.00,   4.50)   | (  2.00,   6.00,   9.00)
+P10_Integ_Radial_Wall_Left           | (  0.00,   0.00,   0.00)   | (  0.60,  41.60,  26.00)
+P10_Integ_Radial_Wall_Right          | (  0.00,   0.00,   0.00)   | (  0.60,  41.60,  26.00)
+P10_Integ_Raking_Vault_Ima           | (  0.00,  26.50,   5.50)   | (  4.50,  11.00,   3.50)
+P10_Integ_Raking_Vault_Media         | (  0.00,  41.25,  12.50)   | (  4.50,  13.50,   5.00)
+P10_Integ_Seating_Tiers_Ima          | (  0.00,  26.50,   6.75)   | (  4.50,  11.00,   1.20)
+P10_Integ_Seating_Tiers_Media        | (  0.00,  41.25,  14.25)   | (  4.50,  13.50,   1.50)
+P10_Integ_Seating_Tiers_Summa        | (  0.00,  52.50,  20.75)   | (  4.50,   9.00,   2.00)
+P10_Integ_Vault_Inner_Annular        | (  0.00,  30.50,   5.50)   | (  4.50,   5.00,   3.00)
+P10_Integ_Vault_Middle_Annular       | (  0.00,  43.25,   8.00)   | (  4.50,   6.50,   3.50)
+P10_Integ_Vault_Outer_Annular        | (  0.00,  57.25,  11.25)   | (  4.50,   6.50,   4.50)
+P10_Integ_Velarium_Mast              | (  0.00,  60.30,  41.00)   | (  0.30,   0.30,   5.00)
+
+8. CHECKPOINT INTEGRITY VERIFICATION
+  - ElJem_Project.blend                  : Intact (139.5 KB)
+  - ElJem_Phase3_Corrected.blend         : Intact (146.2 KB)
+  - ElJem_Phase3_5_Validated.blend       : Intact (139.5 KB)
+  - ElJem_Phase4.blend                   : Intact (155.1 KB)
+  - ElJem_Phase5.blend                   : Intact (221.7 KB)
+  - ElJem_Phase6.blend                   : Intact (243.7 KB)
+  - ElJem_Phase7.blend                   : Intact (256.0 KB)
+  - ElJem_Phase8.blend                   : Intact (259.6 KB)
+  - ElJem_Phase9.blend                   : Intact (292.5 KB)
+  - ElJem_Phase9_Validated.blend         : Intact (294.5 KB)
+  - ElJem_Phase9_2_Final.blend           : Intact (294.8 KB)
+  - ElJem_Phase9_2_Final_backup.blend    : Verified backup (294.8 KB)
+  - ElJem_Phase10.blend                  : Output unified checkpoint
+
+9. RECOMMENDATIONS FOR FUTURE WORK
+  - Full Circumferential Array Strategy: Implement an array modifier or geometry nodes radial curve
+    distributor using the 64-sector division around the 147.90 x 122.20 m perimeter.
+  - Procedural Marine Sandstone Shader: Develop PBR shaders replicating the warm ochre Rejiche
+    calcarenite with dressed ashlar joints, quarry tool marks, and wind-erosion weathering.
+  - Photogrammetric Survey Calibration: Cross-reference the 3D model vertices against available
+    terrestrial laser scan (TLS) point clouds of the standing amphitheatre ruins.
+================================================================================

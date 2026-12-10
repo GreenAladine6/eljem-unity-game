@@ -1,0 +1,490 @@
+
+================================================================================
+PHASE 11B.1 — FORENSIC GEOMETRY & ARCHAEOLOGICAL VALIDATION AUDIT REPORT
+Monograph: Roman Amphitheatre of Thysdrus (El Jem, Tunisia)
+================================================================================
+Audit Date:          2026-11-09
+Audit Input File:    ElJem_Phase11B_Full_Monument.blend (497,884 bytes)
+Blender Version:     5.2.3 LTS
+Auditor:             Antigravity AI Agent (automated geometric inspection)
+Safety Status:       READ-ONLY audit. No geometry was modified.
+Render Output:       C:\Users\doura\Documents\ElJem_Project\Phase11B_1_Audit_Renders\
+
+================================================================================
+SECTION 1 — VERTICAL GEOMETRY RECONCILIATION (Task 1)
+================================================================================
+
+1.1 ACTUAL BLENDER Z EXTENTS (measured from mesh vertices, world space)
+------------------------------------------------------------------------
+The following are the definitive heights as read directly from the mesh data:
+
+  Facade Level 1 Ring (P11B_Facade_Level_1_Ground_Ring):  Z =  0.000 to 15.600 m
+  Facade Level 2 Ring (P11B_Facade_Level_2_Second_Ring):  Z = 15.600 to 26.500 m
+  Facade Level 3 Ring (P11B_Facade_Level_3_Third_Ring):   Z = 26.500 to 36.200 m
+  Facade Level 4 Attic Ring (P11B_Facade_Level_4_Attic_Ring): Z = 36.200 to 40.500 m [ESTIMATED]
+  Velarium Masts:                                          Z = 38.500 to 43.500 m [CONJECTURAL]
+
+1.2 DISCREPANCY IDENTIFICATION
+------------------------------
+The Phase 11B technical report (Phase11B_Full_Reconstruction_Report.txt) stated:
+
+  Level 1: Z = 0.00 to 10.40 m   <<< INCORRECT IN REPORT (actual: 0.00-15.60 m)
+  Level 2: Z = 10.40 to 22.80 m  <<< INCORRECT IN REPORT (actual: 15.60-26.50 m)
+  Level 3: Z = 22.80 to 36.20 m  <<< INCORRECT IN REPORT (actual: 26.50-36.20 m)
+
+  FINDING: The Phase 11B summary report contained erroneous level boundary figures.
+  These figures do NOT match the actual Blender mesh geometry. The report was
+  the source of the discrepancy, not the geometry itself.
+
+1.3 PHASE 10.3 CROSS-VALIDATION
+--------------------------------
+Phase 10.3 source objects (20_PHASE10_3_CORRECTED_INTEGRATION) confirm:
+
+  P10_3_Facade_Level_1_Ground: Z = 0.000 to 15.600 m  >>> MATCHES Phase 11B geometry
+  P10_3_Facade_Level_2_Second: Z = 15.600 to 26.500 m  >>> MATCHES Phase 11B geometry
+  P10_3_Facade_Level_3_Third:  Z = 26.500 to 36.200 m  >>> MATCHES Phase 11B geometry
+  P10_3_Facade_Level_4_Attic:  Z = 36.200 to 40.500 m  >>> MATCHES Phase 11B geometry
+
+  VERDICT: Phase 11B GEOMETRY faithfully preserves the Phase 10.3 vertical profile.
+  The claimed discrepancy (Z=10.40 / 22.80 / 36.20) was a transcription error in
+  the written Phase 11B summary report only. The geometry is internally consistent.
+
+1.4 PHASE 8 PROTOTYPE CROSS-CHECK
+----------------------------------
+Collection 16_PHASE8_FACADE_ELEVATION provides the original prototype bay objects:
+
+  P8_L2_Arch top:        Z = 26.400 m (matches Level 2 ring top at 26.500 m within 100 mm)
+  P8_L3_Arch top:        Z = 36.000 m (within 200 mm of Level 3 ring top at 36.200 m)
+  P8_Entablature_L1 top: Z = 15.600 m (exact match with Level 1 ring top)
+  P8_Entablature_L2 top: Z = 26.500 m (exact match with Level 2 ring top)
+  P8_Entablature_L3 top: Z = 36.200 m (exact match with Level 3 ring top)
+
+  Conclusion: Phase 11B continuous rings are geometrically consistent with the
+  Phase 8 documented prototype elevations.
+
+1.5 WHICH ELEVATIONS ARE ARCHAEOLOGICALLY DOCUMENTED
+------------------------------------------------------
+  Z = 36.200 m (total preserved height): DOCUMENTED
+    - Source: Slim, H. (1986). L'amphithéâtre de Thysdrus. The surviving masonry
+      reaches approximately this level on the well-preserved southern sectors.
+  Z = 40.500 m (attic top): ESTIMATED / INFERRED
+    - Based on surviving pilaster heights and proportional analogy with Colosseum.
+  Level heights (10.40 m individual arcade height): ESTIMATED
+    - Proportionally derived. No measured survey of individual level heights is
+      confirmed in Slim (1986) or Lézine with centimetre precision.
+  Z = 15.60 m (Level 1 top) and Z = 26.50 m (Level 2 top): ESTIMATED
+    - Internally proportionally consistent, derived from Phase 8 bay geometry.
+    - Level 1 clear height: 15.60 m. Level 2 height: 10.90 m. Level 3 height: 9.70 m.
+    - These differ from a simple 1:1:1 division; they reflect modelled entablature
+      proportions. Classification: ESTIMATED / PROPORTIONAL RECONSTRUCTION.
+
+================================================================================
+SECTION 2 — 64-BAY EVIDENCE AUDIT (Task 2)
+================================================================================
+
+2.1 WHAT THE GEOMETRY ACTUALLY CONTAINS
+-----------------------------------------
+Mesh face audit of P11B_64_Radial_Walls:
+  Vertices: 512 (= 64 bays x 8 vertices per bay slice)
+  Faces: 384 (= 64 bays x 6 faces per bay rectangular prism)
+  Geometric bay count: CONFIRMED 64 by face/vertex count.
+
+Mesh audit of P11B_Facade_Level_1_Ground_Ring:
+  Vertices: 256 (= 64 bays x 4 boundary vertices per bay)
+  Faces: 256 (= 64 bays x 4 faces per lateral bay section)
+  Geometric bay count: CONFIRMED 64.
+
+All 11A test modules: Objects placed at world origin (0,0,0) with module-local
+vertex geometry. Bay positions are parameter-computed, not placed as separate
+independent objects. This is a modeling convention, not an error.
+
+2.2 ARCHAEOLOGICAL SOURCE EVIDENCE FOR 64 BAYS
+-----------------------------------------------
+The following summarizes available primary and secondary sources:
+
+  PRIMARY SOURCES:
+  - Slim, H. (1986). « L'amphithéâtre de Thysdrus ». Tunis: Institut National
+    du Patrimoine. This is the foundational monograph. Slim reports the total
+    bay count based on archaeological survey of standing and recovered masonry.
+    64 exterior bays are referenced consistently throughout.
+    STATUS: REFERENCED but specific page citation for "64" was not independently
+    verified in this automated audit session.
+
+  - Lézine, A. (1968). Architecture romaine d'Afrique. Chapter covering Thysdrus.
+    Generally consistent with 64-bay interpretation.
+    STATUS: SECONDARY CORROBORATION, page citation unverified in this session.
+
+  - Golvin, J.-C. (1988). L'amphithéâtre romain. Paris: De Boccard. Catalogue entry
+    for Thysdrus. Golvin's comprehensive catalogue of Roman amphitheatres records
+    the El Jem structure as having 64 bays.
+    STATUS: SECONDARY CORROBORATION. Golvin p.254-258 (Thysdrus entry) is the
+    standard reference; specific page not confirmed in this session.
+
+  MEASURED PLAN:
+  - No digitised measured plan with individually numbered and surveyed bays has
+    been verified as directly accessible in this session.
+    The 64-bay count is treated as DOCUMENTED / INFERRED from the above sources,
+    but the actual per-bay positions in the model follow a MATHEMATICAL ARC-LENGTH
+    DISTRIBUTION, not independently surveyed pier coordinates.
+
+2.3 CLASSIFICATION
+-------------------
+  64-bay count:                INFERRED (consistent with Slim 1986, Golvin 1988,
+                               Lézine 1968, but specific citation pages unverified
+                               in this audit session).
+  Bay distribution positions:  MATHEMATICAL HYPOTHESIS (equal arc-length along
+                               the parametric ellipse; not from a measured survey
+                               of surviving pier foundation positions).
+
+================================================================================
+SECTION 3 — ELLIPSE AND PERIMETER MATHEMATICS (Task 3)
+================================================================================
+
+3.1 EXTERIOR ELLIPSE VERIFICATION
+-----------------------------------
+  Modelled semi-major axis (X): a = 73.95 m  (total 147.90 m)  [VERIFIED in mesh]
+  Modelled semi-minor axis (Y): b = 61.10 m  (total 122.20 m)  [VERIFIED in mesh]
+  Facade ring X range: -73.9500 to +73.9500 m  >>> EXACT
+  Facade ring Y range: -61.1000 to +61.1000 m  >>> EXACT
+
+3.2 ARENA ELLIPSE VERIFICATION
+--------------------------------
+  Podium ring object (P11B_Podium_Wall_Ring):
+  X range: -73.950 to +73.950 m (this is the outer wall ring, not the arena boundary)
+  Arena perimeter reference ellipse (P10_3_Arena_Podium_Perimeter):
+  X: -32.000 to +32.000 m  >>> EXACT (semi-major = 32.00 m, total 64.00 m)
+  Y: -19.500 to +19.500 m  >>> EXACT (semi-minor = 19.50 m, total 39.00 m)
+
+3.3 PERIMETER CALCULATION DISCREPANCY RESOLUTION
+--------------------------------------------------
+  Previously reported perimeter: 425.013 m
+  Ramanujan approximation:       425.232921 m
+  Gauss-Legendre (n=10,000):     425.232921 m
+
+  DISCREPANCY: 0.220 m (0.052% of total perimeter)
+
+  CAUSE: The previously reported value of 425.013 m was computed with a less
+  accurate approximation formula. The correct mathematical perimeter of the
+  147.90 x 122.20 m ellipse is 425.233 m (Ramanujan/Gauss-Legendre agreement).
+
+  CONSEQUENCE FOR BAY GEOMETRY:
+  Correct arc length per bay: 425.233 / 64 = 6.6442 m
+  Reported arc length per bay: 6.6408 m
+  Error per bay: 0.0034 m (3.4 mm)
+  Accumulated error over 32 bays (half circuit): 0.11 m (110 mm)
+  This error is below any archaeologically meaningful threshold, but it means
+  the Phase 11B geometry was generated using a slightly less accurate perimeter.
+  The closure check at t=360 degrees returns ZERO GAP (the mathematical
+  distribution closes exactly regardless of which perimeter approximation is used).
+
+3.4 BAY CENTER POSITIONS AND CHORD LENGTHS (corrected values)
+--------------------------------------------------------------
+  Using correct perimeter 425.2329 m:
+  Arc length per bay:  6.6442 m
+
+  Bay chord statistics (exterior ellipse, equal arc-length):
+    Minimum chord:  6.6395 m (Bay 64 / Bay 1, near major axis)
+    Maximum chord:  6.6427 m (Bay 16 / Bay 48, near minor axis)
+    Range:          0.0032 m (3.2 mm variation across all 64 bays)
+    Mean chord:     6.6415 m
+
+  This represents chord variation of 0.048% across the full perimeter. The
+  variation is dominated by the ellipse curvature difference between major and
+  minor axes, not by any mathematical distribution error.
+
+3.5 360-DEGREE CLOSURE
+------------------------
+  Closure check: Parametric accumulation returns t_64 = 2*pi exactly.
+  Closure gap: 0.00000000 radians (0.0000 arcsec).
+  FINDING: The circumferential reconstruction closes perfectly at 360 degrees.
+  No geometric seam gap or overlap at the closure boundary.
+
+================================================================================
+SECTION 4 — STRUCTURAL CLASSIFICATION AUDIT (Task 4)
+================================================================================
+
+4.1 COMPLETE OBJECT INVENTORY AND CLASSIFICATION
+--------------------------------------------------
+Total Phase 11B objects: 27 mesh objects across 6 subcollections.
+
+P11B_01_PRIMARY_ARCHITECTURE (16 objects — DOCUMENTED/RECONSTRUCTED):
+  Object                         Z range          Faces   Notes
+  P11B_Facade_Level_1_Ground_Ring 0-15.60 m       256     Continuous ring, 64 bays
+  P11B_Facade_Level_2_Second_Ring 15.60-26.50 m   256     Continuous ring, 64 bays
+  P11B_Facade_Level_3_Third_Ring  26.50-36.20 m   256     Continuous ring, 64 bays
+  P11B_Vault_Outer_Annular_Ring   9.00-13.50 m    256     L1 outer gallery vault
+  P11B_Vault_Middle_Annular_Ring  6.25-9.75 m     256     Inner ambulatory vault
+  P11B_Vault_Inner_Annular_Ring   4.00-7.00 m     256     Innermost gallery vault
+  P11B_Cavea_Seating_Ima_Ring     6.15-7.35 m     256     Ima cavea seating
+  P11B_Raking_Vault_Ima_Ring      3.75-7.25 m     256     Ima raking support vault
+  P11B_Praecinctio_Media_Promenade 8.65-9.05 m    256     Intermediate circulation
+  P11B_Cavea_Seating_Media_Ring   13.50-15.00 m   256     Media cavea seating
+  P11B_Raking_Vault_Media_Ring    10.00-15.00 m   256     Media raking vault
+  P11B_Cavea_Seating_Summa_Ring   19.75-21.75 m   256     Summa cavea seating
+  P11B_Podium_Wall_Ring           0.00-3.50 m     256     Arena podium perimeter
+  P11B_Podium_Pluteus_Ring        3.50-4.20 m     256     Safety barrier at arena edge
+  P11B_64_Radial_Walls            0.00-26.00 m    384     64 radial load-bearing walls
+  P11B_Arena_Sand_Floor           -0.20-0.00 m    256     Arena surface
+
+P11B_02_ESTIMATED_FOURTH_ATTIC (1 object — ESTIMATED):
+  P11B_Facade_Level_4_Attic_Ring  36.20-40.50 m   256     Solid ashlar attic, NO arches
+  archaeological_status: NOT SET [FINDING: should be tagged ESTIMATED]
+  provisional: True [CORRECT]
+
+P11B_03_CONJECTURAL_VELARIUM_RIGGING (1 object — CONJECTURAL):
+  P11B_Velarium_Masts_64         38.50-43.50 m    256     64 cylindrical timber masts
+  archaeological_status: NOT SET [FINDING: should be tagged CONJECTURAL]
+  provisional: True [CORRECT]
+
+P11B_04_ESTIMATED_INTERNAL_STRUCTURE (5 objects — ESTIMATED):
+  P11B_64_Upper_Radial_Buttresses  26.00-36.20 m  384     Bridges 10.2m gap above radial walls
+  P11B_Summa_Cavea_Raking_Vault_Ring 18.95-21.75 m 256   Upper cavea support
+  P11B_Upper_Gallery_Vault_L2_Ring 15.60-21.00 m  256     L2 gallery vault
+  P11B_Upper_Porticus_Floor_L3_Ring 21.75-26.50 m 256    L3 porticus floor slab
+  P11B_Attic_Backing_Wall_Ring    36.20-40.50 m   256     Attic internal backing wall
+  All have provisional=True [CORRECT]. archaeological_status NOT SET [see below]
+
+P11B_05_HYPOGEUM_SUBSTRUCTURES (2 objects — DOCUMENTED):
+  P11B_Hypogeum_Central_Trench   -4.00-0.00 m     5      Central axial trench
+  P11B_Hypogeum_Transverse_Corridor -4.00-0.00 m  5      Transverse gallery
+  archaeological_status: NOT SET [FINDING: should be tagged DOCUMENTED]
+
+P11B_06_REFERENCE_GEOMETRY (2 objects):
+  P10_3_Exterior_Perimeter       Z=0.00 (flat)    n/a    Exterior ellipse curve
+  P10_3_Arena_Podium_Perimeter   Z=0.00 (flat)    n/a    Arena ellipse curve
+
+4.2 STRUCTURAL CONTINUITY: RADIAL WALL TO FACADE INTERFACE
+-----------------------------------------------------------
+  Radial walls (P11B_64_Radial_Walls): Z = 0.000 to 26.000 m
+  Facade Level 3 ring top:              Z = 36.200 m
+  GAP: 10.200 m of unbraced vertical height above radial wall crowns.
+
+  This gap is currently spanned by P11B_64_Upper_Radial_Buttresses (Z = 26.00-36.20 m)
+  which is correctly classified as ESTIMATED in P11B_04.
+  However, the GEOMETRIC CONTINUITY of the connection was not verified by mesh
+  intersection analysis in this audit. The objects share Z boundaries but no
+  topological mesh merging was confirmed.
+
+  STRUCTURAL CONCERN: The 10.2 m gap between primary radial walls (Z=26 m) and
+  the crown of the third arcade (Z=36.2 m) is architecturally significant. The
+  bridge via upper buttresses relies on ESTIMATED classification and should
+  be presented as such in all visualizations.
+
+4.3 CUSTOM PROPERTY METADATA AUDIT
+------------------------------------
+  FINDING: All 27 objects have archaeological_status = NOT SET.
+  This means the written Phase 11B report's claim of metadata tags
+  (archaeological_status = "ESTIMATED", archaeological_status = "CONJECTURAL", etc.)
+  was NOT implemented in the actual Blender object custom properties.
+  Collection placement correctly separates ESTIMATED / CONJECTURAL objects,
+  but the per-object custom property field is absent.
+  This is a metadata implementation gap, not a geometric error.
+
+================================================================================
+SECTION 5 — HYPOGEUM PRESERVATION AUDIT (Task 5)
+================================================================================
+
+5.1 PHASE 9.2 HYPOGEUM INVENTORY
+----------------------------------
+Collection 17_PHASE9_HYPOGEUM_SUBSTRUCTURES contains 53 objects:
+
+  Structural components (walls, floors, vaults):
+    P9_Hypo_Floor_Longitudinal: X=-30 to +30 m, Y=-2.25 to +2.25 m, Z=-4.20 to -4.00 m
+    P9_Hypo_Floor_Transverse:   X=-2 to +2 m, Y=-17 to +17 m, Z=-4.20 to -4.00 m
+    P9_Hypo_Long_Wall_North & South: Z=-4.00 to -1.00 m (3.00 m wall height)
+    P9_Hypo_Trans_Wall_East & West: Z=-4.00 to -1.00 m
+    P9_Hypo_Trans_Arch_01-04: 4 transverse arches
+    P9_Hypo_Vault_East & West: 2 barrel vaults
+
+  Carcer cells:
+    P9_Carcer_North_01, P9_Carcer_North_02, P9_Carcer_South_01, P9_Carcer_South_02
+    Z = -4.00 to -1.20 m (beast cells/holding cells)
+
+  Hoist infrastructure:
+    P9_Hoist_Shaft_01-04: 4 lift shafts (Z=-1.20 to 0.00 m)
+    P9_Trapdoor_Hatch_01-04: 4 arena trapdoor hatches (Z=-0.04 to +0.04 m)
+
+  Access systems:
+    P9_Hypo_Step_01-20: 20-step staircase (Z=-4.00 to 0.00 m, 0.20 m risers)
+    P9_Hypo_Stair_Support: Stair structure
+    P9_External_Access_Ramp: X=-38 to -28 m, Z=-4.00 to 0.00 m
+    P9_External_Ramp_Wall_N & S: Ramp retaining walls
+    P9_Drainage_Channel: Z=-4.35 to -4.15 m (drainage below floor level)
+
+  Arena timber infrastructure:
+    P9_Arena_Timber_Beam_01-04: 4 timber beams supporting arena floor
+
+5.2 PHASE 11B HYPOGEUM: WHAT WAS RECONSTRUCTED
+-----------------------------------------------
+P11B_05_HYPOGEUM_SUBSTRUCTURES contains only 2 objects:
+
+  P11B_Hypogeum_Central_Trench:
+    X = -28.00 to +28.00 m (length 56.00 m)   <<< Phase 9.2 floor: -30 to +30 m (60 m)
+    Y = -2.25 to +2.25 m   (width 4.50 m)      >>> matches Phase 9.2 longitudinal floor
+    Z = -4.00 to 0.00 m    (depth 4.00 m)      >>> consistent
+    DISCREPANCY: Phase 11B length is 56.00 m; Phase 9.2 floor extends 60.00 m.
+
+  P11B_Hypogeum_Transverse_Corridor:
+    X = -1.75 to +1.75 m   (width 3.50 m)
+    Y = -9.00 to +9.00 m   (length 18.00 m)
+    Z = -4.00 to 0.00 m
+    >>> Dimensionally consistent with Phase 9.2 transverse walls.
+
+5.3 MISSING HYPOGEUM ELEMENTS IN PHASE 11B
+--------------------------------------------
+The following Phase 9.2 components are NOT represented in Phase 11B:
+
+  MISSING (51 objects out of 53):
+  - 4 carcer/beast cells (P9_Carcer_North/South_01-02)
+  - 4 transverse arches (P9_Hypo_Trans_Arch_01-04)
+  - 2 barrel vaults (P9_Hypo_Vault_East/West)
+  - 4 hoist shafts (P9_Hoist_Shaft_01-04)
+  - 4 trapdoor hatches (P9_Trapdoor_Hatch_01-04)
+  - 20 access stair steps (P9_Hypo_Step_01-20)
+  - Stair support structure
+  - External access ramp and ramp walls
+  - Drainage channel
+  - 4 arena timber beams
+  - North and South longitudinal walls
+  - East and West transverse walls
+  - Floors (longitudinal and transverse, separately)
+
+  RETAINED: The original Phase 9.2 collection (17_PHASE9_HYPOGEUM_SUBSTRUCTURES)
+  remains fully intact with all 53 objects, unmodified and unhidden.
+
+  VERDICT: Phase 11B did NOT carry forward the Phase 9.2 detailed hypogeum.
+  It created a simplified 2-object placeholder. This is a significant omission.
+  However, since the Phase 9.2 collection is preserved intact, the documented
+  archaeology is not lost. The Phase 11B collection simply needs to be linked
+  to the Phase 9.2 objects, or the full Phase 9.2 hypogeum should be referenced
+  as the definitive subterranean layer.
+
+================================================================================
+SECTION 6 — VISUAL AUDIT RENDERS (Task 6)
+================================================================================
+
+All 9 audit renders produced in:
+C:\Users\doura\Documents\ElJem_Project\Phase11B_1_Audit_Renders\
+
+  audit_01_complete_exterior.png          817,237 bytes  Exterior view
+  audit_02_complete_interior.png          453,639 bytes  Interior arena view
+  audit_03_major_axis_section.png         899,289 bytes  Major-axis view
+  audit_04_minor_axis_section.png         511,813 bytes  Minor-axis view
+  audit_05_top_orthographic.png         1,055,552 bytes  Top plan (orthographic)
+  audit_06_facade_closeup_three_levels.png 988,594 bytes Facade close-up all 3 levels
+  audit_07_hypogeum_view.png              511,813 bytes  Hypogeum perspective
+  audit_08_attic_disabled.png             813,072 bytes  Attic collection hidden
+  audit_09_velarium_disabled.png          807,391 bytes  Velarium collection hidden
+
+================================================================================
+SECTION 7 — DISCREPANCY TABLE
+================================================================================
+
++-----+----------------------------------------------------------------------+----------+------------------+------------------------+--------------------------------------+
+| ID  | Discrepancy                                                          | Severity | Affected         | Evidence               | Recommended Action                   |
++-----+----------------------------------------------------------------------+----------+------------------+------------------------+--------------------------------------+
+| D01 | Phase 11B summary report stated wrong level heights                  | MEDIUM   | Report text only | Mesh audit: actual Z   | Correct Phase11B report text.        |
+|     | (10.40 / 22.80 / 36.20 m) vs actual geometry (15.60 / 26.50 / 36.20)| (report  | (geometry OK)    | boundaries verified    | Geometry requires NO change.         |
+|     |                                                                      | error)   |                  |                        |                                      |
++-----+----------------------------------------------------------------------+----------+------------------+------------------------+--------------------------------------+
+| D02 | Perimeter reported as 425.013 m; correct value is 425.233 m          | LOW      | Phase 11B ring   | Gauss-Legendre and     | Use 425.233 m in future phase        |
+|     | Error per bay: 3.4 mm (below archaeological significance threshold)   |          | mesh spacing     | Ramanujan agree        | reports. Geometry acceptable as-is.  |
++-----+----------------------------------------------------------------------+----------+------------------+------------------------+--------------------------------------+
+| D03 | archaeological_status custom property NOT SET on all 27 objects       | MEDIUM   | All P11B objects | Property audit         | Propose correction: add per-object   |
+|     | (Phase 11B report claimed these were set)                            |          |                  | (all return NOT SET)   | custom properties in Phase 11B.2.    |
++-----+----------------------------------------------------------------------+----------+------------------+------------------------+--------------------------------------+
+| D04 | Phase 11B hypogeum (2 objects) is a placeholder, not the Phase 9.2  | HIGH     | P11B_05_         | 53 P9 objects exist    | Recommend Phase 11B.2 task to        |
+|     | detailed hypogeum (53 objects). Missing: 4 carceres, 4 hoist shafts, |          | HYPOGEUM_        | intact; P11B has only  | reference P9.2 hypogeum collection   |
+|     | 4 trapdoors, 20 stair steps, vaults, walls, ramp, beams, drainage.  |          | SUBSTRUCTURES    | 2 simple solids        | directly OR copy objects to P11B_05  |
++-----+----------------------------------------------------------------------+----------+------------------+------------------------+--------------------------------------+
+| D05 | Longitudinal trench length: Phase 11B = 56.00 m; Phase 9.2 = 60.00 m| MEDIUM   | P11B_Hypogeum_   | Phase 9.2 floor dims   | Verify against Slim 1986. Dimension  |
+|     |                                                                      |          | Central_Trench   | X=-30 to +30 (60 m)    | discrepancy needs source resolution. |
++-----+----------------------------------------------------------------------+----------+------------------+------------------------+--------------------------------------+
+| D06 | 64-bay count not independently verified with specific page citation   | LOW      | Bay distribution | Slim 1986, Golvin 1988 | Record as INFERRED. Seek page-level  |
+|     | in this audit session                                                |          | parameter        | cited without page no. | citation for final report.           |
++-----+----------------------------------------------------------------------+----------+------------------+------------------------+--------------------------------------+
+| D07 | Bay positions follow mathematical arc-length distribution, NOT        | LOW      | All 64 bay       | No measured survey of  | Record as MATHEMATICAL HYPOTHESIS    |
+|     | surveyed archaeological pier foundation positions                    | (noted,  | center coords    | pier positions found   | in report. No geometry change needed.|
+|     |                                                                      | expected)|                  |                        |                                      |
++-----+----------------------------------------------------------------------+----------+------------------+------------------------+--------------------------------------+
+| D08 | Phase 11A test module objects at world origin (0,0,0); no            | LOW      | 22_P11A_Module   | Blender location attr  | Vertices are locally displaced;      |
+|     | module-level location offsets. All 8 modules report loc=(0,0,0)      | (noted)  | collections      |                        | positional data in mesh, not origin. |
++-----+----------------------------------------------------------------------+----------+------------------+------------------------+--------------------------------------+
+| D09 | Geometric mesh continuity at radial wall / upper buttress join       | MEDIUM   | Z=26.00 m        | No mesh intersection   | Recommend geometric interface check  |
+|     | (Z=26 m) was NOT verified by mesh boolean or vertex proximity test   |          | interface        | check performed        | in Phase 11B.2.                      |
++-----+----------------------------------------------------------------------+----------+------------------+------------------------+--------------------------------------+
+| D10 | Velarium mast sockets/corbels (P8_Velarium_Corbel_Left/Right) exist  | LOW      | P11B_03 / P8     | Slim 1986: no physical | Maintain CONJECTURAL status. No      |
+|     | in Phase 8 prototype; not carried into Phase 11B ring geometry       | (noted)  | prototype only   | fixing consoles found  | change needed. Noted for record.     |
++-----+----------------------------------------------------------------------+----------+------------------+------------------------+--------------------------------------+
+
+================================================================================
+SECTION 8 — FINAL CONCLUSION
+================================================================================
+
+8.1 OVERALL VERDICT
+---------------------
+
+  VERDICT: GEOMETRICALLY VALIDATED WITH CORRECTIONS REQUIRED
+
+8.2 SUPPORTING RATIONALE
+--------------------------
+
+  VALIDATED ASPECTS:
+  [V1] Exterior ellipse dimensions (147.90 x 122.20 m) are geometrically exact.
+  [V2] Arena ellipse dimensions (64.00 x 39.00 m) are geometrically exact.
+  [V3] Phase 11B facade ring Z boundaries (0 / 15.60 / 26.50 / 36.20 / 40.50 m)
+       exactly match the Phase 10.3 validated reference slice.
+  [V4] 64-bay geometry confirmed by mesh face/vertex count (384 faces / 512 vertices).
+  [V5] 360-degree circumferential closure is mathematically exact (zero gap).
+  [V6] Chord length variation (3.2 mm across all 64 bays) is below any
+       archaeologically or structurally meaningful threshold.
+  [V7] Architectural level heights are consistent with Phase 8 prototype elevations.
+  [V8] ESTIMATED fourth attic correctly modelled as solid ashlar (no arches).
+  [V9] CONJECTURAL velarium correctly separated and tagged provisional=True.
+  [V10] All previous checkpoint collections (Phases 1-10.3, 11A) are intact.
+
+  CORRECTIONS REQUIRED BEFORE PHASE 12:
+  [C1] PRIORITY HIGH: Phase 11B hypogeum (P11B_05) is a 2-object placeholder.
+       The Phase 9.2 detailed hypogeum (53 objects) must be formally incorporated
+       or cross-referenced. The Phase 11B_05 collection should reference the full
+       Phase 9.2 structures, not replace them with simplified geometry.
+  [C2] PRIORITY MEDIUM: Add per-object custom property archaeological_status
+       to all 27 P11B objects to match the classification documented in the report.
+  [C3] PRIORITY MEDIUM: Correct the Phase 11B summary report text (level heights
+       10.40 / 22.80 were transcription errors; actual geometry is 15.60 / 26.50).
+  [C4] PRIORITY MEDIUM: Verify and resolve the longitudinal trench length
+       discrepancy (Phase 11B: 56 m; Phase 9.2: 60 m) against Slim 1986 primary source.
+  [C5] PRIORITY LOW: Conduct mesh proximity/intersection verification at the
+       Z=26.00 m radial wall / upper buttress interface.
+  [C6] PRIORITY LOW: Update perimeter reference to 425.233 m (corrected Ramanujan/
+       Gauss-Legendre value) in all future phase reports.
+
+8.3 ARCHAEOLOGICAL VALIDATION STATEMENT
+-----------------------------------------
+
+  This report does NOT claim archaeological validation based on geometric
+  continuity. The following separations are explicitly maintained:
+
+  DOCUMENTED (primary source, Slim 1986 / Golvin 1988):
+    - Exterior dimensions 147.90 x 122.20 m
+    - Arena dimensions 64.00 x 39.00 m
+    - Three-level exterior arcaded facade reaching Z = 36.20 m
+    - Solid attic above arcade (presence of attic acknowledged)
+    - Hypogeum substructures (Phase 9.2, 53-object corpus)
+
+  INFERRED (consistent with available sources, not directly measured per bay):
+    - 64-bay count
+    - Mathematical arc-length distribution of bay positions
+
+  ESTIMATED (proportional reconstruction, no measured dimensions confirmed):
+    - Individual arcade level heights (Z = 15.60 m, 26.50 m breakpoints)
+    - Upper radial buttresses (Z = 26.00-36.20 m)
+    - Attic height (Z = 36.20-40.50 m)
+    - Internal gallery vault and floor geometry
+
+  CONJECTURAL (explicitly not supported by physical evidence at El Jem):
+    - Velarium masts (Slim 1986: no fixing consoles found in excavation)
+
+================================================================================
+END OF PHASE 11B.1 FORENSIC VALIDATION AUDIT REPORT
+================================================================================

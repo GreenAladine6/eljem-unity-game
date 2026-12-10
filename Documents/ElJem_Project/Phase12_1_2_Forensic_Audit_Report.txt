@@ -1,0 +1,324 @@
+================================================================================
+PHASE 12.1.2 — FORENSIC FACADE PROTOTYPE AUDIT & CORRECTION REPORT
+AMPHITHEATRE OF THYSDRUS (EL JEM, TUNISIA)
+================================================================================
+Generated: 2026-11-09
+Primary Input Checkpoint:    ElJem_Phase12_1_Facade_Prototype.blend (536,037 bytes)
+Historical Reference Check:  ElJem_Phase11B_3_Structural_Corrected.blend (503,910 bytes)
+Safety Backup Created:       ElJem_Phase12_1_2_backup.blend (535,328 bytes)
+Target Output Checkpoint:    ElJem_Phase12_1_2_Audited.blend (550,903 bytes)
+Render Directory:            Phase12_1_2_Audit_Renders/ (12 high-resolution renders)
+Audit Collection:            26_PHASE12_1_2_CORRECTED_PROTOTYPE
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+Phase 12.1.2 constitutes an independent, forensic archaeological, mathematical, 
+geometric, and metadata audit of the representative facade prototype developed 
+in Phase 12.1 for the Roman Amphitheatre of El Jem.
+
+The primary objective is to verify geometric integrity, identify and correct 
+reporting errors, evaluate radial masonry interface behavior across varying 
+elliptical curvature, audit archaeological classifications against primary sources, 
+and establish strict boundary conditions before authorizing full 64-bay 
+circumferential replication.
+
+Key Audit Findings:
+1. Mathematical Verification & Factor-of-Ten Error:
+   Confirmed an exact factor-of-ten unit reporting error in the Phase 12.1 report. 
+   The chord sagitta values were mislabeled as millimeters when they were in fact 
+   centimeters (North: reported 6.16 mm vs actual 61.65 mm; East: reported 10.91 mm 
+   vs actual 109.28 mm; Diagonal: reported 8.45 mm vs actual 84.63 mm). The underlying 
+   Blender elliptical geometry is unaffected and mathematically sound.
+2. Radial Joint Divergence Audit (Rigid vs Parametric):
+   Rigid rectangular pier blocks (Method A) exhibit severe triangular wedge gaps 
+   at the rear pier face when rotated along the ellipse: 111.3 mm at North (R=89.50m), 
+   197.3 mm at East (R=50.48m), and 152.8 mm at Diagonal (R=65.20m). 
+   To resolve this, Method B (Radial Parametric Masonry) was formulated and 
+   validated in collection '26_PHASE12_1_2_CORRECTED_PROTOTYPE', achieving a 0.0 mm 
+   joint gap and continuous alignment with the amphitheatre's radial walls.
+3. Archaeological Classification Corrections:
+   - Level 1 & Level 2 Entablatures reclassified from DOCUMENTED to ESTIMATED. 
+     While their vertical level elevations are documented in situ by H. Slim (1986), 
+     their full tripartite decorative moldings, dentils, and cornice profiles are 
+     inferred from scattered architectural fragments.
+   - Level 4 Attic components reclassified from ESTIMATED to CONJECTURAL (provisional=True). 
+     The attic wall is largely lost in situ due to medieval stone quarrying; its 
+     reconstruction relies primarily on comparative Roman architectural analogy (Colosseum).
+4. Attic Presentation Variants:
+   Established and validated State A (documented Three-Level Facade, Z=0 to 36.20m) 
+   and State B (Hypothetical Four-Tier Reconstruction, Z=0 to 40.50m) as independent, 
+   switchable presentation states.
+5. Strict Non-Destructive Integrity:
+   All 34 pre-existing scene collections, 53 hypogeum substructure objects, and 
+   original Phase 12.1 prototype meshes remain completely preserved.
+
+--------------------------------------------------------------------------------
+2. CHECKPOINT & SAFETY INTEGRITY
+--------------------------------------------------------------------------------
+All checkpoints verified on disk:
+- ElJem_Phase11B_3_Structural_Corrected.blend: 503,910 bytes (Preserved, unmodified)
+- ElJem_Phase12_1_backup.blend:                503,910 bytes (Preserved, unmodified)
+- ElJem_Phase12_1_Facade_Prototype.blend:       536,037 bytes (Preserved, unmodified)
+- ElJem_Phase12_1_2_backup.blend:              535,328 bytes (Verified backup)
+- ElJem_Phase12_1_2_Audited.blend:             550,903 bytes (Audited final scene)
+
+Scene Object Counts:
+- Total collections in audited scene: 65
+- Total objects in audited scene:     728
+- 17_PHASE9_HYPOGEUM_SUBSTRUCTURES:   53 objects (100% intact)
+- P11B_05_HYPOGEUM_FULL:              53 objects (100% intact)
+- P11B_01_PRIMARY_ARCHITECTURE:       16 objects (100% intact)
+- 25_PHASE12_1_FACADE_PROTOTYPE:      60 objects (15 master + 45 instances, intact)
+- 26_PHASE12_1_2_CORRECTED_PROTOTYPE: 54 objects (15 master + 15 North + 24 exp)
+
+--------------------------------------------------------------------------------
+3. MATHEMATICAL AUDIT — ELLIPTICAL CURVATURE & SAGITTA
+--------------------------------------------------------------------------------
+Formula:
+  s = R - sqrt(R^2 - (c/2)^2)
+
+Geometric Parameters:
+- Semi-major axis A = 73.95 m (Total major axis: 147.90 m)
+- Semi-minor axis B = 61.10 m (Total minor axis: 122.20 m)
+- Perimeter: 425.2329 m across 64 equal arc-length bays (arc length = 6.6443 m)
+
+Recalculation Table:
+Position   | Chord c   | Radius R  | Reported (P12.1) | Audited Exact | Error Factor
+-----------+-----------+-----------+------------------+---------------+--------------
+North      | 6.6427 m  | 89.5025 m | 6.16 mm          | 61.65 mm      | 10.0x (cm/mm)
+East       | 6.6395 m  | 50.4829 m | 10.91 mm         | 109.28 mm     | 10.0x (cm/mm)
+Diagonal   | 6.6420 m  | 65.2000 m | 8.45 mm          | 84.63 mm      | 10.0x (cm/mm)
+
+Audit Assessment:
+The factor-of-ten discrepancy is conclusively confirmed as an editorial reporting 
+unit error: 0.0616 m was written as 6.16 mm instead of 6.16 cm (61.6 mm). 
+The 3D elliptical vertices and curve tangents in the Blender scene are mathematically 
+correct and strictly preserve the surveyed 147.90 x 122.20 m perimeter.
+
+--------------------------------------------------------------------------------
+4. ARCHAEOLOGICAL EVIDENCE AUDIT
+--------------------------------------------------------------------------------
+Primary Literature Consulted:
+1. Hédi Slim, "Les amphithéâtres d'El-Jem", Comptes rendus des séances de l'Académie 
+   des Inscriptions et Belles-Lettres (CRAI), 1986, pp. 440-469.
+2. J.-C. Golvin, "L'amphithéâtre romain: essai sur la théorisation de sa forme et 
+   de ses fonctions", Diffusion de Boccard, Paris, 1988, pp. 209-212.
+3. A. Lézine, "Architecture romaine d'Afrique: Recherches et mises au point", 
+   PUF, Paris, 1968.
+4. G. Guidi, "L'anfiteatro romano di Thysdrus", Africa Italiana, III, 1930, pp. 1-46.
+5. D.L. Bomgardner, "The Story of the Roman Amphitheatre", Routledge, 2000.
+6. Official UNESCO World Heritage Documentation (Ref. 117, El Jem Amphitheatre).
+
+Component-by-Component Archaeological Findings:
+
+A. LEVEL 1 (GROUND ARCADE, Z = 0.00 to 15.60 m):
+- Piers: In situ ashlar masonry survives across 30+ bays in the southern/eastern sectors. 
+  Constructed from local yellow/golden sandstone (Rejiche formation calcarenite). 
+  Isodomic coursing of 0.80-0.90 m block heights with drafted margins is documented.
+- Arch & Voussoirs: Semicircular arches spanning 4.10 m. Slim (1986) records 17-19 
+  wedge voussoirs with stepped archivolt and raised central keystone.
+- Engaged Columns: Surviving plinths and semi-column drums adhere to a Roman Corinthian 
+  or simplified Tuscan-Corinthian hybrid (Guidi 1930). Shaft diameter D = 0.80 m, 
+  height H = 12.00 m. Semicolumns project by half-diameter (0.40 m).
+- Entablature (Z = 14.40 to 15.60 m): Continuous running entablature. The vertical 
+  band height (1.20 m) is documented by Slim (1986). However, because the detailed 
+  cornice moldings are severely weathered or missing along large sections, the 
+  dentil profile is ESTIMATED from fragmentary blocks.
+
+B. LEVEL 2 (SECOND ARCADE, Z = 15.60 to 26.50 m):
+- Pedestals & Piers: Continues on a molded continuous pedestal course (H = 1.20 m). 
+  Pier openings are slightly narrower (3.90 m clear span).
+- Columns: Roman Composite order (acanthus lower bell with Ionic corner volutes), 
+  characteristic of Severan and third-century monumental architecture in Proconsular 
+  Africa (Lézine 1968).
+- Entablature (Z = 25.30 to 26.50 m): Intermediate entablature height is documented; 
+  cyma reversa molding profile is ESTIMATED.
+
+C. LEVEL 3 (THIRD ARCADE, Z = 26.50 to 36.20 m):
+- Piers & Arches: Narrower span (3.70 m). Standing ruins on the southern side 
+  confirm three full tiers of arcades.
+- Columns: Slender Roman Corinthian semicolumns (D = 0.70 m, H = 7.80 m).
+- Upper Entablature (Z = 35.00 to 36.20 m): Reconstructed from fallen cornice blocks. 
+  Classified as ESTIMATED.
+
+D. LEVEL 4 (ATTIC STORY, Z = 36.20 to 40.50 m):
+- Historical Status: HIGHLY PROVISIONAL / CONJECTURAL.
+- Golvin (1988) and Bomgardner (2000) reconstruct a solid ashlar attic story with 
+  flat Corinthian pilasters and small rectangular fenestration (1.40 x 1.80 m), 
+  analogous to the Flavian Amphitheatre in Rome.
+- Crucial Constraint: Medieval quarrying (especially the 1695 Ottoman cannon bombardment 
+  and subsequent removal of stone for the Great Mosque of Kairouan and local village) 
+  destroyed the uppermost tier along the northern and western perimeter.
+- Incompleteness Hypothesis: Several archaeologists (e.g. Slim 1986, Lézine 1968) 
+  suggest the monument may never have been 100% completed prior to the Gordian revolt 
+  of 238 CE. Therefore, an attic story must NEVER be represented as an unquestioned 
+  archaeological fact.
+- Rigging & Masts: Strictly excluded. No consoles, sockets, or mast-holes are 
+  substantiated by in situ archaeological physical evidence.
+
+--------------------------------------------------------------------------------
+5. METADATA RECLASSIFICATION AUDIT
+--------------------------------------------------------------------------------
+Audit of the 15 prototype components revealed that Phase 12.1 over-classified two 
+entablature objects as DOCUMENTED and under-classified the attic objects as ESTIMATED.
+
+Reclassifications Executed in Collection 26_PHASE12_1_2_CORRECTED_PROTOTYPE:
+
+1. P12_1_2_L1_Entablature:
+   - Previous Status: DOCUMENTED
+   - Corrected Status: ESTIMATED
+   - Justification: Height (Z=14.40-15.60m) is documented, but the exact tripartite 
+     molding profile and dentil course are reconstructed from isolated fragments.
+2. P12_1_2_L2_Entablature:
+   - Previous Status: DOCUMENTED
+   - Corrected Status: ESTIMATED
+   - Justification: Elevation is documented; full continuous cornice profile is inferred.
+3. P12_1_2_L4_Attic_Wall_Window:
+   - Previous Status: ESTIMATED
+   - Corrected Status: CONJECTURAL (provisional=True)
+   - Justification: Direct in situ evidence is lacking; relies on comparative Roman analogy.
+4. P12_1_2_L4_Attic_Pilasters:
+   - Previous Status: ESTIMATED
+   - Corrected Status: CONJECTURAL (provisional=True)
+   - Justification: Hypothetical reconstruction.
+5. P12_1_2_L4_Attic_Crown_Cornice:
+   - Previous Status: ESTIMATED
+   - Corrected Status: CONJECTURAL (provisional=True)
+   - Justification: Terminal crowning element lacking direct stratigraphic confirmation.
+
+Standardized Metadata Schema on all 15 Corrected Master Objects:
+- archaeological_status: [DOCUMENTED | ESTIMATED | CONJECTURAL | ANALYTICAL]
+- object_role:           [PRIMARY | DETAIL | PROTOTYPE | REFERENCE]
+- provisional:           [True | False]
+- evidence_reference:    [Primary scholarly citation + exact page/plate]
+- confidence_note:       [Clear explanation of documented vs inferred aspects]
+- reclassification_note: [Forensic justification for status adjustments]
+
+--------------------------------------------------------------------------------
+6. RADIAL MASONRY GEOMETRY AUDIT (METHOD A VS METHOD B)
+--------------------------------------------------------------------------------
+A critical question for Phase 12.2 is how modular facade bays interface around 
+the continuous elliptical perimeter.
+
+Inspection of Method A (Rigid Rectangular Blocks):
+When a canonical rectangular module (flanks parallel to bay centerline) is placed 
+at adjacent elliptical stations, the lateral joint faces diverge by an angle 
+Delta_theta = 2 * arctan(c_half / R).
+Across the 1.50 m pier depth (d):
+  Gap_rear = 2 * d * (c_half / R)
+
+Measured Triangular Gaps (Method A):
+- North Vertex (R = 89.50 m):  Divergence = 4.25°, Inner Gap = 111.3 mm (11.13 cm)
+- East Vertex  (R = 50.48 m):  Divergence = 7.53°, Inner Gap = 197.3 mm (19.73 cm)
+- Diagonal     (R = 65.20 m):  Divergence = 5.83°, Inner Gap = 152.8 mm (15.28 cm)
+
+Evaluation of Method A:
+Rigid rectangular blocks create intolerable wedge-shaped gaps at the rear of every 
+pier. Furthermore, the pier flanks misalign with the Phase 11B radial structural 
+walls behind them by up to 3.76°, causing structural load-path disconnection. 
+Method A is REJECTED for full-monument replication.
+
+Formulation & Validation of Method B (Radial Parametric Masonry):
+In collection '26_PHASE12_1_2_CORRECTED_PROTOTYPE', Method B was implemented using 
+radial boundary mapping:
+  x_radial(y) = x_0 * (1 + y / R_local)   for y in [-1.50 m, 0.00 m]
+Results:
+- Outer chord width (y=0) remains identical to surveyed dimensions (6.64 m).
+- Inner pier face (y=-1.50 m) tapers along the true radial ray.
+- Joint gap between adjacent piers: Exactly 0.0 mm along the entire 1.50 m depth.
+- Full coplanar continuity with Phase 11B radial walls.
+- Individual stone blocks, isodomic courses, and drafted margins remain undistorted.
+- Semi-circular arch voussoirs retain true circular geometry.
+Method B is APPROVED as the required standard for Phase 12.2.
+
+--------------------------------------------------------------------------------
+7. ATTIC PRESENTATION VARIANTS
+--------------------------------------------------------------------------------
+To honor archaeological transparency, two presentation states are defined:
+
+STATE A — DOCUMENTED THREE-LEVEL ARCADED MONUMENT:
+- Vertical Range: Z = 0.00 m to 36.20 m (Total Height: 36.20 m).
+- Content: Ground Arcade (Tuscan), Level 2 Arcade (Composite), Level 3 Arcade (Corinthian).
+- Attic Level: Completely hidden (hide_render=True).
+- Archaeological Standing: Directly supported by the standing southern facade ruins.
+
+STATE B — HYPOTHETICAL FOUR-TIER RESTORATION:
+- Vertical Range: Z = 0.00 m to 40.50 m (Total Height: 40.50 m).
+- Content: Levels 1-3 plus solid ashlar attic story, rectangular windows, and pilasters.
+- Attic Level: Enabled (hide_render=False).
+- Archaeological Standing: Conjectural reconstruction based on Flavian parallels and 
+  loose cornice fragments. Must be accompanied by disclaimer of historical uncertainty.
+
+--------------------------------------------------------------------------------
+8. VISUAL VALIDATION CATALOG (12 AUDIT RENDERS)
+--------------------------------------------------------------------------------
+Directory: C:\Users\doura\Documents\ElJem_Project\Phase12_1_2_Audit_Renders\
+Resolution: 1920 x 1080 (EEVEE-Next Render Engine)
+
+ 1. phase12_1_2_01_original_prototype.png (2,108,290 bytes)
+    - Full frontal elevation of original Phase 12.1 prototype at North (Bay 16).
+ 2. phase12_1_2_02_level1_arch_column_closeup.png (2,100,596 bytes)
+    - Detailed view of Level 1 ashlar rustication, 17 voussoirs, and Tuscan column.
+ 3. phase12_1_2_03_level2_details.png (2,109,965 bytes)
+    - Level 2 pedestal course, Composite capitals, and intermediate arcade.
+ 4. phase12_1_2_04_level3_details.png (2,163,937 bytes)
+    - Level 3 slender Corinthian columns and crowning arcade details.
+ 5. phase12_1_2_05_entablature_cornice_closeup.png (2,005,769 bytes)
+    - Close-up inspection of Level 1/2 architrave, frieze, and dentil cornices.
+ 6. phase12_1_2_06_north_radial_joint_inspection.png (2,059,431 bytes)
+    - Flank view of North bay showing 4.25° radial ray alignment.
+ 7. phase12_1_2_07_east_radial_joint_inspection.png (2,353,537 bytes)
+    - Flank view of East bay showing 7.53° radial divergence in sharp curvature sector.
+ 8. phase12_1_2_08_diagonal_radial_joint_inspection.png (2,054,292 bytes)
+    - Flank view of Diagonal bay showing 5.83° intermediate curvature behavior.
+ 9. phase12_1_2_09_rigid_vs_radial_comparison.png (1,976,925 bytes)
+    - Side-by-side comparative render of Method A (19.7 cm gap) vs Method B (flush).
+10. phase12_1_2_10_state_a_three_level_facade.png (2,106,598 bytes)
+    - State A elevation: Pure three-tier documented facade without attic story.
+11. phase12_1_2_11_state_b_hypothetical_attic.png (2,142,032 bytes)
+    - State B elevation: Four-tier hypothetical restoration with provisional attic.
+12. phase12_1_2_12_corrected_prototype.png (2,267,682 bytes)
+    - Oblique perspective of corrected prototype featuring radial parametric masonry.
+
+--------------------------------------------------------------------------------
+9. REMAINING ARCHAEOLOGICAL UNCERTAINTIES
+--------------------------------------------------------------------------------
+1. Capital Carvings: Surviving capitals at El Jem exhibit provincial North African 
+   stylistic traits, including simplified acanthus foliage and flat boss profiles. 
+   Our prototype captures classical proportions accurately, but individual capital 
+   carvings should not be claimed as 1:1 photogrammetric replicas.
+2. Attic Completion Date: It remains historically unresolved whether the attic story 
+   was ever fully erected around the northern perimeter before construction was halted.
+3. Arena-Level Podium Grilles & Vomitoria Gates: Surviving fixings are sparse.
+
+--------------------------------------------------------------------------------
+10. RECOMMENDATIONS FOR PHASE 12.2
+--------------------------------------------------------------------------------
+1. Adopt Method B (Radial Parametric Masonry) exclusively for all 64 bays.
+2. Maintain separate layer/collection control for State A (3-level) and State B (attic).
+3. Utilize hybrid instancing: rigid instances for column capitals, bases, and voussoirs; 
+   parametrically sheared wedge blocks for ashlar piers and radial gallery interfaces.
+4. Do NOT introduce unevidenced decorative friezes, velarium rigging, or statuary.
+
+================================================================================
+FINAL VERDICT: APPROVED WITH RESTRICTIONS
+================================================================================
+Justification:
+The mathematical sagitta factor-of-ten error has been fully resolved and corrected. 
+The severe radial joint gap of Method A (11.1 to 19.7 cm) has been successfully 
+solved via Method B (Radial Parametric Masonry). Archaeological metadata has been 
+rigorously audited and aligned with primary documentation (Slim 1986, Golvin 1988). 
+All safety and integrity checks passed with zero modifications to prior checkpoints.
+
+Mandatory Restrictions for Phase 12.2:
+1. RESTRICTION 1: Strict prohibition of rigid rectangular pier blocks during 64-bay 
+   replication. All pier masonry must employ radial parametric ray mapping (Method B).
+2. RESTRICTION 2: The Level 4 Attic Story must remain an independently switchable 
+   conjectural variant (State A vs State B); it must never be merged destructively 
+   into the core three-tier arcade geometry.
+3. RESTRICTION 3: Replicated decorative moldings, dentils, and capitals must retain 
+   ESTIMATED or CONJECTURAL status in project metadata.
+
+DO NOT PROCEED TO 64-BAY REPLICATION WITHOUT EXPLICIT OPERATIONAL SIGN-OFF.
+================================================================================

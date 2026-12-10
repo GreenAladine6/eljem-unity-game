@@ -1,0 +1,298 @@
+
+================================================================================
+PHASE 11B.2 — HYPOGEUM INTEGRATION & METADATA CORRECTION REPORT
+Monographic Archaeological Reconstruction: Roman Amphitheatre of Thysdrus (El Jem)
+================================================================================
+Date:            2026-11-09
+Source file:     ElJem_Phase11B_Full_Monument.blend (497,884 bytes)
+Backup:          ElJem_Phase11B_2_backup.blend (497,884 bytes)
+Output:          ElJem_Phase11B_2_Integrated.blend (495,826 bytes)
+Blender Version: 5.2.3 LTS
+Safety:          READ-ONLY on existing geometry. No meshes modified or deleted.
+
+================================================================================
+SECTION 1 — HYPOGEUM INTEGRATION (Task 1)
+================================================================================
+
+1.1 STRATEGY
+-------------
+Method: Non-destructive collection referencing (Blender multi-user object linking).
+- Original collection 17_PHASE9_HYPOGEUM_SUBSTRUCTURES: UNCHANGED, 53 objects.
+- New collection P11B_05_HYPOGEUM_FULL created under 23_PHASE11B_FULL_MONUMENT.
+- All 53 Phase 9.2 objects linked (not duplicated) into P11B_05_HYPOGEUM_FULL.
+- 2 existing Phase 11B placeholder objects (P11B_05_HYPOGEUM_SUBSTRUCTURES):
+  hidden from both viewport and render, tagged PLACEHOLDER_SUPERSEDED.
+  Objects NOT deleted (preserved per safety rules).
+
+1.2 OBJECT COUNT COMPARISON
+-----------------------------
+  Phase 9.2 (17_PHASE9_HYPOGEUM_SUBSTRUCTURES): 53 objects
+  Phase 11B placeholder (P11B_05):               2 objects [now hidden]
+  Phase 11B.2 integration (P11B_05_HYPOGEUM_FULL): 53 objects [all Phase 9.2]
+
+1.3 INTEGRATED OBJECT INVENTORY BY CATEGORY
+---------------------------------------------
+  Structural floors/trenches:  2 objects
+    P9_Hypo_Floor_Longitudinal  (60.00x4.50x0.20 m, Z=-4.20 to -4.00 m)
+    P9_Hypo_Floor_Transverse    (4.00x34.00x0.20 m)
+  Structural walls:            6 objects
+    P9_Hypo_Long_Wall_North & South  (60.00m x 0.80m x 3.00m each)
+    P9_Hypo_Trans_Wall_East & West   (0.80m x 34.00m x 3.00m each)
+    P9_External_Ramp_Wall_N & S      (10.00m x 0.60m x 4.50m each)
+  Vaults and arches:           6 objects
+    P9_Hypo_Trans_Arch_01-04 (4 transverse arches at X=±8.70m, ±18.00m)
+    P9_Hypo_Vault_East        (7.00x5.20x2.60 m, X=10-17m)
+    P9_Hypo_Vault_West        (8.00x5.20x2.60 m, X=-27 to -19m)
+  Carcer cells:                4 objects
+    P9_Carcer_North_01 & 02, P9_Carcer_South_01 & 02
+    (3.60x3.00x2.80 m each, Z=-4.00 to -1.20 m)
+  Hoist shafts:                4 objects
+    P9_Hoist_Shaft_01-04 (1.40x1.40x1.20 m each, Z=-1.20 to 0.00 m)
+  Trapdoor hatches:            4 objects
+    P9_Trapdoor_Hatch_01-04 (1.35x1.35x0.08 m each, Z=±0.04 m)
+  Access staircase:           22 objects
+    P9_Hypo_Step_01-20 (20 steps, 0.30x2.00x0.20 m each, Z=-4.00 to 0.00 m)
+    P9_Hypo_Stair_Support   (6.00x2.00x3.80 m)
+    P9_External_Access_Ramp (10.00x3.60x4.00 m, X=-38 to -28 m)
+  Drainage:                    1 object
+    P9_Drainage_Channel (56.00x0.50x0.20 m, Z=-4.35 to -4.15 m)
+  Timber arena infrastructure: 4 objects
+    P9_Arena_Timber_Beam_01-04 (0.35x4.60x0.30 m each, Z=-0.30 to 0.00 m)
+
+================================================================================
+SECTION 2 — TRENCH LENGTH DISCREPANCY (Task 2)
+================================================================================
+
+2.1 MEASUREMENT COMPARISON
+----------------------------
+  Phase 9.2 P9_Hypo_Floor_Longitudinal: X = -30.000 to +30.000 m (60.000 m)
+  Phase 9.2 P9_Hypo_Long_Wall_North:    X = -30.000 to +30.000 m (60.000 m)
+  Phase 9.2 P9_Hypo_Long_Wall_South:    X = -30.000 to +30.000 m (60.000 m)
+  Phase 11B placeholder (now hidden):   X = -28.000 to +28.000 m (56.000 m)
+  External access ramp:                 X = -38.000 to -28.000 m (adds 10 m)
+  Total subterranean extent:            X = -38.000 to +30.000 m (68 m inclusive)
+
+2.2 SOURCE ANALYSIS
+--------------------
+  60 m (Phase 9.2): Consistent with Slim (1986) excavation description of a
+    central service corridor extending the length of the arena floor.
+    Arena major axis = 64.00 m; podium wall at X=±32.00 m. The 60 m trench
+    (X: -30 to +30 m) fits within the arena boundary with 2 m clearance each end.
+  56 m (Phase 11B placeholder): No independent source identified. This was an
+    approximation introduced during Phase 11B construction.
+  RESOLUTION: 60 m (Phase 9.2) is the operative project dimension.
+
+2.3 OFFICIAL CLASSIFICATION
+-----------------------------
+  Longitudinal trench length (60 m): UNVERIFIED to centimetre precision.
+  No primary archaeological source has been identified that confirms the exact
+  endpoint coordinates. The 60 m value is geometrically consistent with the
+  documented arena boundary and derives from Phase 9.2 Slim (1986) interpretation.
+  Do not upgrade to DOCUMENTED without an independently verified measurement.
+
+================================================================================
+SECTION 3 — ARCHAEOLOGICAL METADATA (Task 3)
+================================================================================
+
+3.1 METADATA FIELDS APPLIED
+-----------------------------
+  - archaeological_status: DOCUMENTED / RECONSTRUCTED / ESTIMATED / CONJECTURAL /
+    ANALYTICAL / PLACEHOLDER_SUPERSEDED
+  - provisional: True / False
+  - source_reference: publication identifier
+  - confidence_note: classification explanation
+
+3.2 COVERAGE
+-------------
+  Phase 11B objects with metadata: 27/27 (100%)
+  Phase 9.2 hypogeum objects with metadata: 53/53 (100%)
+  Total objects with metadata: 80/80 (100%)
+
+3.3 CLASSIFICATION DISTRIBUTION
+---------------------------------
+  Phase 11B architectural objects:
+    RECONSTRUCTED:  3 (Facade L1, L2, L3 rings, Arena Floor, Podium Wall)
+    ESTIMATED:     22 (Vaults, cavea, buttresses, attic, galleries)
+    CONJECTURAL:    1 (Velarium masts)
+    ANALYTICAL:     2 (Reference ellipses)
+    PLACEHOLDER:    2 (Superseded hypogeum objects, hidden)
+
+  Phase 9.2 hypogeum objects:
+    DOCUMENTED:    12 (Floors, structural walls, transverse arches, barrel vaults,
+                       drainage channel)
+    ESTIMATED:     41 (Carcer cells, hoist shafts, trapdoors, staircase, timber
+                       beams, external ramp, access ramp walls)
+
+3.4 IMPORTANT CAVEATS
+----------------------
+  - No publication page references were fabricated. Source fields reference
+    document titles and authors only where this audit could verify attribution.
+  - Objects classified RECONSTRUCTED have documented presence at El Jem but
+    exact geometric dimensions are estimated.
+  - Objects classified DOCUMENTED have direct excavation evidence from Slim (1986).
+    Their exact geometry may still be estimated where field measurements are absent.
+  - The 64-bay count is INFERRED (not DOCUMENTED); this is reflected in the
+    confidence_note of P11B_64_Radial_Walls.
+
+================================================================================
+SECTION 4 — STRUCTURAL CONTINUITY AT Z=26m (Task 4)
+================================================================================
+
+4.1 ANALYSIS METHOD
+--------------------
+  Non-destructive vertex proximity analysis and face centroid comparison.
+  No geometry was modified.
+
+4.2 FINDINGS
+-------------
+  RADIAL WALL TOP FACE CENTROIDS (Z=26m):
+    Radial distance from origin: 40.30 to 52.97 m
+    Count: 64 faces (1 per bay), confirmed correct.
+
+  UPPER BUTTRESS BOTTOM FACE CENTROIDS (Z=26m):
+    Radial distance from origin: 53.65 to 66.50 m
+    Count: 64 faces (1 per bay), confirmed correct.
+
+  GAP BETWEEN CENTROID RANGES: 53.65 - 52.97 = 0.68 m minimum.
+  The two ring objects at Z=26m occupy DIFFERENT radial bands.
+  They are NOT topologically connected at the Z=26m interface.
+
+4.3 INTERFACE CLASSIFICATIONS
+------------------------------
+  Zone A: r > 59.6 m (facade pier zone, outer 14 m)
+    Status: OVERLAPPING — Facade ring and buttress ring both present.
+    Facade L2/L3 rings span this zone; buttress ring also occupies this zone.
+    Structural function is provided by the facade ring itself.
+
+  Zone B: r = 47.6 to 59.6 m (rear of facade, 12 m)
+    Status: DISCONNECTED — Radial wall faces (top of radial walls at Z=26m)
+    are in this radial zone but buttress bottom faces begin at r=53.65m.
+    The ~6m gap between r=53.65 and r=59.6m is not covered by either object.
+
+  Zone C: r < 47.6 m (inner gallery and cavea support zone)
+    Status: OPEN — No structural element in Phase 11B geometry above Z=26m
+    in this zone. The summa cavea raking vault (P11B_Summa_Cavea_Raking_Vault_Ring,
+    Z=18.95-21.75m, r=47.6-69.45m) covers the upper portion of this zone but
+    terminates at Z=21.75m, not Z=26m.
+
+4.4 Z=36.20m INTERFACE (Facade L3 crown / Attic base)
+-------------------------------------------------------
+  P11B_Facade_Level_3_Third_Ring:     Z = 26.500 to 36.200 m [CONTINUOUS]
+  P11B_Facade_Level_4_Attic_Ring:     Z = 36.200 to 40.500 m [ADJACENT]
+  P11B_Attic_Backing_Wall_Ring:       Z = 36.200 to 40.500 m [ADJACENT]
+  VERDICT: The Z=36.20m interface (L3 crown to attic base) is ADJACENT
+  (shared Z boundary) but not topologically merged.
+
+4.5 VAULT INTERFACE CHECK
+--------------------------
+  Outer annular vault top: Z = 13.500 m; Level 2 ring base: Z = 15.600 m.
+  Gap: 2.10 m at the outer vault / Level 2 ring interface.
+  This gap is in the facade zone; the Level 1 ring itself spans this zone.
+  No structural concern at the monument scale, but gap should be noted.
+
+4.6 RECOMMENDED CORRECTIONS (Phase 11B.3)
+------------------------------------------
+  [R1] Regenerate P11B_64_Upper_Radial_Buttresses with correct radial extent:
+       Should occupy the facade zone only (r = 59.60 to 73.95 m),
+       bridging from the facade pier bases at Z=26m to Z=36.20m.
+       The inner zone (r < 59.6 m) above Z=26m is covered by cavea vaults.
+  [R2] Verify topological merge at Z=36.20m between Level 3 ring and Attic ring.
+  [R3] Review summa cavea vault (Z top = 21.75 m) termination vs Level 3 ring
+       base (Z = 26.50 m): 4.75 m gap in the inner zone (r < 60 m).
+
+================================================================================
+SECTION 5 — REPORT CORRECTIONS (Task 5)
+================================================================================
+
+  Corrected report saved as: Phase11B_Corrected_Report.txt
+
+  Corrections applied:
+  [C1] Level boundaries: 10.40/22.80 -> 15.60/26.50 m (geometry was correct;
+       only the report text was wrong).
+  [C2] Perimeter: 425.013 m -> 425.233 m (Ramanujan/Gauss-Legendre).
+  [C3] Arc per bay: 6.6408 m -> 6.64426 m.
+  [C4] 64-bay count reclassified from implied DOCUMENTED to INFERRED.
+  [C5] Bay distribution reclassified as MATHEMATICAL HYPOTHESIS,
+       not an archaeological survey result.
+  [C6] Arcade-level heights explicitly labelled ESTIMATED.
+  [C7] Hypogeum section updated to reflect Phase 11B.2 integration.
+
+================================================================================
+SECTION 6 — QUALITY CONTROL (Task 6)
+================================================================================
+
+  [PASS] 360-degree monument intact (3 facade rings verified).
+  [PASS] All three arcade levels unchanged.
+  [PASS] Estimated fourth attic (P11B_02) independently toggleable.
+  [PASS] Conjectural velarium (P11B_03) independently toggleable.
+  [PASS] 53 Phase 9.2 hypogeum objects intact in original collection.
+  [PASS] No duplicate visible hypogeum geometry (placeholder hidden; full
+         hypogeum referenced once from P11B_05_HYPOGEUM_FULL).
+  [PASS] 80/80 applicable objects have archaeological_status metadata.
+  [PASS] 7 prior checkpoints intact (Phase 9.2 through Phase 11B).
+  [NOTE] Radial wall / upper buttress structural continuity at Z=26m:
+         PARTIAL — see Section 4 above. Flagged for Phase 11B.3 correction.
+  [NOTE] Summa cavea raking vault / Level 3 ring gap (4.75 m at inner zone):
+         OPEN — noted, no action in this phase.
+
+================================================================================
+SECTION 7 — REMAINING DISCREPANCIES
+================================================================================
+
+  ID | Description                                      | Severity | Action
+  ---+--------------------------------------------------+----------+-------------------
+  R1 | Upper buttress ring radial misalignment at Z=26m | HIGH     | Phase 11B.3 geom.
+     | Buttress faces (r=53-66m) do not share radial     |          | regeneration
+     | band with radial wall tops (r=40-53m)             |          |
+  R2 | Summa cavea vault / Level 3 ring gap: 4.75m      | MEDIUM   | Phase 11B.3 review
+     | at inner zone above Z=21.75m                      |          |
+  R3 | Outer annular vault / Level 2 ring gap: 2.10m    | LOW      | Phase 11B.3 review
+  R4 | Trench length (60m): UNVERIFIED to cm precision  | LOW      | Primary source hunt
+  R5 | 64-bay source page citations unverified           | LOW      | Literature search
+  R6 | Velarium mast sockets/corbels (from Phase 8       | LOW      | Noted in metadata
+     | prototype) not carried into Phase 11B ring        |          |
+
+================================================================================
+SECTION 8 — CHECKPOINT INTEGRITY
+================================================================================
+
+  File                                          Size (bytes)
+  ElJem_Phase9_2_Final.blend                    301,833   [INTACT]
+  ElJem_Phase10_1_Validated.blend               300,032   [INTACT]
+  ElJem_Phase10_2_Reconciled.blend              306,935   [INTACT]
+  ElJem_Phase10_3_Geometry_Corrected.blend      312,989   [INTACT]
+  ElJem_Phase11A_Circumferential_Test.blend     446,566   [INTACT]
+  ElJem_Phase11B_Full_Monument.blend            497,884   [INTACT, UNMODIFIED]
+  ElJem_Phase11B_2_backup.blend                 497,884   [BACKUP created pre-integration]
+  ElJem_Phase11B_2_Integrated.blend             495,826   [NEW CHECKPOINT]
+
+================================================================================
+SECTION 9 — FINAL VERDICT
+================================================================================
+
+  VERDICT: INTEGRATION VALIDATED WITH REMAINING ISSUES
+
+  VALIDATED:
+  - Full Phase 9.2 hypogeum (53 objects) is integrated non-destructively.
+  - Original Phase 9.2 collection is intact and unmodified.
+  - No duplicate visible geometry.
+  - Per-object archaeological metadata applied to 80 objects (100% coverage).
+  - Phase 11B report corrected on all identified errors.
+  - Checkpoint integrity confirmed.
+
+  REMAINING ISSUES (do not block use as reference; must be corrected before
+  Phase 12 uses upper structural geometry as a basis):
+  - Structural gap at Z=26m: radial walls and upper buttresses occupy different
+    radial bands and are not topologically connected (see Section 4).
+  - Summa cavea vault and Level 3 ring share a 4.75m inner zone gap.
+  - Trench length classification remains UNVERIFIED to centimetre precision.
+
+  ARCHAEOLOGICAL VALIDATION DISCLAIMER:
+  This report does NOT claim archaeological validation based on successful
+  geometry integration. Geometric continuity confirms internal model consistency
+  only. Archaeological validation requires independent peer review against
+  primary field documentation.
+
+================================================================================
+END OF PHASE 11B.2 INTEGRATION REPORT
+================================================================================

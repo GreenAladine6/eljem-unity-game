@@ -1,0 +1,171 @@
+
+================================================================================
+PHASE 11B — FULL CIRCUMFERENTIAL RECONSTRUCTION: CORRECTED TECHNICAL REPORT
+Monographic Archaeological Reconstruction: Roman Amphitheatre of Thysdrus (El Jem)
+CORRECTED BY PHASE 11B.2 FORENSIC AUDIT (2026-11-09)
+================================================================================
+Date (original):   2026-11-09
+Date (corrected):  2026-11-09
+Input Checkpoint:  ElJem_Phase11A_Circumferential_Test.blend
+Backup:            ElJem_Phase11B_backup.blend (497,884 bytes)
+Output:            ElJem_Phase11B_Full_Monument.blend (497,884 bytes)
+Blender Version:   5.2.3 LTS
+Units:             Metric (1 Blender Unit = 1.0 Metre)
+
+[CORRECTED FROM ORIGINAL] Sections marked [CORRECTION] replace erroneous content.
+
+--------------------------------------------------------------------------------
+1. DISTRIBUTION METHODOLOGY
+--------------------------------------------------------------------------------
+1.1 Archaeological Bay Count
+- 64 exterior arcade bays.
+- Classification: INFERRED.
+  Sources consistent with 64 bays: Slim (1986), Golvin (1988), Lézine (1968).
+  Specific page-level citation not independently verified in automated audit.
+  The 64-bay count should be treated as an inferred consensus, not a measured
+  count of surviving pier foundation positions.
+
+1.2 Distribution Analysis
+[CORRECTION] Original report presented 64-bay arc-length distribution as a
+confirmed archaeological fact. This is incorrect. The arc-length distribution
+is a MATHEMATICAL RECONSTRUCTION HYPOTHESIS, not a surveyed measurement of
+actual pier positions.
+
+- Equal Arc-Length Distribution:
+  Total ellipse perimeter: 425.233 m [CORRECTION: original stated 425.013 m — error]
+  Arc length per bay: 6.64426 m [CORRECTION: original stated 6.6408 m — error]
+  The correct perimeter uses the Ramanujan approximation and Gauss-Legendre
+  quadrature, both yielding 425.2329 m for a=73.95m, b=61.10m.
+  Chord length variation: 6.6395 m to 6.6427 m (3.2 mm range, 0.048% variation).
+
+1.3 Entrance Bay Widening
+- Status: RETAINED AS UNVERIFIED. No implementation.
+
+--------------------------------------------------------------------------------
+2. VERTICAL PROFILE — CORRECTED LEVEL BOUNDARIES
+--------------------------------------------------------------------------------
+[CORRECTION] The original Phase 11B report stated incorrect level boundaries.
+The correct values, confirmed by direct mesh vertex measurement, are:
+
+  INCORRECT (original report):        CORRECT (from Blender mesh):
+  Level 1: Z = 0 to 10.40 m          Level 1: Z = 0 to 15.60 m
+  Level 2: Z = 10.40 to 22.80 m      Level 2: Z = 15.60 to 26.50 m
+  Level 3: Z = 22.80 to 36.20 m      Level 3: Z = 26.50 to 36.20 m
+
+These correct values are consistent with the Phase 10.3 validated slice.
+The original report contained a transcription error; the mesh geometry was
+always correct.
+
+  Facade Level 1 (Ground Arcade):  Z =  0.000 to 15.600 m (height: 15.600 m)
+  Facade Level 2 (Second Arcade):  Z = 15.600 to 26.500 m (height: 10.900 m)
+  Facade Level 3 (Third Arcade):   Z = 26.500 to 36.200 m (height:  9.700 m)
+  Attic (ESTIMATED):                Z = 36.200 to 40.500 m (height:  4.300 m)
+  Velarium masts (CONJECTURAL):     Z = 38.500 to 43.500 m
+
+ARCHAEOLOGICAL NOTE: Individual arcade-level heights (15.60m, 10.90m, 9.70m)
+are ESTIMATED from proportional reconstruction. They are not measured dimensions
+confirmed to centimetre precision by primary archaeological surveys.
+Total surviving facade height (~36.20 m): DOCUMENTED (Slim 1986).
+
+--------------------------------------------------------------------------------
+3. GEOMETRIC ARCHITECTURE AND CIRCUMFERENTIAL CONTINUITY
+--------------------------------------------------------------------------------
+3.1 Reference Dimensions
+- Exterior Ellipse: 147.90 x 122.20 m (semi-axes: a=73.95 m, b=61.10 m).
+- Arena Ellipse: 64.00 x 39.00 m (semi-axes: a=32.00 m, b=19.50 m).
+- Perimeter [CORRECTED]: 425.233 m (not 425.013 m as stated in original report).
+- Arc per bay [CORRECTED]: 6.64426 m (not 6.6408 m).
+- Chord variation: 3.2 mm across all 64 bays (0.048%). Archaeological irrelevant.
+
+3.2 Circumferential Generation
+Geometry generated as continuous topological rings mapped across 64 arc-length-
+spaced bays derived from the Phase 10.3 validated slice. 360-degree closure is
+mathematically exact (zero parametric gap).
+
+--------------------------------------------------------------------------------
+4. ARCHITECTURAL SEPARATION AND COLLECTION STRUCTURE
+--------------------------------------------------------------------------------
+Collection 23_PHASE11B_FULL_MONUMENT with the following subcollections:
+
+1. P11B_01_PRIMARY_ARCHITECTURE (16 objects)
+   Status: RECONSTRUCTED (facade rings) / ESTIMATED (vaults, cavea)
+   See per-object metadata for individual classifications.
+
+2. P11B_02_ESTIMATED_FOURTH_ATTIC (1 object)
+   Status: ESTIMATED
+   Z = 36.20 to 40.50 m. Solid ashlar ring. NO arches. NO fourth arcade.
+   archaeological_status = ESTIMATED, provisional = True.
+
+3. P11B_03_CONJECTURAL_VELARIUM_RIGGING (1 object)
+   Status: CONJECTURAL
+   64 cylindrical timber masts. Z = 38.50 to 43.50 m.
+   Slim (1986) explicitly notes no fixing consoles found in excavation.
+   archaeological_status = CONJECTURAL, provisional = True.
+
+4. P11B_04_ESTIMATED_INTERNAL_STRUCTURE (5 objects)
+   Status: ESTIMATED
+   Upper buttresses, gallery vaults, porticus floor, attic backing wall.
+   archaeological_status = ESTIMATED, provisional = True.
+   NOTE: Structural continuity at Z=26m interface is PARTIAL (see Phase 11B.2 report).
+
+5. P11B_05_HYPOGEUM_SUBSTRUCTURES (2 objects — placeholder, now hidden)
+   SUPERSEDED by P11B_05_HYPOGEUM_FULL.
+
+6. P11B_05_HYPOGEUM_FULL (53 objects from Phase 9.2)
+   Status: Mixed (DOCUMENTED, ESTIMATED — see per-object metadata).
+   Full Phase 9.2 hypogeum integrated by collection reference (non-destructive).
+   Phase 9.2 original collection 17_PHASE9_HYPOGEUM_SUBSTRUCTURES remains intact.
+
+7. P11B_06_REFERENCE_GEOMETRY (2 objects)
+   Status: ANALYTICAL
+   Exterior and arena reference ellipses.
+
+--------------------------------------------------------------------------------
+5. HYPOGEUM CONTINUITY [CORRECTED]
+--------------------------------------------------------------------------------
+[CORRECTION] Original Phase 11B report described a simplified 2-object hypogeum
+(56m x 4.5m trench + transverse corridor). This was a placeholder, not the Phase 9.2
+archaeological corpus. As of Phase 11B.2, the full 53-object Phase 9.2 hypogeum
+is integrated.
+
+Trench length discrepancy:
+  Phase 11B placeholder: 56.00 m (X: -28 to +28 m) — SUPERSEDED
+  Phase 9.2 (operative):  60.00 m (X: -30 to +30 m) — RETAINED
+  Classification: UNVERIFIED to cm precision. The 60m value is consistent
+  with the arena major-axis boundary (podium wall at X=+/-32m) and is taken
+  from the Slim (1986) excavation survey. No primary source confirms exact
+  endpoint coordinates to centimetre precision.
+
+--------------------------------------------------------------------------------
+6. QUALITY CONTROL
+--------------------------------------------------------------------------------
+[PASS] Exterior ellipse: 147.90 x 122.20 m (verified by mesh).
+[PASS] Arena ellipse: 64.00 x 39.00 m (verified by mesh).
+[PASS] Facade level boundaries: Z = 0 / 15.60 / 26.50 / 36.20 / 40.50 m (corrected).
+[PASS] 64-bay count: Confirmed by mesh face count (384 radial wall faces / 64 bays).
+[PASS] 360-degree closure: Mathematically exact (zero parametric gap).
+[PASS] Fourth attic: Solid ashlar, no arches. ESTIMATED.
+[PASS] Velarium: Separate collection, CONJECTURAL.
+[PASS] Metadata: 80 objects have per-object archaeological_status property.
+[PASS] Hypogeum: 53 Phase 9.2 objects integrated non-destructively.
+[PASS] Checkpoint integrity: All 7 prior checkpoints intact.
+[NOTE] Structural continuity at Z=26m (radial walls/buttresses): PARTIAL.
+       Upper buttress ring faces (r=53.65-66.50m at Z=26m) do not share the
+       same radial band as radial wall top faces (r=40.30-52.97m at Z=26m).
+       Requires correction in Phase 11B.3.
+
+--------------------------------------------------------------------------------
+7. VISUAL DELIVERABLES
+--------------------------------------------------------------------------------
+Phase 11B original renders (1280x720 PNG, Phase11B project folder):
+  phase11b_01-09: 9 renders as described in Phase 11B summary.
+
+Phase 11B.1 audit renders (Phase11B_1_Audit_Renders folder):
+  audit_01-09: 9 forensic audit views.
+
+Phase 11B.2 integration renders (Phase11B_2_Audit_Renders folder):
+  p11b2_01-08: 8 post-integration quality control views.
+
+================================================================================
+END OF CORRECTED PHASE 11B REPORT
+================================================================================

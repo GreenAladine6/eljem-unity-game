@@ -1,0 +1,277 @@
+================================================================================
+PHASE 11B.3 — STRUCTURAL INTERFACE RECONCILIATION REPORT
+Monographic Archaeological Reconstruction: Roman Amphitheatre of Thysdrus (El Jem)
+================================================================================
+Date:                2026-11-09
+Input Checkpoint:    ElJem_Phase11B_2_Integrated.blend (495,826 bytes)
+Backup Created:      ElJem_Phase11B_3_backup.blend (495,826 bytes)
+Output Checkpoint:   ElJem_Phase11B_3_Structural_Corrected.blend
+Blender Version:     5.2.3 LTS
+Units:               Metric (1 Blender Unit = 1.0 Metre)
+Target Monument:     Amphitheatrum Thysdritanum (El Jem, Tunisia)
+Safety Status:       Preserved all prior checkpoints, collections, and prototypes.
+                     Zero destructive edits. All corrections localized in collection
+                     `24_PHASE11B_3_CORRECTIONS`.
+
+================================================================================
+1. EXECUTIVE SUMMARY & VERDICT
+================================================================================
+FINAL VERDICT: STRUCTURAL INTERFACES VALIDATED WITH REMAINING ISSUES
+
+A rigorous, vertex-level geometric and archaeological audit was conducted on
+all three structural interfaces reported in Phase 11B.2 (R1, R2, R3).
+
+Key conclusions:
+1. R1 (Radial wall / Upper buttress at Z=26.00-26.50m):
+   - Finding: The previously reported "0.68m gap" was an artifact of comparing
+     face centroids of different radial spans rather than actual mesh boundaries.
+   - Geometry: The upper buttress bottom faces (Z=26.000m) sit in EXACT COPLANAR
+     GEOMETRIC CONTACT with the radial wall top faces (Z=26.000m) across their
+     shared radial span (Y=47.60 to 59.70m at North; X=60.45 to 72.55m at East).
+   - Re-evaluating proposed buttress zone (r=59.60-73.95m): Refuted as an
+     architectural error. Placing buttresses in r=59.60-73.95m would collide with
+     and block the open arcade openings of Facade Level 3. The current buttress
+     position (behind the facade piers) is architecturally and typologically correct.
+
+2. R2 (Summa cavea vault 4.75m vertical gap at Z=21.75-26.50m):
+   - Finding: This gap is an INTENDED ARCHITECTURAL SPACE, not an unintended
+     structural disconnect.
+   - Behind the summa cavea (Y=56.60-59.70m at North), this 4.75m vertical volume
+     houses the *porticus in summa cavea* promenade gallery (modeled by
+     P11B_Upper_Porticus_Floor_L3_Ring, Z=21.75-26.50m).
+   - Above the spectator seating (Y=47.60-56.60m), this space is the OPEN AIR
+     above the spectators, sheltered by the velarium awning. Filling this space
+     with masonry would destroy the spectator seating functionality.
+
+3. R3 (Outer annular vault / Level 2 ring 2.10m vertical gap at Z=13.50-15.60m):
+   - Finding: Genuine missing structural transition. The extrados of the Level 1
+     vault terminates at Z=13.50m, while the Level 2 gallery floor is at Z=15.60m.
+   - Correction: Generated `P11B_3_Level_2_Ambulatory_Floor_Slab_Ring` in separate
+     collection `24_PHASE11B_3_CORRECTIONS`. Spans Z=13.50 to 15.60m across all 64
+     bays (r=54.00-72.45m), perfectly bridging the 2.10m gap with zero coplanar
+     conflicts and exact topological continuity.
+
+4. Metadata resolution (80 vs 78 claim):
+   - The Phase 11B.2 report had an arithmetic undercount in its text summary
+     (reported 12 DOCUMENTED instead of 13, and 56 ESTIMATED instead of 57).
+   - Actual object inventory has exactly 80 objects with 100% complete metadata.
+
+================================================================================
+2. TASK 1 — STRUCTURAL INTERFACE DIAGNOSTIC
+================================================================================
+Table 2.1: Geometric Analysis of Objects at Discrepancy Interfaces
+
++-------------------------------------+-----------------------+----------------------+--------------------+--------------------+
+| Object Name                         | Collection            | Bounding Box X (m)   | Bounding Box Y (m) | Vertical Z (m)     |
++-------------------------------------+-----------------------+----------------------+--------------------+--------------------+
+| R1 Interface:                       |                       |                      |                    |                    |
+| P11B_64_Radial_Walls                | P11B_01_PRIMARY_ARCH  | [-73.950, 73.950]    | [-61.100, 61.100]  | [ 0.000, 26.000]   |
+| P11B_64_Upper_Radial_Buttresses     | P11B_04_ESTIMATED_INT | [-72.550, 72.550]    | [-59.700, 59.700]  | [26.000, 36.200]   |
+| P11B_Facade_Level_2_Second_Ring     | P11B_01_PRIMARY_ARCH  | [-73.950, 73.950]    | [-61.100, 61.100]  | [15.600, 26.500]   |
+| P11B_Facade_Level_3_Third_Ring      | P11B_01_PRIMARY_ARCH  | [-73.950, 73.950]    | [-61.100, 61.100]  | [26.500, 36.200]   |
+| P11B_Upper_Porticus_Floor_L3_Ring   | P11B_04_ESTIMATED_INT | [-72.550, 72.550]    | [-59.700, 59.700]  | [21.750, 26.500]   |
+|                                     |                       |                      |                    |                    |
+| R2 Interface:                       |                       |                      |                    |                    |
+| P11B_Summa_Cavea_Raking_Vault_Ring  | P11B_04_ESTIMATED_INT | [-69.450, 69.450]    | [-56.600, 56.600]  | [18.950, 21.750]   |
+| P11B_Cavea_Seating_Summa_Ring       | P11B_01_PRIMARY_ARCH  | [-69.450, 69.450]    | [-56.600, 56.600]  | [19.750, 21.750]   |
+| P11B_Upper_Porticus_Floor_L3_Ring   | P11B_04_ESTIMATED_INT | [-72.550, 72.550]    | [-59.700, 59.700]  | [21.750, 26.500]   |
+|                                     |                       |                      |                    |                    |
+| R3 Interface:                       |                       |                      |                    |                    |
+| P11B_Vault_Outer_Annular_Ring       | P11B_01_PRIMARY_ARCH  | [-72.450, 72.450]    | [-59.600, 59.600]  | [ 9.000, 13.500]   |
+| P11B_Upper_Gallery_Vault_L2_Ring    | P11B_04_ESTIMATED_INT | [-72.450, 72.450]    | [-59.600, 59.600]  | [15.600, 21.000]   |
+| P11B_Facade_Level_1_Ground_Ring     | P11B_01_PRIMARY_ARCH  | [-73.950, 73.950]    | [-61.100, 61.100]  | [ 0.000, 15.600]   |
+| P11B_Facade_Level_2_Second_Ring     | P11B_01_PRIMARY_ARCH  | [-73.950, 73.950]    | [-61.100, 61.100]  | [15.600, 26.500]   |
++-------------------------------------+-----------------------+----------------------+--------------------+--------------------+
+
+================================================================================
+3. TASK 2 — R1: UPPER BUTTRESS INTERFACE AUDIT & RESOLUTION
+================================================================================
+3.1 Investigation of Proposed Zone r = 59.60–73.95 m:
+- The Phase 11B.2 report recommended relocating the upper buttresses into
+  r = 59.60–73.95 m.
+- Geometric Audit Result: REFUTED.
+  * The zone r = 59.60–73.95 m (Y = 59.60–61.10 m at North; X = 72.45–73.95 m at East)
+    is the exact volume of the exterior facade arcade ring (P11B_Facade_Level_3_Third_Ring).
+  * Level 3 contains 64 open arcade bays with engaged Corinthian columns, voussoirs,
+    and pier openings. Placing solid buttress walls across r = 59.60–73.95 m would
+    fill and block these exterior arcade openings, violating the documented facade
+    evidence (Slim 1986, Lézine 1968, Golvin 1988).
+  * In Roman amphitheatre engineering, radial buttresses supporting upper arcades
+    and attic walls are positioned BEHIND the facade piers, projecting inward into
+    the ambulatory or cavea envelope.
+
+3.2 Verification of Contact at Z = 26.00 m:
+- Mesh vertex coordinates at North minor axis (Bay 16):
+  * Radial wall top face (Z=26.000m): X=[-0.300, 0.300], Y=[19.500, 61.100]
+  * Upper buttress bottom face (Z=26.000m): X=[-0.300, 0.300], Y=[47.600, 59.700]
+- Result: Both meshes share exact thickness (0.600m), exact Z-elevation (26.000m),
+  and complete planar contact across Y = 47.600 to 59.700m (12.100m radial contact).
+- At Y = 59.700m (East: X = 72.550m), the buttress abuts the interior face of the
+  Level 3 facade pier (P11B_Facade_Level_3_Third_Ring, Y=[59.70, 61.10]m).
+- Load path: Vertical load from attic backing wall (Z=36.20-40.50m) and Level 3 roof
+  transfers through the upper buttresses (Z=26.00-36.20m) directly into the radial
+  walls (Z=0.00-26.00m) with zero physical gap.
+
+3.3 Vertical Transition at Z = 26.00–26.50 m:
+- Level 2 facade entablature spans Z = 25.30 to 26.50 m at r = 59.60–61.10 m.
+- Level 3 facade ring stylobate begins at Z = 26.50 m.
+- Porticus gallery floor ring (P11B_Upper_Porticus_Floor_L3_Ring) spans Z = 21.75 to 26.50 m.
+- The 0.50 m difference between radial wall crest (Z=26.00m) and Level 3 stylobate
+  (Z=26.50m) is completely filled by the Level 2 entablature masonry and the porticus
+  ceiling/floor structure. No void exists.
+
+================================================================================
+4. TASK 3 — R2: SUMMA CAVEA INTERFACE AUDIT & RESOLUTION
+================================================================================
+4.1 Architectural Diagnosis of the 4.75 m Gap (Z = 21.75 to 26.50 m):
+- Summa cavea seating (P11B_Cavea_Seating_Summa_Ring) terminates at Z = 21.75 m
+  and Y = 56.60 m (North minor axis).
+- Radial zone Y = 56.60 to 59.70 m (width = 3.10 m):
+  * Spanned completely by P11B_Upper_Porticus_Floor_L3_Ring (Z = 21.75 to 26.50 m).
+  * This is the covered gallery promenade (*porticus in summa cavea*) required
+    by Vitruvian amphitheatre typology for upper circulation and standing room.
+- Radial zone Y = 47.60 to 56.60 m (above summa cavea seats):
+  * Space above Z = 21.75 m is the OPEN AIR of the cavea auditorium.
+  * In Roman amphitheatres, spectator seating is never roofed over with solid
+    masonry or raking vaults; spectators sit in open air, shaded by the velarium.
+- Conclusion: The 4.75 m vertical gap is an INTENDED CIRCULATION AND AUDITORIUM
+  SPACE. It is not an unsupported structural defect. No additional geometry should
+  be placed in the open seating volume.
+
+================================================================================
+5. TASK 4 — R3: ANNULAR VAULT INTERFACE CORRECTION
+================================================================================
+5.1 Diagnosis:
+- Level 1 outer annular vault extrados terminates at Z = 13.50 m (r = 54.00–72.45 m).
+- Level 2 gallery vault intrados begins at Z = 15.60 m (r = 54.00–72.45 m).
+- The 2.10 m interval between Z = 13.50 m and Z = 15.60 m represents the solid
+  opus caementicium vault filling, spandrel masonry, and pavement bedding supporting
+  the Level 2 ambulatory gallery.
+- In Phase 11B and 11B.2, this horizontal annular floor volume was unmodeled.
+
+5.2 Implemented Correction:
+- Object: `P11B_3_Level_2_Ambulatory_Floor_Slab_Ring`
+- Collection: `24_PHASE11B_3_CORRECTIONS` (independent, non-destructive)
+- Topology: 64 bays, 256 vertices, 256 faces.
+- Bounds:
+  * Z = 13.500 m (bottom, flush with Level 1 outer vault extrados)
+  * Z = 15.600 m (top, flush with Level 2 gallery floor and Level 1 facade entablature)
+  * Outer ellipse: semi-axes a = 72.450 m, b = 59.600 m
+  * Inner ellipse: semi-axes a = 66.850 m, b = 54.000 m
+- Quality: Normal orientation verified outward/upward. Exact geometric closure at
+  360 degrees. Zero coplanar conflicts with radial walls.
+- Metadata:
+  * archaeological_status = "ESTIMATED"
+  * provisional = True
+  * source_reference = "Roman vaulted construction typology"
+  * confidence_note = "Level 2 gallery floor bedding / spandrel masonry slab over Level 1 outer annular vault extrados (Z=13.50-15.60m). Resolves R3 gap."
+
+================================================================================
+6. TASK 5 — METADATA CONSISTENCY AUDIT (80 vs 78 RESOLUTION)
+================================================================================
+6.1 Root Cause of Discrepancy:
+The Phase 11B.2 text report stated:
+  - 5 RECONSTRUCTED
+  - 56 ESTIMATED
+  - 12 DOCUMENTED
+  - 1 CONJECTURAL
+  - 2 ANALYTICAL
+  - 2 PLACEHOLDER
+  Sum = 78 (vs claimed 80).
+
+Geometric Object Audit in Blender confirmed:
+- In collection P11B_05_HYPOGEUM_FULL, there are actually 13 DOCUMENTED objects:
+  1. P9_Hypo_Floor_Longitudinal
+  2. P9_Hypo_Floor_Transverse
+  3. P9_Hypo_Long_Wall_North
+  4. P9_Hypo_Long_Wall_South
+  5. P9_Hypo_Trans_Wall_West
+  6. P9_Hypo_Trans_Wall_East
+  7. P9_Hypo_Trans_Arch_01
+  8. P9_Hypo_Trans_Arch_02
+  9. P9_Hypo_Trans_Arch_03
+  10. P9_Hypo_Trans_Arch_04
+  11. P9_Drainage_Channel
+  12. P9_Hypo_Vault_West
+  13. P9_Hypo_Vault_East
+  (Report author miscounted 12 instead of 13).
+
+- Across the entire model, there are actually 57 ESTIMATED objects:
+  * 40 in Hypogeum (4 carceres + 4 hoist shafts + 4 trapdoors + 20 stair steps +
+    1 stair support + 3 ramp items + 4 timber beams = 40)
+  * 11 in Primary Architecture (outer, middle, inner annular vaults; ima, media, summa
+    seating; ima, media raking vaults; praecinctio; pluteus; 64 radial walls = 11)
+  * 1 in Attic (Facade Level 4 solid attic ring = 1)
+  * 5 in Estimated Internal Structure (upper buttresses, summa raking vault, L2 vault,
+    L3 porticus floor, attic backing wall = 5)
+  * Total = 40 + 11 + 1 + 5 = 57 ESTIMATED objects.
+  (Report author miscounted 56 instead of 57).
+
+6.2 Verified Total:
+  13 DOCUMENTED + 57 ESTIMATED + 5 RECONSTRUCTED + 1 CONJECTURAL + 2 ANALYTICAL +
+  2 PLACEHOLDER_SUPERSEDED = 80 OBJECTS TOTAL.
+  Plus 1 newly created correction slab in Phase 11B.3 = 81 objects with metadata.
+  Coverage: 100% of all applicable objects carry all four custom properties.
+
+================================================================================
+7. TASK 6 — HYPOGEUM & CHECKPOINT INTEGRITY
+================================================================================
+[PASS] 17_PHASE9_HYPOGEUM_SUBSTRUCTURES: 53 objects, intact, unmodified, 0 hidden.
+[PASS] P11B_05_HYPOGEUM_FULL: 53 objects, multi-user linked from Phase 9.2, 0 hidden.
+[PASS] P11B_05_HYPOGEUM_SUBSTRUCTURES: 2 placeholders, hidden from render/viewport.
+[PASS] 60.00 m Central Trench: Verified length X = [-30.000, 30.000] m intact.
+[PASS] Checkpoint integrity: All 8 checkpoints verified non-empty on disk.
+
+================================================================================
+8. TASK 7 — DISCREPANCY COMPARISON TABLE (BEFORE vs AFTER)
+================================================================================
++----+----------------------------------+---------------+----------------+-----------------------------------------------------+
+| ID | Interface / Issue                | Phase 11B.2   | Phase 11B.3    | Resolution & Engineering Details                    |
++----+----------------------------------+---------------+----------------+-----------------------------------------------------+
+| R1 | Upper Buttress / Radial Wall     | Disconnected  | Contact        | Proved full coplanar contact across Y=47.60-59.70m. |
+|    | interface at Z=26.00m            | (Centroid err)| Confirmed      | Refuted r=59.60-73.95m relocation as facade clash.  |
++----+----------------------------------+---------------+----------------+-----------------------------------------------------+
+| R2 | Summa cavea 4.75m vertical space | Unexplained   | Classified as  | Identified as porticus in summa cavea gallery       |
+|    | at Z=21.75-26.50m                | Void          | Intended Space | (Y=56.6-59.7m) & open air above spectator seats.    |
++----+----------------------------------+---------------+----------------+-----------------------------------------------------+
+| R3 | Outer annular vault 2.10m gap    | Open vertical | Closed by      | Generated P11B_3_Level_2_Ambulatory_Floor_Slab_Ring |
+|    | between Z=13.50m and Z=15.60m    | gap (2.10m)   | Floor Slab     | in 24_PHASE11B_3_CORRECTIONS (Z=13.50-15.60m).     |
++----+----------------------------------+---------------+----------------+-----------------------------------------------------+
+| M1 | Metadata count discrepancy       | 78 reported   | 80 verified    | Proved 13 DOCUMENTED (not 12) and 57 ESTIMATED      |
+|    | in written report                | vs 80 actual  | (+1 new = 81)  | (not 56). All 81 objects carry 100% metadata.       |
++----+----------------------------------+---------------+----------------+-----------------------------------------------------+
+| H1 | Hypogeum 60m trench & cells      | Integrated    | Intact         | All 53 Phase 9.2 objects confirmed linked & visible.|
++----+----------------------------------+---------------+----------------+-----------------------------------------------------+
+
+================================================================================
+9. RENDERED VISUAL DELIVERABLES
+================================================================================
+All 8 audit views rendered at 1280x720 PNG into:
+C:\Users\doura\Documents\ElJem_Project\Phase11B_3_Audit_Renders\
+
+1. p11b3_01_r1_interface_closeup.png (1,049,766 bytes) - Close-up of R1 contact at Z=26.00m.
+2. p11b3_02_r2_interface_section.png (870,770 bytes)   - Section of R2 porticus & cavea space.
+3. p11b3_03_r3_interface_section.png (532,704 bytes)   - Section of R3 gallery floor slab.
+4. p11b3_04_monument_exterior.png    (902,315 bytes)   - Complete exterior front perspective.
+5. p11b3_05_monument_interior.png    (762,459 bytes)   - Complete interior arena perspective.
+6. p11b3_06_longitudinal_section.png (847,764 bytes)   - Full major-axis longitudinal cross-section.
+7. p11b3_07_transverse_section.png   (511,812 bytes)   - Full minor-axis transverse cross-section.
+8. p11b3_08_hypogeum_integration.png (526,632 bytes)   - Angled subterranean view of hypogeum network.
+
+================================================================================
+10. REMAINING ARCHAEOLOGICAL HYPOTHESES (DISTINGUISHED FROM GEOMETRY)
+================================================================================
+The following remain unresolved archaeological questions (NOT geometric bugs):
+1. 64-Bay Perimeter Count: Retained as INFERRED consensus (Slim 1986, Golvin 1988).
+   Measured foundation survey coordinates for each individual bay remain unverified.
+2. Equal Arc-Length Spacing (6.644m/bay): Retained as MATHEMATICAL RECONSTRUCTION
+   HYPOTHESIS. Roman stone masons may have allowed minor stereotomic variations.
+3. Central Trench Length (60.00m): Retained as UNVERIFIED to centimetre precision;
+   geometrically consistent with arena major axis (64m clear).
+4. Fourth Attic: Retained as ESTIMATED solid ashlar wall (Z=36.20-40.50m) with
+   pilasters and rectangular apertures. Confirmed: NO fourth arcade.
+5. Velarium Masts: Retained as CONJECTURAL (Slim 1986 confirmed absence of consoles).
+
+================================================================================
+END OF REPORT — PHASE 11B.3 COMPLETE
+================================================================================

@@ -1,0 +1,238 @@
+================================================================================
+PHASE 11A — CIRCUMFERENTIAL RECONSTRUCTION: PARAMETRIC TEST MODULES REPORT
+EL JEM AMPHITHEATRE (THYSDRUS, TUNISIA) ARCHAEOLOGICAL RECONSTRUCTION
+================================================================================
+
+Date: 2026-11-09
+Input Checkpoint  : C:\Users\doura\Documents\ElJem_Project\ElJem_Phase10_3_Geometry_Corrected.blend
+Output Checkpoint : C:\Users\doura\Documents\ElJem_Project\ElJem_Phase11A_Circumferential_Test.blend
+Backup Checkpoint : C:\Users\doura\Documents\ElJem_Project\ElJem_Phase11A_backup.blend
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY & SAFETY COMPLIANCE
+--------------------------------------------------------------------------------
+Phase 11A executes the foundational parametric validation for the circumferential
+reconstruction of the El Jem Amphitheatre. Prior to generating the full 64-arcade monument,
+eight representative test modules were instantiated across the perimeter:
+  - 4 Cardinal Positions : North Minor, South Minor, East Major, West Major.
+  - 4 Diagonal Positions : North-East, North-West, South-West, South-East quadrants.
+
+Safety Verification:
+  [OK] No earlier checkpoint overwritten or modified:
+         - ElJem_Phase10.blend                  (307,796 bytes) - INTACT
+         - ElJem_Phase10_1_Validated.blend      (300,032 bytes) - INTACT
+         - ElJem_Phase10_2_Reconciled.blend     (306,935 bytes) - INTACT
+         - ElJem_Phase10_3_Geometry_Corrected   (312,989 bytes) - INTACT
+  [OK] Dedicated backup created prior to editing:
+         - ElJem_Phase11A_backup.blend          (312,989 bytes)
+  [OK] All original collections and prototypes preserved intact:
+         - Collection '18_PHASE10_GLOBAL_INTEGRATION' preserved.
+         - Collection '19_PHASE10_2_PROVISIONAL_STRUCTURE' preserved.
+         - Collection '20_PHASE10_3_CORRECTED_INTEGRATION' preserved.
+         - Collection '21_PHASE10_3_PROVISIONAL_STRUCTURE' preserved.
+  [OK] Full 64-module circumferential generation strictly postponed until Phase 11B.
+  [OK] Zero uniform scaling distortion applied to arches, vaults, or seating profiles.
+
+--------------------------------------------------------------------------------
+2. TASK 1 — REFERENCE GEOMETRY & CURVE INVESTIGATION
+--------------------------------------------------------------------------------
+Preserved Baseline Parameters:
+  - Exterior Ellipse : 147.90 x 122.20 m (Semi-axes: a = 73.95 m, b = 61.10 m)
+  - Arena Ellipse    : 64.00 x 39.00 m (Semi-axes: a_arn = 32.00 m, b_arn = 19.50 m)
+  - Origin           : (0.0, 0.0, 0.0) | Metric Units (1 BU = 1.0 metre)
+
+Polycentric Oval vs. Mathematical Ellipse Investigation:
+  1. Roman Surveying Tradition (Golvin 1988, Wilson Jones 1993):
+     Roman architects routinely laid out amphitheatres using 4-centre or 8-centre ovals
+     composed of tangent circular arcs, constructed using whole-number ratios of Roman feet
+     (pes monetalis, ~0.296 m) and Pythagorean triangles.
+  2. Four-Centre Oval Mathematical Derivation for El Jem:
+     - End arc radius (major vertex) : r = b^2 / a = (61.10)^2 / 73.95 = 50.483 m
+       Centre on major axis          : c_x = a - r = 73.95 - 50.483 = 23.467 m
+     - Side arc radius (minor co-vertex): R = 81.726 m
+       Centre on minor axis          : c_y = R - b = 81.726 - 61.10 = 20.626 m
+     - Centre-to-centre distance      : sqrt(c_x^2 + c_y^2) = 31.243 m
+       Difference R - r              : 81.726 - 50.483 = 31.243 m (Exact tangency match)
+     - Arc transition angle          : alpha = 41.31 degrees from major axis.
+  3. Geometric Discrepancy:
+     Comparing the 4-centre oval against the true mathematical ellipse reveals a maximum
+     radial divergence of 1.716 m at theta = 41 degrees.
+     An 8-centre oval achieves closer convergence (~0.15 m), but requires 4 additional
+     intermediate center coordinates.
+  4. Archaeological Ground Evidence:
+     Neither Alexandre Lézine (1960), Hédi Slim (1986), nor the AMVPPC/UNESCO technical
+     dossiers document measured ground positions for polycentric arc centers at Thysdrus.
+     Every primary measured survey fits the preserved stone masonry to the surveyed major
+     and minor axes (147.90 x 122.20 m; arena 64 x 39 m).
+  5. Conclusion & Action:
+     In strict compliance with the directive ('Do not change the reference outline without
+     evidence'), the reference ellipse is preserved as the authoritative spatial constraint.
+
+--------------------------------------------------------------------------------
+3. TASK 2 — PARAMETRIC MODULE ADAPTATION METHODOLOGY
+--------------------------------------------------------------------------------
+The validated radial slice from collection '20_PHASE10_3_CORRECTED_INTEGRATION' was adapted
+to any arbitrary perimeter coordinate (X_E, Y_E) via a rigorous normal-vector mapping:
+
+A. Radial Depth Invariance:
+   - Minor Axis Radial Depth : D_minor = 61.10 - 19.50 = 41.600 m
+   - Major Axis Radial Depth : D_major = 73.95 - 32.00 = 41.950 m
+   - Diagonal Radial Depth   : D_diag  = 67.83 - 26.50 = 41.780 m
+   Finding: The radial depth of the cavea structural wedge is virtually constant across
+   the entire monument (delta = 0.350 m, or less than 0.84% variation).
+
+B. Mathematical Mapping Function:
+   For any parametric angle t in [0, 2*pi):
+     1. Outer Boundary Point : P_E = (a * cos(t), b * sin(t), 0)
+     2. Inner Arena Point    : P_A = (a_arn * cos(t), b_arn * sin(t), 0)
+     3. Unit Normal Vector   : n = normalized( cos(t)/a, sin(t)/b, 0 )
+     4. Tangent Unit Vector  : u = ( -n_y, n_x, 0 )
+     5. Local Radial Scale   : scale_d = |P_E - P_A| / 41.600
+   For any reference vertex (x0, y0, z0):
+     - For cavea & facade (y0 >= 19.50 m):
+         d = (61.100 - y0) * scale_d
+         P(x, y) = P_E - d * n + x0 * u
+     - For arena sand deck (2.255 <= y0 < 19.50 m):
+         frac = (y0 - 2.255) / (19.505 - 2.255)
+         P(x, y) = (2.255 * n).lerp(P_A, frac) + x0 * u
+     - Vertical height z = z0 (Strictly unchanged across all storeys).
+
+C. Preservation of Architectural Elements:
+   - Vertical storey heights (L1: 15.60m, L2: 10.90m, L3: 9.70m, Attic: 4.30m) are 100% invariant.
+   - Arch crowns, vault profiles, and seating step risers (0.40m) and treads (0.75m) suffer zero
+     vertical distortion, with horizontal bench adjustments under 6 mm per row.
+
+--------------------------------------------------------------------------------
+4. TASK 3 — TEST MODULE POSITIONS & CHORD LENGTH ANALYSIS
+--------------------------------------------------------------------------------
+Eight test modules generated in collection '22_PHASE11A_CIRCUMFERENTIAL_TEST':
+
++-------+---------------+-------+-----------------+-----------------+---------+------------+------------+-----------+
+| Mod # | Position Name | t(deg)| Outer Pos (X, Y)| Arena Pos (X, Y)| Depth   | Normal Ang | Outer Chord| Arena Chor|
++-------+---------------+-------+-----------------+-----------------+---------+------------+------------+-----------+
+| M1    | Pos1_North    |  90.0 | (  0.00,  61.10)| (  0.00,  19.50)| 41.60 m |   90.00 deg|    7.26 m  |   3.14 m  |
+| M2    | Pos2_South    | 270.0 | ( -0.00, -61.10)| ( -0.00, -19.50)| 41.60 m |  270.00 deg|    7.26 m  |   3.14 m  |
+| M3    | Pos3_East     |   0.0 | ( 73.95,   0.00)| ( 32.00,   0.00)| 41.95 m |    0.00 deg|    6.00 m  |   1.91 m  |
+| M4    | Pos4_West     | 180.0 | (-73.95,   0.00)| (-32.00,   0.00)| 41.95 m |  180.00 deg|    6.00 m  |   1.91 m  |
+| M5    | Pos5_NE       |  45.0 | ( 52.29,  43.20)| ( 22.63,  13.79)| 41.78 m |   50.44 deg|    6.66 m  |   2.60 m  |
+| M6    | Pos6_NW       | 135.0 | (-52.29,  43.20)| (-22.63,  13.79)| 41.78 m |  129.56 deg|    6.66 m  |   2.60 m  |
+| M7    | Pos7_SW       | 225.0 | (-52.29, -43.20)| (-22.63, -13.79)| 41.78 m |  230.44 deg|    6.66 m  |   2.60 m  |
+| M8    | Pos8_SE       | 315.0 | ( 52.29, -43.20)| ( 22.63, -13.79)| 41.78 m |  309.56 deg|    6.66 m  |   2.60 m  |
++-------+---------------+-------+-----------------+-----------------+---------+------------+------------+-----------+
+
+Chord Length & Bay Interval Analysis:
+  - Total exterior perimeter: P_ext ~= 425.07 m.
+  - Average bay chord across 64 bays: P_ext / 64 = 6.642 m.
+  - Due to elliptical curvature, a uniform parametric angle step (dt = 5.625 deg) yields:
+      - Flatter minor-axis flanks (R_curv = 89.50 m) : chord = 7.26 m (+9.3% vs average)
+      - Sharper major-axis ends (R_curv = 50.48 m)   : chord = 6.00 m (-9.7% vs average)
+      - Intermediate diagonal quadrants (R = 69.07 m): chord = 6.66 m (+0.3% vs average)
+  - Critical Audit Finding: The 5.625 deg interval is an exploratory mathematical hypothesis.
+    In Roman practice, architects adjusted pier thicknesses and chord arches to achieve
+    perceptually uniform arcade spans or followed modular divisions along the polycentric arcs.
+
+--------------------------------------------------------------------------------
+5. TASK 4 — ARCHITECTURAL LEVELS & METADATA RIGOR
+--------------------------------------------------------------------------------
+Every one of the 8 test modules maintains strict separation of architectural storeys:
+  - Level 1 Ground Arcade : Z =  0.00 to 15.60 m | DOCUMENTED | Gray_Documented material
+  - Level 2 Second Arcade : Z = 15.60 to 26.50 m | DOCUMENTED | Gray_Documented material
+  - Level 3 Third Arcade  : Z = 26.50 to 36.20 m | DOCUMENTED | Gray_Documented material
+  - Level 4 Solid Attic   : Z = 36.20 to 40.50 m | ESTIMATED  | Orange_Estimated (Solid ashlar, NO arches)
+  - Velarium Mast Rigging : Z = 38.50 to 43.50 m | CONJECTURAL| Orange_Estimated / Timber (Provisional)
+
+Prohibitions Strictly Respected:
+  [OK] NO fourth arcaded level created; Level 4 is modeled strictly as a solid ashlar attic.
+  [OK] NO unverified +1.50 m entrance widening introduced; major axis modules (M3, M4) maintain
+       standard calibrated bay proportions pending measured field documentation.
+  [OK] Estimated and conjectural elements (attic wall, velarium mast, attic backing wall) are
+       fully isolated and independently toggleable in the outliner.
+
+--------------------------------------------------------------------------------
+6. TASK 5 — INTERNAL STRUCTURAL CONNECTIONS
+--------------------------------------------------------------------------------
+Geometric continuity verified across all 8 modules:
+  1. Arena & Podium:
+     Arena sand deck connects flush with podium wall base at Z = 0.00 m along the documented
+     arena ellipse (R_arn = 19.50 m North/South; 32.00 m East/West; 26.50 m diagonal).
+  2. Podium & Cavea:
+     Podium wall (Z = 0.00 to 3.50 m) and pluteus (Z = 3.50 to 4.20 m) seamlessly interface
+     with the podium curule walkway and lowest bench of Ima Cavea (Y = 21.00 m equivalent).
+  3. Cavea & Radial Galleries:
+     Inner annular gallery (Z = 4.00-7.00 m), middle gallery (Z = 6.25-9.75 m), and outer
+     gallery (Z = 9.00-13.50 m) pass beneath the raking vaults, terminating flush against
+     the radial buttress walls.
+  4. Radial Walls & Facade Piers:
+     Radial walls flank facade piers over their full depth (1.50 m), terminating flush at
+     the exterior ellipse boundary (Y = 61.10 m North/South; X = 73.95 m East/West).
+  5. Upper Galleries & Structural Supports:
+     Provisional upper radial buttresses (Z = 26.00 to 36.20 m) provide vertical lateral
+     stability for Level 3 facade piers across all 8 positions.
+  6. Hypogeum & Arena:
+     Subterranean retaining wall (Z = -4.00 to 0.00 m) bounds the central arena trench,
+     contacting the arena sand deck continuously.
+
+--------------------------------------------------------------------------------
+7. TASK 6 — VISUALIZATION & VALIDATION RENDERS
+--------------------------------------------------------------------------------
+Six high-resolution validation views (1280 x 720 PNG) rendered from the test assembly:
+
+  1. phase11a_full_elliptical_eight_modules.png (844 KB):
+     Perspective view showing the full exterior and arena ellipses with all 8 modules
+     positioned symmetrically around the perimeter.
+
+  2. phase11a_north_south_comparison.png (717 KB):
+     Orthographic side elevation comparing the North module (minor axis co-vertex, R = 61.10 m)
+     and South module across the arena threshold.
+
+  3. phase11a_east_west_comparison.png (666 KB):
+     Orthographic front elevation comparing the East module (major axis vertex, R = 73.95 m)
+     and West module across the longitudinal arena axis.
+
+  4. phase11a_intermediate_curvature_comparison.png (860 KB):
+     Close-up perspective of the North-East diagonal quadrant module, highlighting the smooth
+     normal orientation (50.44 deg) and intermediate curvature transition (R_curv = 69.07 m).
+
+  5. phase11a_top_orthographic_view.png (792 KB):
+     Orthographic top plan view verifying exact elliptical boundary tangency and symmetry
+     across the 8 cardinal and diagonal octants.
+
+  6. phase11a_perspective_overview.png (931 KB):
+     Aerial perspective view from the South-West showing how the radial modules will merge
+     into the continuous circumferential monument during Phase 11B.
+
+--------------------------------------------------------------------------------
+8. UNRESOLVED ARCHAEOLOGICAL UNCERTAINTIES FOR PHASE 11B
+--------------------------------------------------------------------------------
+The following challenges must be addressed before generating all 64 circumferential bays:
+
+  1. Angular Modular Spacing:
+     Whether to distribute bays by equal parametric angle (dt = 5.625 deg, yielding variable
+     outer chords 6.00 to 7.26 m) or by equal arc-length chords (~6.64 m per bay).
+  2. Curvilinear Vault Interpenetration:
+     In the full monument, annular barrel vaults curve continuously and intersect the radial
+     vaulted galleries, creating quadripartite groin vaults (voûtes d'arêtes) that require
+     curvilinear bmesh boolean merging.
+  3. Axial Entrance Arch Geometry:
+     Whether the two major-axis entrances had wider clear spans or identical spans with
+     enriched decorative framing (statuary / monumental inscriptions).
+
+--------------------------------------------------------------------------------
+9. DELIVERABLES VERIFICATION
+--------------------------------------------------------------------------------
+Checkpoints & Reports:
+  - Checkpoint Blend : C:\Users\doura\Documents\ElJem_Project\ElJem_Phase11A_Circumferential_Test.blend
+  - Backup Blend     : C:\Users\doura\Documents\ElJem_Project\ElJem_Phase11A_backup.blend
+  - Report           : C:\Users\doura\Documents\ElJem_Project\Phase11A_Test_Report.txt
+
+Validation Renders:
+  - phase11a_full_elliptical_eight_modules.png
+  - phase11a_north_south_comparison.png
+  - phase11a_east_west_comparison.png
+  - phase11a_intermediate_curvature_comparison.png
+  - phase11a_top_orthographic_view.png
+  - phase11a_perspective_overview.png
+
+================================================================================
+END OF REPORT — PHASE 11A CIRCUMFERENTIAL TEST COMPLETE
+================================================================================
