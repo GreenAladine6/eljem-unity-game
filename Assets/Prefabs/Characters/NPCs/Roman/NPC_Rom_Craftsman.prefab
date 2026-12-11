@@ -70,7 +70,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e3dc6b2d6c6be04aa55ddc6233a92fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.NPC.NPCBehaviorController
-  identity: {fileID: 0}
+  identity: {fileID: 11400000, guid: 2172980e096503645aeb814cde7787e2, type: 2}
   animator: {fileID: 8920859015845928526}
   ikController: {fileID: 0}
   patrolWaypoints: []
@@ -90,8 +90,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 878eaabb6906d714ea48cb1671f77cf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Interaction.NPCInteractable
-  identity: {fileID: 0}
-  dialogue: {fileID: 0}
+  identity: {fileID: 11400000, guid: 2172980e096503645aeb814cde7787e2, type: 2}
+  dialogue: {fileID: 11400000, guid: a22a9d1a468fb714e83dedf6810cf93b, type: 2}
   headLookTarget: {fileID: 0}
 --- !u!1001 &3073662401771922399
 PrefabInstance:

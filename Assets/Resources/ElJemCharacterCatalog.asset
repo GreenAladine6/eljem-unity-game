@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f787c4f6efd4ea543b492b218de62203, type: 3}
+  m_Name: ElJemCharacterCatalog
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.ElJemCharacterCatalog
+  playerPrefab: {fileID: 7033977826637402321, guid: de183ed43bc3dab40bc9fc7779c69c56, type: 3}
+  gladiatorThraexPrefab: {fileID: 0}
+  gladiatorRetiariusPrefab: {fileID: 6284366497643433821, guid: 7c4408dd69a1a6b47a9512e3e4c67b0b, type: 3}
+  gladiatorMurmilloPrefab: {fileID: 2919470891667345554, guid: aec77e1ee85037042b92e39af0f135c5, type: 3}
+  romanArenaCastPrefabs:
+  - {fileID: 6071215411508482327, guid: 56f3930a24e21b74da8bb8c6021f5504, type: 3}
+  - {fileID: 3987081989387650794, guid: 2042d1531069b174fb312c4affea6aee, type: 3}
+  - {fileID: 7850976440920000293, guid: e2498bc35961d6b44bd2ad0791f7b76f, type: 3}
+  - {fileID: 6174024415910069964, guid: 7a713e39893e4c649bff6548a0594ab9, type: 3}
+  - {fileID: 8665404697485986154, guid: 546d515b9998c0746b1d2cc845000347, type: 3}
+  - {fileID: 9066865992005085493, guid: 57f460cdc7fc0f6439925da4768077a8, type: 3}
+  - {fileID: 2674719615771175136, guid: 5b1f75c11135f8c46bd9e99b284071d0, type: 3}
+  - {fileID: 2310226808177356274, guid: 8e0a0551a4a3a6c4bb1682b8f97ecb7b, type: 3}
+  - {fileID: 996703726104465773, guid: 4447763e3ad139149831fe15f25931e2, type: 3}
+  - {fileID: 5882372597156142580, guid: 8d4b6ca404618b7448defe9575ce0659, type: 3}
+  - {fileID: 701264857794208505, guid: b8681cf9663e08c40896defc49d88a37, type: 3}
+  - {fileID: 4494544892462685605, guid: 6f2b285bb3ec18542a675e747727512e, type: 3}
+  - {fileID: 2872551387408213892, guid: 09638468006881340b81f4cb25276dee, type: 3}
+  - {fileID: 8755196232728733084, guid: 25dc45b064bce6c44982ed2f60c5ed9e, type: 3}
+  - {fileID: 4492054991479134544, guid: 6d62db960e80cb14e93133bc39379c6c, type: 3}
+  romanCitizenPrefabs:
+  - {fileID: 3155866029571355509, guid: 3cf54bd571e351f4caa90be5461ce244, type: 3}
+  - {fileID: 7439963537759585823, guid: b0db68a1b5fe50341b04fe75703d925c, type: 3}
+  - {fileID: 2479380006408252984, guid: bcf219b2cdb1f4246bfadc4b5728fd0c, type: 3}
+  - {fileID: 1814957474072367630, guid: 6b77d0b88d93c4a4e874028d003ad9ba, type: 3}
+  - {fileID: 170628307279024475, guid: c3c1f5f55f05bd54792757f03b783c40, type: 3}
+  undergroundWorkerPrefabs:
+  - {fileID: 6937087725875131700, guid: d053fa4ea9803ee4f94cbddbe7ac03c1, type: 3}
+  - {fileID: 2213514967496150780, guid: d19869ed0e519dc479526174ef4eadd4, type: 3}
+  - {fileID: 2705469219770294488, guid: eb67e575cadd3c64bac93f074f1ad0f1, type: 3}
+  modernNpcPrefabs:
+  - {fileID: 1241095267705906625, guid: 054414d5bd5be6c468098afc98fc6457, type: 3}
+  - {fileID: 614280132586480994, guid: 8c60510be2b30714ca04eb8cfe148fae, type: 3}
+  - {fileID: 7016506381850726329, guid: 4941e9438794aac4d97729ed32a14027, type: 3}
+  - {fileID: 935364386703435826, guid: 830781639a447f14a8a0f5b42796eefd, type: 3}
+  - {fileID: 7016506381850726329, guid: f6c563849b5c40c488efdd09a215418a, type: 3}
+  - {fileID: 1241095267705906625, guid: 83c0ee3305ee30c41a68bf32d57f880d, type: 3}
+  - {fileID: 1476205906190495140, guid: b91ee89cb1f6cae4786e3a98b0526e10, type: 3}
+  - {fileID: 483895736007377949, guid: 2e6d3ce5592d0de4fa4211a2499e902c, type: 3}
+  artifacts:
+  - {fileID: 11400000, guid: ac106812446b0d44e8d7b2f23fb685ba, type: 2}
+  - {fileID: 11400000, guid: e464de44cfd818645b114659f4e4f0b9, type: 2}
+  - {fileID: 11400000, guid: 5382814ab030bd34d993422e1ae857bf, type: 2}
+  dialogues:
+  - {fileID: 11400000, guid: 29dd4a6b953268147871a8c761e6afcb, type: 2}
+  - {fileID: 11400000, guid: bb4facaa81e5bbf4c846006551711423, type: 2}
+  - {fileID: 11400000, guid: e994a0ae53ff7554e967a7d95819e6fd, type: 2}
+  - {fileID: 11400000, guid: 0d7800ab2b2f67a46ae6a1445ad78ea2, type: 2}
+  - {fileID: 11400000, guid: e80afbf141918274cb79e375b1dc5c50, type: 2}
+  - {fileID: 11400000, guid: 0851ef20579d0144eb2b74eca699ec3b, type: 2}
+  - {fileID: 11400000, guid: c692949767099d4498564151b1b7ff4a, type: 2}
+  - {fileID: 11400000, guid: 9502d44d51d1de94f9e333c95a7f950e, type: 2}
+  - {fileID: 11400000, guid: 28e0a79f7189e544297159dd8ac6f8a9, type: 2}
+  - {fileID: 11400000, guid: e4f45dd9959e7a747adb230393bc4bff, type: 2}
+  - {fileID: 11400000, guid: 0f6af2f0ed1d5844cb1a628bf2459a3a, type: 2}
+  - {fileID: 11400000, guid: 3edcaf8ff909fb2458cb66c00aa10735, type: 2}
+  - {fileID: 11400000, guid: cb714ad7ca2898a44814c359e4cd235c, type: 2}
+  - {fileID: 11400000, guid: a22a9d1a468fb714e83dedf6810cf93b, type: 2}
+  - {fileID: 11400000, guid: a762c70c9a012dc4fa60b8174d53b671, type: 2}
+  - {fileID: 11400000, guid: b3852b24942eb9e4a9bea64c302c10b0, type: 2}
+  - {fileID: 11400000, guid: 0cc05b5e575129d4ebb0ec7bb8a2fd47, type: 2}
+  - {fileID: 11400000, guid: 412b44849a3a84c43884b6e1f2a448f6, type: 2}
+  - {fileID: 11400000, guid: 0e842225a6e2ca548a85c048dab26711, type: 2}
+  - {fileID: 11400000, guid: 4be770a11c5a18b46a48695883346606, type: 2}

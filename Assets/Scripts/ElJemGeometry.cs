@@ -132,20 +132,9 @@ namespace ElJem
 
         private static string PhotoForCategory(string category, string region)
         {
-            if (category == "Studies")
-                return region.IndexOf("Vault", StringComparison.OrdinalIgnoreCase) >= 0
-                    ? "PresentDay_Hypogeum_2016"
-                    : "PresentDay_Vomitorium_2024";
-            switch (category)
-            {
-                case "Exterior": return "PresentDay_Reference";
-                case "Arena": return "PresentDay_ArenaSandPhotoTile";
-                case "Cavea": return "PresentDay_Arena_HighRes";
-                case "Galleries": return "PresentDay_Galleries_2024";
-                case "Stairs": return "PresentDay_Vomitorium_2024";
-                case "Underground": return "PresentDay_Hypogeum_2016";
-                default: return "PresentDay_Reference";
-            }
+            if (category == "Arena")
+                return "PresentDay_ArenaSandPhotoTile";
+            return "PresentDay_Stone_Crop";
         }
 
         private static string PhotoGroupKey(string category, string region)
@@ -187,42 +176,25 @@ namespace ElJem
             string projectionStyle = category == "Studies"
                 ? (region.IndexOf("Vault", StringComparison.OrdinalIgnoreCase) >= 0 ? "Underground" : "Stairs")
                 : category;
-            material.SetFloat("_PhotoStrength", 1f);
-            material.SetFloat("_PhotoMode", projectionStyle == "Arena" ? 0f : 1f);
-            material.SetFloat("_PhotoFacing", projectionStyle == "Exterior" || projectionStyle == "Cavea" ? 1f : 0f);
+            material.SetFloat("_PhotoMode", 0f);
+            material.SetFloat("_PhotoFacing", 0f);
             if (projectionStyle == "Arena")
             {
-                material.SetVector("_PhotoTiling", new Vector4(0.085f, 0.085f, 0f, 0f));
+                material.SetFloat("_PhotoStrength", 0.72f);
+                material.SetVector("_PhotoTiling", new Vector4(0.095f, 0.095f, 0f, 0f));
                 material.SetVector("_PhotoCrop", new Vector4(0f, 0f, 1f, 1f));
                 return;
             }
 
-            Vector3 normal = ProjectionNormal(projectionStyle, localBounds.center, destinations);
-            Vector3 right = Vector3.Cross(Vector3.up, -normal).normalized;
-            if (right.sqrMagnitude < 0.001f) right = Vector3.right;
-            Vector3 localUp = Vector3.up;
-
-            Rect crop = CropForCategory(projectionStyle);
-            Vector4 cropRect = new Vector4(crop.x, crop.y, crop.width, crop.height);
-            material.SetVector("_PhotoCrop", cropRect);
-
-            Vector3 extent = localBounds.extents;
-            float halfWidth = Mathf.Abs(right.x) * extent.x + Mathf.Abs(right.y) * extent.y + Mathf.Abs(right.z) * extent.z;
-            float halfHeight = Mathf.Abs(localUp.x) * extent.x + Mathf.Abs(localUp.y) * extent.y + Mathf.Abs(localUp.z) * extent.z;
-            float cropAspect = photo.width * crop.width / Mathf.Max(1f, photo.height * crop.height);
-            float projectionWidth = Mathf.Max(halfWidth * 2f, halfHeight * 2f * cropAspect) * 1.04f;
-            float projectionHeight = projectionWidth / Mathf.Max(cropAspect, 0.01f);
-
-            Vector3 worldCenter = site.TransformPoint(localBounds.center);
-            Vector3 worldRight = site.TransformDirection(right).normalized;
-            Vector3 worldUp = site.TransformDirection(localUp).normalized;
-            Vector3 worldNormal = site.TransformDirection(normal).normalized;
-            material.SetVector("_PhotoCenter", new Vector4(worldCenter.x, worldCenter.y, worldCenter.z, 1f));
-            material.SetVector("_PhotoRight", new Vector4(worldRight.x, worldRight.y, worldRight.z, 0f));
-            material.SetVector("_PhotoUp", new Vector4(worldUp.x, worldUp.y, worldUp.z, 0f));
-            material.SetVector("_PhotoNormal", new Vector4(worldNormal.x, worldNormal.y, worldNormal.z, 0f));
-            material.SetVector("_PhotoSize", new Vector4(projectionWidth, projectionHeight, 0f, 0f));
-            material.SetFloat("_PhotoDepth", Mathf.Max(localBounds.size.magnitude, 1f));
+            float strength = projectionStyle == "Underground" ? 0.34f
+                           : projectionStyle == "Stairs" ? 0.22f
+                           : 0.28f;
+            float tiling = projectionStyle == "Underground" ? 0.32f
+                         : projectionStyle == "Stairs" ? 0.28f
+                         : 0.22f;
+            material.SetFloat("_PhotoStrength", strength);
+            material.SetVector("_PhotoTiling", new Vector4(tiling, tiling, 0f, 0f));
+            material.SetVector("_PhotoCrop", new Vector4(0.04f, 0.04f, 0.92f, 0.92f));
         }
 
         private static Vector3 ProjectionNormal(string category, Vector3 center, WalkDestination[] destinations)
@@ -297,23 +269,29 @@ namespace ElJem
                                         bool presentDay)
         {
             Mesh nearBase = Combine(parts, parent.name + " · scan base", worldToSite);
-            bool scanDetail = presentDay && parts[0].category != "Arena";
-            Mesh near = scanDetail
-                ? AddPhotogrammetryDetail(nearBase, parts[0].category == "Exterior" ? 2 : 1,
-                                          parts[0].category == "Underground" ? 0.026f : 0.018f)
-                : nearBase;
+            if (presentDay && parts[0].category == "Arena")
+            {
+                Mesh carved = CarveRectHoleXZ(nearBase, -14.2f, 15.6f, -1.85f, 1.85f);
+                if (Application.isPlaying) Object.Destroy(nearBase);
+                else Object.DestroyImmediate(nearBase);
+                nearBase = carved;
+            }
+            bool scanDetail = false;
+            Mesh near = nearBase;
             if (scanDetail)
             {
                 if (Application.isPlaying) Object.Destroy(nearBase);
                 else Object.DestroyImmediate(nearBase);
             }
             MeshRenderer nearRenderer = Renderer(parent, "Architecture", near, material);
+            if (!presentDay && parts[0].category == "Underground")
+                nearRenderer.shadowCastingMode = ShadowCastingMode.Off;
             Part[] structure = parts.Where(part => part.structural).ToArray();
             if (structure.Length == 0)
                 return;
 
             bool exteriorLod = parts[0].category == "Exterior" && structure.Length < parts.Length;
-            Mesh collision = scanDetail || structure.Length != parts.Length
+            Mesh collision = (scanDetail || structure.Length != parts.Length) && !(presentDay && parts[0].category == "Arena")
                 ? Combine(structure, parent.name + " · structure", worldToSite)
                 : near;
             var collider = parent.gameObject.AddComponent<MeshCollider>();
@@ -334,6 +312,162 @@ namespace ElJem
                 });
                 lod.RecalculateBounds();
             }
+        }
+
+        private static Mesh CarveRectHoleXZ(Mesh source, float minX, float maxX, float minZ, float maxZ)
+        {
+            Vector3[] srcVerts = source.vertices;
+            Vector3[] srcNorms = source.normals.Length == srcVerts.Length ? source.normals : null;
+            Vector2[] srcUvs = source.uv.Length == srcVerts.Length ? source.uv : null;
+            int[] srcTris = source.GetIndices(0);
+
+            var outVerts = new List<Vector3>(srcVerts.Length + 64);
+            var outNorms = new List<Vector3>(srcVerts.Length + 64);
+            var outUvs = new List<Vector2>(srcVerts.Length + 64);
+            var outTris = new List<int>(srcTris.Length + 128);
+
+            void EmitTri(Vector3 va, Vector3 vb, Vector3 vc, Vector3 na, Vector3 nb, Vector3 nc, Vector2 ua, Vector2 ub, Vector2 uc)
+            {
+                int i = outVerts.Count;
+                outVerts.Add(va); outVerts.Add(vb); outVerts.Add(vc);
+                outNorms.Add(na); outNorms.Add(nb); outNorms.Add(nc);
+                outUvs.Add(ua); outUvs.Add(ub); outUvs.Add(uc);
+                outTris.Add(i); outTris.Add(i + 1); outTris.Add(i + 2);
+            }
+
+            for (int t = 0; t < srcTris.Length; t += 3)
+            {
+                int ia = srcTris[t], ib = srcTris[t + 1], ic = srcTris[t + 2];
+                Vector3 va = srcVerts[ia], vb = srcVerts[ib], vc = srcVerts[ic];
+                Vector3 na = srcNorms != null ? srcNorms[ia] : Vector3.up;
+                Vector3 nb = srcNorms != null ? srcNorms[ib] : Vector3.up;
+                Vector3 nc = srcNorms != null ? srcNorms[ic] : Vector3.up;
+                Vector2 ua = srcUvs != null ? srcUvs[ia] : Vector2.zero;
+                Vector2 ub = srcUvs != null ? srcUvs[ib] : Vector2.zero;
+                Vector2 uc = srcUvs != null ? srcUvs[ic] : Vector2.zero;
+
+                float triMinY = Mathf.Min(va.y, Mathf.Min(vb.y, vc.y));
+                float triMaxY = Mathf.Max(va.y, Mathf.Max(vb.y, vc.y));
+                float triMinX = Mathf.Min(va.x, Mathf.Min(vb.x, vc.x));
+                float triMaxX = Mathf.Max(va.x, Mathf.Max(vb.x, vc.x));
+                float triMinZ = Mathf.Min(va.z, Mathf.Min(vb.z, vc.z));
+                float triMaxZ = Mathf.Max(va.z, Mathf.Max(vb.z, vc.z));
+
+                // Only carve floor slabs near y=0 overlapping the hypogeum rectangle
+                if (triMaxY < 0.55f && triMinY > -0.55f &&
+                    triMaxX > minX && triMinX < maxX &&
+                    triMaxZ > minZ && triMinZ < maxZ)
+                {
+                    ClipTriangleOutsideRectXZ(va, vb, vc, na, nb, nc, ua, ub, uc, minX, maxX, minZ, maxZ, EmitTri);
+                }
+                else
+                {
+                    EmitTri(va, vb, vc, na, nb, nc, ua, ub, uc);
+                }
+            }
+
+            var result = new Mesh { name = source.name + " · hypogeum opening", indexFormat = IndexFormat.UInt32 };
+            result.SetVertices(outVerts);
+            result.SetNormals(outNorms);
+            result.SetUVs(0, outUvs);
+            result.SetTriangles(outTris, 0, true);
+            result.RecalculateBounds();
+            return result;
+        }
+
+        private struct ClipVtx
+        {
+            public Vector3 p;
+            public Vector3 n;
+            public Vector2 uv;
+        }
+
+        private static void ClipTriangleOutsideRectXZ(
+            Vector3 va, Vector3 vb, Vector3 vc,
+            Vector3 na, Vector3 nb, Vector3 nc,
+            Vector2 ua, Vector2 ub, Vector2 uc,
+            float minX, float maxX, float minZ, float maxZ,
+            Action<Vector3, Vector3, Vector3, Vector3, Vector3, Vector3, Vector2, Vector2, Vector2> emit)
+        {
+            // Decompose outside-rect into up to 4 disjoint half-plane strips:
+            // Strip 1: x <= minX
+            // Strip 2: x >= maxX
+            // Strip 3: minX <= x <= maxX && z <= minZ
+            // Strip 4: minX <= x <= maxX && z >= maxZ
+            var basePoly = new List<ClipVtx>(3)
+            {
+                new ClipVtx { p = va, n = na, uv = ua },
+                new ClipVtx { p = vb, n = nb, uv = ub },
+                new ClipVtx { p = vc, n = nc, uv = uc }
+            };
+
+            EmitClipped(ClipHalfPlane(basePoly, v => v.p.x <= minX, (a, b) => InterpX(a, b, minX)), emit);
+            EmitClipped(ClipHalfPlane(basePoly, v => v.p.x >= maxX, (a, b) => InterpX(a, b, maxX)), emit);
+
+            var midX = ClipHalfPlane(basePoly, v => v.p.x >= minX, (a, b) => InterpX(a, b, minX));
+            midX = ClipHalfPlane(midX, v => v.p.x <= maxX, (a, b) => InterpX(a, b, maxX));
+            if (midX.Count >= 3)
+            {
+                EmitClipped(ClipHalfPlane(midX, v => v.p.z <= minZ, (a, b) => InterpZ(a, b, minZ)), emit);
+                EmitClipped(ClipHalfPlane(midX, v => v.p.z >= maxZ, (a, b) => InterpZ(a, b, maxZ)), emit);
+            }
+        }
+
+        private static void EmitClipped(List<ClipVtx> poly,
+            Action<Vector3, Vector3, Vector3, Vector3, Vector3, Vector3, Vector2, Vector2, Vector2> emit)
+        {
+            if (poly.Count < 3) return;
+            for (int i = 1; i < poly.Count - 1; i++)
+                emit(poly[0].p, poly[i].p, poly[i + 1].p, poly[0].n, poly[i].n, poly[i + 1].n, poly[0].uv, poly[i].uv, poly[i + 1].uv);
+        }
+
+        private static List<ClipVtx> ClipHalfPlane(List<ClipVtx> poly, Func<ClipVtx, bool> inside, Func<ClipVtx, ClipVtx, ClipVtx> intersect)
+        {
+            var res = new List<ClipVtx>(poly.Count + 2);
+            if (poly.Count == 0) return res;
+            ClipVtx prev = poly[poly.Count - 1];
+            bool prevIn = inside(prev);
+            for (int i = 0; i < poly.Count; i++)
+            {
+                ClipVtx cur = poly[i];
+                bool curIn = inside(cur);
+                if (curIn)
+                {
+                    if (!prevIn) res.Add(intersect(prev, cur));
+                    res.Add(cur);
+                }
+                else if (prevIn)
+                {
+                    res.Add(intersect(prev, cur));
+                }
+                prev = cur;
+                prevIn = curIn;
+            }
+            return res;
+        }
+
+        private static ClipVtx InterpX(ClipVtx a, ClipVtx b, float x)
+        {
+            float dx = b.p.x - a.p.x;
+            float t = Mathf.Abs(dx) > 1e-6f ? (x - a.p.x) / dx : 0f;
+            return new ClipVtx
+            {
+                p = Vector3.Lerp(a.p, b.p, t),
+                n = Vector3.Lerp(a.n, b.n, t).normalized,
+                uv = Vector2.Lerp(a.uv, b.uv, t)
+            };
+        }
+
+        private static ClipVtx InterpZ(ClipVtx a, ClipVtx b, float z)
+        {
+            float dz = b.p.z - a.p.z;
+            float t = Mathf.Abs(dz) > 1e-6f ? (z - a.p.z) / dz : 0f;
+            return new ClipVtx
+            {
+                p = Vector3.Lerp(a.p, b.p, t),
+                n = Vector3.Lerp(a.n, b.n, t).normalized,
+                uv = Vector2.Lerp(a.uv, b.uv, t)
+            };
         }
 
         private static Mesh Combine(IEnumerable<Part> parts, string name, Matrix4x4 worldToSite)
@@ -447,8 +581,8 @@ namespace ElJem
             root.AddComponent<MeshFilter>().sharedMesh = mesh;
             var renderer = root.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = material;
-            renderer.shadowCastingMode = ShadowCastingMode.Off;
-            renderer.receiveShadows = false;
+            renderer.shadowCastingMode = ShadowCastingMode.On;
+            renderer.receiveShadows = true;
             return renderer;
         }
 

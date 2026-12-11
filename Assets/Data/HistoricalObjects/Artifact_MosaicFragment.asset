@@ -9,15 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: fa9a92081c0fc1e41b4e7d5db16450fa, type: 3}
   m_Name: Artifact_MosaicFragment
-  m_EditorClassIdentifier: 
-  artifactId: ARTIFACT_MOSAIC_FRAGMENT
-  displayTitle: Mosaic Fragment
-  historicalDate: "c. 230 AD"
-  description: "A fragment of a polychrome mosaic. The tesserae are exceptionally fine — this came from an expensive commission. The design shows the tail of a large fish or sea creature."
-  flashbackTitle: "Thysdrus, 238 AD"
-  flashbackSubtitle: "The workshop of Marcus Flavius, mosaic craftsman"
-  additiveFlashbackSceneName: ""
-  flashbackSpawnPointName: "FlashbackSpawn_Craftsman"
-  suggestedSceneDuration: 60
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.HistoricalObjectData
+  objectId: ARTIFACT_MOSAIC_FRAGMENT
+  objectTitle: Beast Hunt Mosaic Fragment
+  dateEstimate: c. 230 AD
+  archaeologicalDescription: "Fine polychrome tesserae depicting a North African lion in motion \u2014 commemorating the venationes staged on the arena sand."
+  flashbackTitle: "Thysdrus \u2014 238 AD"
+  flashbackSubtitle: Mosaic workshops & wild beast spectacles of the arena
+  additiveFlashbackSceneName: Roman_ElJem
+  flashbackSpawnPointName: FlashbackSpawn_Craftsman
+  suggestedSceneDuration: 10
+  useCrouchInspect: 1

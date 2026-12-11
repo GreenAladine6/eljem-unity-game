@@ -47,6 +47,9 @@ namespace ElJem.Characters.Interaction
             }
 
             var ui = DialogueUIController.EnsureExists();
+            if (objectData != null)
+                ElJemStoryState.EnsureExists().RecordArtifactDiscovered(objectData.objectId);
+
             ui.ShowArtifactInspection(objectData,
                 onEnterFlashback: () =>
                 {
@@ -54,7 +57,15 @@ namespace ElJem.Characters.Interaction
                         interactor.EndActiveInteraction();
 
                     if (HistoricalTimelineManager.Instance != null)
+                    {
                         HistoricalTimelineManager.Instance.StartFlashback(objectData);
+                    }
+                    else if (interactor != null)
+                    {
+                        ElJemStoryState.EnsureExists().BeginRomanFlashbackFromCavea(
+                            interactor.transform.position,
+                            interactor.transform.rotation);
+                    }
                 },
                 onCloseOnly: () =>
                 {

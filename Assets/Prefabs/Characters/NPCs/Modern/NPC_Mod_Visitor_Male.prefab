@@ -91,7 +91,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Interaction.NPCInteractable
   identity: {fileID: 11400000, guid: 63e9a98a15881f840987e4b97be67e9b, type: 2}
-  dialogue: {fileID: 0}
+  dialogue: {fileID: 11400000, guid: 4be770a11c5a18b46a48695883346606, type: 2}
   headLookTarget: {fileID: 0}
 --- !u!1001 &4200833070927283343
 PrefabInstance:

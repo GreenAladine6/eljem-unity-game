@@ -40,6 +40,12 @@ namespace ElJem.Characters.Player
         private void Awake()
         {
             _animator = GetComponent<Animator>();
+            int crowdLayer = LayerMask.NameToLayer("Crowd");
+            if (crowdLayer >= 0)
+                groundLayers &= ~(1 << crowdLayer);
+            int ignoreLayer = LayerMask.NameToLayer("Ignore Raycast");
+            if (ignoreLayer >= 0)
+                groundLayers &= ~(1 << ignoreLayer);
         }
 
         public void SetLookTarget(Transform target)

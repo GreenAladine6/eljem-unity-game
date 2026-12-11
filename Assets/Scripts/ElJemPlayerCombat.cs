@@ -26,6 +26,7 @@ namespace ElJem
         private bool isHitStopping;
         private float hitStopUntil;
         private GameObject gladiusProp;
+        private GameObject shieldProp;
 
         private readonly Collider[] hitBuffer = new Collider[24];
 
@@ -37,8 +38,10 @@ namespace ElJem
         private static readonly int ReviveHash = Animator.StringToHash("Revive");
 
         public bool CombatEnabled { get; set; } = true;
+        public bool WeaponsAllowed { get; set; } = true;
         public float DodgeCooldownProgress => Mathf.Clamp01(1f - Mathf.Max(0f, nextDodgeTime - Time.time) / dodgeCooldown);
         public System.Action<int, Vector3> OnHitLanded;
+        public System.Action OnDodged;
 
         public void Initialize(ThirdPersonCameraRig rig)
         {
@@ -145,6 +148,7 @@ namespace ElJem
                 anim.SetTrigger(DodgeHash);
 
             ElJemAudioManager.Instance?.PlayDodge();
+            OnDodged?.Invoke();
 
             Vector3 dir = characterController != null
                 ? characterController.GetDesiredMoveDirection()
@@ -280,20 +284,72 @@ namespace ElJem
             AttachSwordIfNeeded();
         }
 
-        public void AttachSwordIfNeeded()
+        public void DetachWeapons()
         {
             if (gladiusProp != null)
+            {
                 Destroy(gladiusProp);
+                gladiusProp = null;
+            }
+            if (shieldProp != null)
+            {
+                Destroy(shieldProp);
+                shieldProp = null;
+            }
+        }
+
+        public void AttachSwordIfNeeded()
+        {
+            DetachWeapons();
+
+            if (!WeaponsAllowed)
+                return;
+
+            if (appearanceController != null && appearanceController.ActivePeriod == HistoricalPeriod.Modern2026)
+                return;
 
             Animator anim = appearanceController != null ? appearanceController.ActiveAnimator : GetComponentInChildren<Animator>();
             if (anim == null || !anim.isHuman)
                 return;
 
             Transform rightHand = anim.GetBoneTransform(HumanBodyBones.RightHand);
-            if (rightHand == null)
-                return;
+            if (rightHand != null)
+                gladiusProp = CreateGladiusMesh(rightHand);
 
-            gladiusProp = CreateGladiusMesh(rightHand);
+            Transform leftForeArm = anim.GetBoneTransform(HumanBodyBones.LeftLowerArm) ?? anim.GetBoneTransform(HumanBodyBones.LeftHand);
+            if (leftForeArm != null)
+                shieldProp = CreateGladiatorShieldMesh(leftForeArm);
+        }
+
+        private static GameObject CreateGladiatorShieldMesh(Transform forearm)
+        {
+            var root = new GameObject("Player_GladiatorShield");
+            root.transform.SetParent(forearm, false);
+            root.transform.localPosition = new Vector3(-0.08f, 0.14f, 0.04f);
+            root.transform.localRotation = Quaternion.Euler(0f, 0f, 88f);
+
+            Shader urpLit = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+            var rimMat = new Material(urpLit);
+            SetMatColor(rimMat, new Color(0.76f, 0.54f, 0.22f), 0.78f, 0.55f);
+            var woodMat = new Material(urpLit);
+            SetMatColor(woodMat, new Color(0.55f, 0.16f, 0.12f), 0.15f, 0.25f);
+
+            var disc = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            disc.name = "ShieldBody";
+            Destroy(disc.GetComponent<Collider>());
+            disc.transform.SetParent(root.transform, false);
+            disc.transform.localScale = new Vector3(0.64f, 0.028f, 0.64f);
+            disc.GetComponent<Renderer>().sharedMaterial = woodMat;
+
+            var boss = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            boss.name = "ShieldBoss";
+            Destroy(boss.GetComponent<Collider>());
+            boss.transform.SetParent(root.transform, false);
+            boss.transform.localPosition = new Vector3(0f, 0.03f, 0f);
+            boss.transform.localScale = new Vector3(0.20f, 0.10f, 0.20f);
+            boss.GetComponent<Renderer>().sharedMaterial = rimMat;
+
+            return root;
         }
 
         private static GameObject CreateGladiusMesh(Transform hand)

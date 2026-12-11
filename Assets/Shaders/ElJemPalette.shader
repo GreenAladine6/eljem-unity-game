@@ -3,14 +3,14 @@ Shader "El Jem/Archaeological palette"
     Properties
     {
         _MainTex ("Blender material palette", 2D) = "white" {}
-        _PresentPhoto ("Present-day photographic texture", 2D) = "white" {}
+        _PresentPhoto ("Present-day stone/sand detail texture", 2D) = "white" {}
         _PhotoCenter ("Photo projection center", Vector) = (0, 0, 0, 0)
         _PhotoRight ("Photo projection right", Vector) = (1, 0, 0, 0)
         _PhotoUp ("Photo projection up", Vector) = (0, 1, 0, 0)
         _PhotoNormal ("Photo projection normal", Vector) = (0, 0, 1, 0)
         _PhotoSize ("Photo projection size", Vector) = (1, 1, 0, 0)
         _PhotoCrop ("Photo crop", Vector) = (0, 0, 1, 1)
-        _PhotoTiling ("Photo texture tiling", Vector) = (1, 1, 0, 0)
+        _PhotoTiling ("Photo texture tiling", Vector) = (0.18, 0.18, 0, 0)
         _PhotoOffset ("Photo texture offset", Vector) = (0, 0, 0, 0)
         _PhotoDepth ("Photo projection depth", Float) = 2.2
         _PhotoMode ("Photo mapping mode", Float) = 0
@@ -30,9 +30,12 @@ Shader "El Jem/Archaeological palette"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile _ _SHADOWS_SOFT
             #pragma multi_compile_fog
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
             struct Attributes
             {
@@ -46,9 +49,9 @@ Shader "El Jem/Archaeological palette"
                 float4 positionHCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
                 float fogCoord : TEXCOORD1;
-                half light : TEXCOORD2;
-                float3 positionWS : TEXCOORD3;
-                half3 normalWS : TEXCOORD4;
+                float3 positionWS : TEXCOORD2;
+                half3 normalWS : TEXCOORD3;
+                float4 shadowCoord : TEXCOORD4;
             };
 
             TEXTURE2D(_MainTex);
@@ -111,72 +114,153 @@ Shader "El Jem/Archaeological palette"
                 output.positionHCS = posInputs.positionCS;
                 output.uv = TRANSFORM_TEX(input.uv, _MainTex);
                 output.positionWS = posInputs.positionWS;
-
-                half3 normal = normalize(normInputs.normalWS);
-                output.normalWS = normal;
-                half3 sun = normalize(half3(-0.43h, 0.82h, -0.38h));
-                output.light = 0.54h + saturate(dot(normal, sun)) * 0.36h + saturate(normal.y * 0.5h + 0.5h) * 0.13h;
+                output.normalWS = normalize(normInputs.normalWS);
+                output.shadowCoord = GetShadowCoord(posInputs);
                 output.fogCoord = ComputeFogFactor(posInputs.positionCS.z);
                 return output;
             }
 
             half4 frag(Varyings input) : SV_Target
             {
-                half4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
-                // Slots 0–8 are the ancient reconstruction; later slots are
-                // surviving/restored present-day stone. Give both states
-                // block-scale mineral variation, with separate weathering.
+                half4 baseSample = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
+                half3 albedo = baseSample.rgb;
+
+                // Slot partitioning: 0-8 Roman reconstruction, 9+ Present-day weathered limestone & sandstone
                 half romanStone = 1.0h - step(0.281h, input.uv.x);
                 half presentStone = step(0.281h, input.uv.x);
-                float broadMottle = StoneNoise(input.positionWS * 0.36);
-                float fineGrain = StoneNoise(input.positionWS * 3.2);
-                half stoneVariation = lerp(0.91h, 1.09h, broadMottle) * lerp(0.97h, 1.025h, fineGrain);
-                color.rgb *= lerp(1.0h, stoneVariation, romanStone);
-                half weatheredVariation = lerp(0.94h, 1.055h, broadMottle) * lerp(0.98h, 1.025h, fineGrain);
-                color.rgb *= lerp(1.0h, weatheredVariation, presentStone);
-                color.rgb *= lerp(half3(1.0h, 1.0h, 1.0h), half3(1.02h, 1.0h, 0.97h), presentStone);
                 float slot = floor(input.uv.x * 32.0);
+                half isArenaSand = step(16.5, slot) * (1.0h - step(17.5, slot));
+
+                // Multi-scale stone mineral variation
+                float broadMottle = StoneNoise(input.positionWS * 0.24);
+                float mediumBlock = StoneNoise(input.positionWS * 0.85);
+                float fineGrain = StoneNoise(input.positionWS * 3.6);
+                float pore = StoneNoise(input.positionWS * 9.5);
+
+                // Subtle ashlar stone block coursing on vertical & sloped masonry (excluding arena sand)
+                float courseY = frac(input.positionWS.y * 1.35);
+                float rowId = floor(input.positionWS.y * 1.35);
+                float horizCoord = (input.positionWS.x + input.positionWS.z) * 0.68 + rowId * 0.5;
+                float jointX = frac(horizCoord);
+                float mortarH = 1.0 - smoothstep(0.0, 0.055, min(courseY, 1.0 - courseY));
+                float mortarV = 1.0 - smoothstep(0.0, 0.045, min(jointX, 1.0 - jointX));
+                float blockHash = HashStone(float3(floor(horizCoord), rowId, floor(input.positionWS.z * 0.25)));
+                float verticalWallMask = saturate(1.0 - abs(input.normalWS.y) * 0.85) * (1.0 - isArenaSand);
+                float mortar = max(mortarH, mortarV * 0.7) * verticalWallMask;
+
+                // Warm Tunisian golden-beige limestone tinting & weathering
+                half romanVar = lerp(0.90h, 1.10h, broadMottle) * lerp(0.95h, 1.04h, fineGrain);
+                albedo *= lerp(1.0h, romanVar, romanStone);
+
+                half blockTint = lerp(0.91h, 1.09h, blockHash);
+                half weatheredVar = lerp(0.88h, 1.10h, broadMottle) * lerp(0.94h, 1.05h, mediumBlock) * lerp(0.96h, 1.03h, pore);
+                albedo *= lerp(1.0h, weatheredVar * lerp(1.0h, blockTint, verticalWallMask * 0.65), presentStone);
+                albedo *= lerp(half3(1.0h, 1.0h, 1.0h), half3(1.05h, 0.99h, 0.91h), presentStone * (1.0h - isArenaSand));
+                albedo = lerp(albedo, albedo * half3(0.78h, 0.74h, 0.67h), mortar * 0.42h * presentStone);
+
+                // Ground-level moisture & mineral erosion on lower exposed masonry courses
                 half exposedMasonry = presentStone * (
                     step(8.5, slot) * (1.0h - step(16.5, slot)) +
                     step(17.5, slot) * (1.0h - step(19.5, slot)) +
                     step(21.5, slot) * (1.0h - step(24.5, slot)));
-                float lowerCourse = 1.0 - smoothstep(0.15, 4.5, input.positionWS.y);
-                float mineralStain = 1.0 - StoneNoise(input.positionWS * 1.65);
-                half grime = exposedMasonry * lowerCourse * (0.025h + mineralStain * 0.12h);
-                color.rgb *= lerp(half3(1.0h, 1.0h, 1.0h), half3(0.74h, 0.72h, 0.66h), grime);
+                float lowerCourse = 1.0 - smoothstep(0.15, 3.8, input.positionWS.y);
+                float mineralStain = 1.0 - StoneNoise(input.positionWS * 1.45);
+                half grime = exposedMasonry * lowerCourse * (0.04h + mineralStain * 0.14h);
+                albedo *= lerp(half3(1.0h, 1.0h, 1.0h), half3(0.78h, 0.74h, 0.66h), grime);
 
-                float photoScale = max(_PhotoTiling.x, 0.001);
-                float3 photoWeights = pow(abs(normalize(input.normalWS)), 4.0);
-                photoWeights /= max(photoWeights.x + photoWeights.y + photoWeights.z, 0.001);
-                float2 photoUVX = MirrorPhotoUV(input.positionWS.zy * photoScale + _PhotoOffset.xy);
-                float2 photoUVY = MirrorPhotoUV(input.positionWS.xz * photoScale + _PhotoOffset.xy);
-                float2 photoUVZ = MirrorPhotoUV(input.positionWS.xy * photoScale + _PhotoOffset.xy);
-                float2 tileUVX = _PhotoCrop.xy + photoUVX * _PhotoCrop.zw;
-                float2 tileUVY = _PhotoCrop.xy + photoUVY * _PhotoCrop.zw;
-                float2 tileUVZ = _PhotoCrop.xy + photoUVZ * _PhotoCrop.zw;
-                half3 tiledPhoto =
-                    SAMPLE_TEXTURE2D(_PresentPhoto, sampler_PresentPhoto, tileUVX).rgb * photoWeights.x +
-                    SAMPLE_TEXTURE2D(_PresentPhoto, sampler_PresentPhoto, tileUVY).rgb * photoWeights.y +
-                    SAMPLE_TEXTURE2D(_PresentPhoto, sampler_PresentPhoto, tileUVZ).rgb * photoWeights.z;
-                float3 projectedPosition = input.positionWS - _PhotoCenter.xyz;
-                float2 projectedUV = float2(dot(projectedPosition, _PhotoRight.xyz),
-                                            dot(projectedPosition, _PhotoUp.xyz)) / max(_PhotoSize.xy, 0.001) + 0.5;
-                float inPhoto = step(0.0, projectedUV.x) * step(projectedUV.x, 1.0) *
-                               step(0.0, projectedUV.y) * step(projectedUV.y, 1.0);
-                float edgeDistance = min(min(projectedUV.x, 1.0 - projectedUV.x),
-                                         min(projectedUV.y, 1.0 - projectedUV.y));
-                float edgeFade = smoothstep(0.0, 0.035, edgeDistance);
-                float facing = smoothstep(-0.15, 0.45, dot(normalize(input.normalWS), _PhotoNormal.xyz));
-                float projectionMask = inPhoto * edgeFade * lerp(1.0, facing, saturate(_PhotoFacing));
-                float2 projectedPhotoUV = _PhotoCrop.xy + saturate(projectedUV) * _PhotoCrop.zw;
-                half3 projectedPhoto = SAMPLE_TEXTURE2D(_PresentPhoto, sampler_PresentPhoto, projectedPhotoUV).rgb;
-                half useProjection = step(0.5, _PhotoMode);
-                half photoMask = saturate(_PhotoStrength) * lerp(1.0h, projectionMask, useProjection);
-                half3 photographicColor = lerp(tiledPhoto, projectedPhoto, useProjection);
-                color.rgb *= input.light;
-                color.rgb = MixFog(color.rgb, input.fogCoord);
-                color.rgb = lerp(color.rgb, photographicColor, photoMask);
-                return color;
+                // Triplanar photographic stone/sand surface detail (blended into albedo BEFORE lighting so real shadows apply!)
+                if (_PhotoStrength > 0.001)
+                {
+                    float photoScale = max(_PhotoTiling.x, 0.001);
+                    float3 nAbs = abs(normalize(input.normalWS));
+                    float3 photoWeights = pow(nAbs, 4.0);
+                    photoWeights /= max(photoWeights.x + photoWeights.y + photoWeights.z, 0.001);
+
+                    float2 uvX = _PhotoCrop.xy + MirrorPhotoUV(input.positionWS.zy * photoScale + _PhotoOffset.xy) * _PhotoCrop.zw;
+                    float2 uvY = _PhotoCrop.xy + MirrorPhotoUV(input.positionWS.xz * photoScale + _PhotoOffset.xy) * _PhotoCrop.zw;
+                    float2 uvZ = _PhotoCrop.xy + MirrorPhotoUV(input.positionWS.xy * photoScale + _PhotoOffset.xy) * _PhotoCrop.zw;
+
+                    half3 triPhoto =
+                        SAMPLE_TEXTURE2D(_PresentPhoto, sampler_PresentPhoto, uvX).rgb * photoWeights.x +
+                        SAMPLE_TEXTURE2D(_PresentPhoto, sampler_PresentPhoto, uvY).rgb * photoWeights.y +
+                        SAMPLE_TEXTURE2D(_PresentPhoto, sampler_PresentPhoto, uvZ).rgb * photoWeights.z;
+
+                    // Modulate luminance subtly without wiping out stone tone
+                    half photoLuma = dot(triPhoto, half3(0.299h, 0.587h, 0.114h));
+                    half3 detailTint = lerp(albedo * (0.72h + photoLuma * 0.56h), triPhoto, 0.55h);
+                    albedo = lerp(albedo, detailTint, saturate(_PhotoStrength));
+                }
+
+                // Real URP Directional Sun + Shadows + Sky Hemisphere Ambient
+                Light mainLight = GetMainLight(input.shadowCoord);
+                half3 nWS = normalize(input.normalWS);
+                half ndotl = saturate(dot(nWS, mainLight.direction));
+                half shadow = lerp(0.32h, 1.0h, mainLight.shadowAttenuation);
+
+                // Warm Mediterranean sky/ground ambient bounce + subtle cavity AO
+                half skyFactor = nWS.y * 0.5h + 0.5h;
+                half3 skyAmbient = SampleSH(nWS) * 0.65h + lerp(half3(0.36h, 0.31h, 0.25h), half3(0.46h, 0.50h, 0.55h), skyFactor) * 0.45h;
+                half undergroundDim = smoothstep(-3.8h, -0.2h, input.positionWS.y);
+                half ao = lerp(0.76h, 1.0h, undergroundDim * 0.7h + 0.3h) * (1.0h - mortar * 0.12h);
+
+                half3 direct = mainLight.color * (ndotl * mainLight.shadowAttenuation * 0.92h);
+                half3 backBounce = mainLight.color * (saturate(dot(nWS, -mainLight.direction)) * 0.10h);
+                half3 lit = albedo * (skyAmbient * ao + direct + backBounce * shadow);
+
+                lit = MixFog(lit, input.fogCoord);
+                return half4(lit, 1.0h);
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode"="ShadowCaster" }
+
+            ZWrite On
+            ZTest LEqual
+            ColorMask 0
+
+            HLSLPROGRAM
+            #pragma vertex ShadowPassVertex
+            #pragma fragment ShadowPassFragment
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+
+            float3 _LightDirection;
+            float3 _LightPosition;
+
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+            };
+
+            Varyings ShadowPassVertex(Attributes input)
+            {
+                Varyings output;
+                float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
+                float4 positionCS = TransformWorldToHClip(ApplyShadowBias(positionWS, normalWS, _LightDirection));
+                #if UNITY_REVERSED_Z
+                    positionCS.z = min(positionCS.z, UNITY_NEAR_CLIP_VALUE);
+                #else
+                    positionCS.z = max(positionCS.z, UNITY_NEAR_CLIP_VALUE);
+                #endif
+                output.positionCS = positionCS;
+                return output;
+            }
+
+            half4 ShadowPassFragment(Varyings input) : SV_TARGET
+            {
+                return 0;
             }
             ENDHLSL
         }
@@ -220,98 +304,5 @@ Shader "El Jem/Archaeological palette"
         }
     }
 
-    SubShader
-    {
-        Tags { "RenderType"="Opaque" "Queue"="Geometry" }
-        Pass
-        {
-            CGPROGRAM
-            #pragma vertex vert
-            #pragma fragment frag
-            #pragma multi_compile_fog
-            #include "UnityCG.cginc"
-
-            struct Vertex
-            {
-                float4 position : POSITION;
-                float3 normal : NORMAL;
-                float2 uv : TEXCOORD0;
-            };
-
-            struct Varyings
-            {
-                float4 position : SV_POSITION;
-                float2 uv : TEXCOORD0;
-                UNITY_FOG_COORDS(1)
-                half light : TEXCOORD2;
-                float3 positionWS : TEXCOORD3;
-                half3 normalWS : TEXCOORD4;
-            };
-
-            sampler2D _MainTex;
-            sampler2D _PresentPhoto;
-            float4 _PhotoCenter, _PhotoRight, _PhotoUp, _PhotoNormal, _PhotoSize, _PhotoCrop, _PhotoTiling;
-            float4 _PhotoOffset;
-            float _PhotoDepth, _PhotoMode, _PhotoFacing, _PhotoStrength;
-
-            float2 MirrorPhotoUV(float2 uv)
-            {
-                float2 period = frac(uv * 0.5) * 2.0;
-                return 1.0 - abs(period - 1.0);
-            }
-
-            Varyings vert(Vertex input)
-            {
-                Varyings output;
-                output.position = UnityObjectToClipPos(input.position);
-                output.uv = input.uv;
-                output.positionWS = mul(unity_ObjectToWorld, input.position).xyz;
-                half3 normal = normalize(UnityObjectToWorldNormal(input.normal));
-                output.normalWS = normal;
-                half3 sun = normalize(half3(-.43, .82, -.38));
-                output.light = .54 + saturate(dot(normal, sun)) * .36 + saturate(normal.y * .5 + .5) * .13;
-                UNITY_TRANSFER_FOG(output, output.position);
-                return output;
-            }
-
-            fixed4 frag(Varyings input) : SV_Target
-            {
-                fixed4 color = tex2D(_MainTex, input.uv);
-                float photoScale = max(_PhotoTiling.x, .001);
-                float3 photoWeights = pow(abs(normalize(input.normalWS)), 4.0);
-                photoWeights /= max(photoWeights.x + photoWeights.y + photoWeights.z, .001);
-                float2 photoUVX = MirrorPhotoUV(input.positionWS.zy * photoScale + _PhotoOffset.xy);
-                float2 photoUVY = MirrorPhotoUV(input.positionWS.xz * photoScale + _PhotoOffset.xy);
-                float2 photoUVZ = MirrorPhotoUV(input.positionWS.xy * photoScale + _PhotoOffset.xy);
-                float2 tileUVX = _PhotoCrop.xy + photoUVX * _PhotoCrop.zw;
-                float2 tileUVY = _PhotoCrop.xy + photoUVY * _PhotoCrop.zw;
-                float2 tileUVZ = _PhotoCrop.xy + photoUVZ * _PhotoCrop.zw;
-                fixed3 tiledPhoto =
-                    tex2D(_PresentPhoto, tileUVX).rgb * photoWeights.x +
-                    tex2D(_PresentPhoto, tileUVY).rgb * photoWeights.y +
-                    tex2D(_PresentPhoto, tileUVZ).rgb * photoWeights.z;
-                float3 projectedPosition = input.positionWS - _PhotoCenter.xyz;
-                float2 projectedUV = float2(dot(projectedPosition, _PhotoRight.xyz),
-                                            dot(projectedPosition, _PhotoUp.xyz)) / max(_PhotoSize.xy, .001) + .5;
-                float inPhoto = step(0.0, projectedUV.x) * step(projectedUV.x, 1.0) *
-                               step(0.0, projectedUV.y) * step(projectedUV.y, 1.0);
-                float edgeDistance = min(min(projectedUV.x, 1.0 - projectedUV.x),
-                                         min(projectedUV.y, 1.0 - projectedUV.y));
-                float edgeFade = smoothstep(0.0, .035, edgeDistance);
-                float facing = smoothstep(-.15, .45, dot(normalize(input.normalWS), _PhotoNormal.xyz));
-                float projectionMask = inPhoto * edgeFade * lerp(1.0, facing, saturate(_PhotoFacing));
-                float2 projectedPhotoUV = _PhotoCrop.xy + saturate(projectedUV) * _PhotoCrop.zw;
-                fixed3 projectedPhoto = tex2D(_PresentPhoto, projectedPhotoUV).rgb;
-                half useProjection = step(.5, _PhotoMode);
-                half photoMask = saturate(_PhotoStrength) * lerp(1.0h, projectionMask, useProjection);
-                fixed3 photoColor = lerp(tiledPhoto, projectedPhoto, useProjection);
-                color.rgb *= input.light;
-                UNITY_APPLY_FOG(input.fogCoord, color);
-                color.rgb = lerp(color.rgb, photoColor, photoMask);
-                return color;
-            }
-            ENDCG
-        }
-    }
-    Fallback Off
+    Fallback "Universal Render Pipeline/Lit"
 }

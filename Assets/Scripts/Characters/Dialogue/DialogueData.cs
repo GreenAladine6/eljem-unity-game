@@ -5,13 +5,22 @@ using ElJem.Characters.Timeline;
 
 namespace ElJem.Characters.Dialogue
 {
+    public enum DialogueSpeakerType
+    {
+        Npc = 0,
+        MainPlayer = 1
+    }
+
     [Serializable]
     public struct DialogueLine
     {
+        public DialogueSpeakerType speakerType;
         public string speakerNameOverride;
         [TextArea(2, 5)] public string text;
         [Tooltip("Optional Animator trigger played on the NPC during this line (e.g. Talk, TalkGestures, Point, Wave, Bow).")]
         public string npcAnimationTrigger;
+        [Tooltip("Optional voice-over audio key under Resources/ElJemAudio/Voices/ played with this line.")]
+        public string voiceClipKey;
         [Tooltip("If true, concludes a historical flashback after this dialogue finishes.")]
         public bool concludesFlashback;
     }

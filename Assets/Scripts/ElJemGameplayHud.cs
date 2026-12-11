@@ -32,6 +32,7 @@ namespace ElJem
         private RectTransform minimapPanelRect;
         private RectTransform vitalityPanelRect;
         private Transform dodgeControlsRoot;
+        private Text minimapLabelText;
         private RawImage minimapImage;
         private RectTransform minimapImageRect;
         private Image objectiveMarker;
@@ -190,7 +191,7 @@ namespace ElJem
             Sprite sprite = ElJemEnemyHealthBar.GetWhiteSprite();
             RectTransform panel = CreatePanel(parent, "MinimapPanel", new Vector2(-22f, -22f), new Vector2(230f, 260f), TextAnchor.UpperRight);
             minimapPanelRect = panel;
-            CreateText(panel, "MinimapLabel", "ARENA RADAR", new Vector2(-16f, -10f), 15, FontStyle.Bold, TextAnchor.UpperRight, new Color(0.91f, 0.72f, 0.36f, 1f));
+            minimapLabelText = CreateText(panel, "MinimapLabel", "ARENA RADAR", new Vector2(-16f, -10f), 15, FontStyle.Bold, TextAnchor.UpperRight, new Color(0.91f, 0.72f, 0.36f, 1f));
 
             RectTransform mapFrame = CreateRect(panel, "MapFrame", new Vector2(-16f, -36f), new Vector2(198f, 198f), TextAnchor.UpperRight);
             Image frameImage = mapFrame.gameObject.AddComponent<Image>();
@@ -200,7 +201,7 @@ namespace ElJem
             minimapImageRect = CreateRect(mapFrame, "MapImage", new Vector2(6f, -6f), new Vector2(186f, 186f), TextAnchor.UpperLeft);
             minimapImage = minimapImageRect.gameObject.AddComponent<RawImage>();
 
-            minimapTexture = new RenderTexture(512, 512, 16, RenderTextureFormat.ARGB32);
+            minimapTexture = new RenderTexture(256, 256, 16, RenderTextureFormat.ARGB32);
             minimapTexture.name = "ElJem_Minimap_RT";
             minimapTexture.Create();
             minimapImage.texture = minimapTexture;
@@ -215,9 +216,16 @@ namespace ElJem
             minimapCamera.farClipPlane = 350f;
             minimapCamera.clearFlags = CameraClearFlags.SolidColor;
             minimapCamera.backgroundColor = new Color(0.27f, 0.23f, 0.19f, 1f);
-            minimapCamera.cullingMask = ~(1 << 5);
+            int crowdLayer = LayerMask.NameToLayer("Crowd");
+            int mask = ~(1 << 5);
+            if (crowdLayer >= 0) mask &= ~(1 << crowdLayer);
+            minimapCamera.cullingMask = mask;
             minimapCamera.targetTexture = minimapTexture;
             minimapCamera.depth = -5f;
+
+            var urpMini = cameraObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+            urpMini.renderShadows = false;
+            urpMini.renderPostProcessing = false;
 
             playerMarker = CreateMarker(minimapImageRect, "PlayerMarker", new Color(0.28f, 0.92f, 0.52f, 0.96f), 12f);
             objectiveMarker = CreateMarker(minimapImageRect, "ObjectiveMarker", new Color(0.98f, 0.42f, 0.20f, 0.98f), 11f);
@@ -226,8 +234,10 @@ namespace ElJem
         private void BuildHintsAndOverlays(Transform parent)
         {
             Sprite sprite = ElJemEnemyHealthBar.GetWhiteSprite();
-            RectTransform panel = CreatePanel(parent, "HintsPanel", new Vector2(22f, 22f), new Vector2(690f, 54f), TextAnchor.LowerLeft);
-            hintText = CreateText(panel, "HintText", string.Empty, new Vector2(14f, 0f), 14, FontStyle.Normal, TextAnchor.MiddleLeft, new Color(0.95f, 0.91f, 0.82f, 1f));
+            RectTransform panel = CreatePanel(parent, "HintsPanel", new Vector2(22f, 22f), new Vector2(1060f, 48f), TextAnchor.LowerLeft);
+            hintText = CreateText(panel, "HintText", string.Empty, new Vector2(16f, 0f), 14, FontStyle.Normal, TextAnchor.MiddleLeft, new Color(0.95f, 0.91f, 0.82f, 1f));
+            hintText.rectTransform.sizeDelta = new Vector2(1028f, 40f);
+            hintText.horizontalOverflow = HorizontalWrapMode.Wrap;
 
             RectTransform overlayRect = CreateRect(parent, "DamageOverlay", Vector2.zero, Vector2.zero, TextAnchor.MiddleCenter);
             overlayRect.anchorMin = Vector2.zero;
@@ -249,13 +259,14 @@ namespace ElJem
             flashOverlay.color = new Color(0.94f, 0.72f, 0.28f, 0f);
             flashOverlay.raycastTarget = false;
 
-            RectTransform bannerRect = CreateRect(parent, "MilestoneBanner", new Vector2(0f, 180f), new Vector2(680f, 96f), TextAnchor.MiddleCenter);
+            RectTransform bannerRect = CreateRect(parent, "MilestoneBanner", new Vector2(0f, 180f), new Vector2(1280f, 110f), TextAnchor.MiddleCenter);
             milestoneBannerText = bannerRect.gameObject.AddComponent<Text>();
             milestoneBannerText.text = string.Empty;
             milestoneBannerText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            milestoneBannerText.fontSize = 46;
+            milestoneBannerText.fontSize = 36;
             milestoneBannerText.fontStyle = FontStyle.Bold;
             milestoneBannerText.alignment = TextAnchor.MiddleCenter;
+            milestoneBannerText.horizontalOverflow = HorizontalWrapMode.Wrap;
             milestoneBannerText.color = new Color(0.98f, 0.84f, 0.44f, 1f);
             milestoneBannerText.raycastTarget = false;
             var shadow = bannerRect.gameObject.AddComponent<Shadow>();
@@ -310,11 +321,14 @@ namespace ElJem
         {
             if (hintText != null)
                 hintText.text = arenaCombat
-                    ? "WASD Move  |  Shift Sprint  |  Mouse Look  |  J Jump  |  F/LMB Attack  |  Q + F Heavy  |  Space Dodge  |  Esc Pause"
-                    : "WASD Move  |  Shift Sprint  |  Mouse Look  |  J Jump  |  C Crouch  |  E Inspect  |  T Talk  |  F9 Era  |  Esc Pause";
+                    ? "WASD Move  |  Shift Sprint  |  Mouse Look  |  J Jump  |  LMB/F Strike  |  RMB/Q Block  |  Space Dodge  |  Esc Pause"
+                    : "WASD Move  |  Shift Sprint  |  Mouse Look  |  J Jump  |  C Crouch  |  E Interact  |  Tab Journal  |  Esc Pause";
 
             if (waveText != null)
+            {
                 waveText.text = arenaCombat ? "ARENA OF THYSDRUS" : "EL JEM HISTORICAL EXPLORATION";
+                waveText.rectTransform.anchoredPosition = arenaCombat ? new Vector2(-120f, -12f) : new Vector2(0f, -12f);
+            }
 
             if (scoreText != null)
                 scoreText.gameObject.SetActive(arenaCombat);
@@ -330,6 +344,16 @@ namespace ElJem
                 minimapCamera.enabled = arenaCombat;
             if (minimapPanelRect != null)
                 minimapPanelRect.gameObject.SetActive(arenaCombat);
+        }
+
+        public void SetRadarVisible(bool visible, string label = null)
+        {
+            if (minimapCamera != null)
+                minimapCamera.enabled = visible;
+            if (minimapPanelRect != null)
+                minimapPanelRect.gameObject.SetActive(visible);
+            if (minimapLabelText != null && !string.IsNullOrEmpty(label))
+                minimapLabelText.text = label;
         }
 
         public void SetVisible(bool visible)

@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
+using ElJem.Audio;
 using ElJem.Characters.Data;
 using ElJem.Characters.NPC;
 using ElJem.Characters.Timeline;
@@ -37,8 +38,11 @@ namespace ElJem.Characters.Dialogue
         private Button _closeArtifactButton;
 
         private Text _timelineBadgeText;
+        private GameObject _timelineBadgePanel;
         private GameObject _returnHintPanel;
         private Text _returnHintText;
+
+        public static event Action<DialogueData> OnDialogueConcludedFlashback;
 
         private CharacterIdentityData _activeIdentity;
         private DialogueData _activeDialogue;
@@ -122,6 +126,13 @@ namespace ElJem.Characters.Dialogue
                 _returnHintPanel.SetActive(isFlashbackActive && period == HistoricalPeriod.Roman238AD);
         }
 
+        public void SetTimelineBadgeVisible(bool visible)
+        {
+            BuildUIIfNeeded();
+            if (_timelineBadgePanel != null)
+                _timelineBadgePanel.SetActive(visible);
+        }
+
         public void StartDialogue(CharacterIdentityData identity, DialogueData dialogue, NPCBehaviorController npc, Action onClosed)
         {
             BuildUIIfNeeded();
@@ -169,29 +180,53 @@ namespace ElJem.Characters.Dialogue
             }
 
             DialogueLine line = _activeDialogue.lines[_lineIndex];
+            DialogueSpeakerType speakerType = line.speakerType;
+            bool isPlayer = speakerType == DialogueSpeakerType.MainPlayer;
+
             string speaker = !string.IsNullOrEmpty(line.speakerNameOverride)
                 ? line.speakerNameOverride
-                : (_activeIdentity != null ? _activeIdentity.displayName : "Speaker");
+                : (isPlayer ? "Explorer (You)" : (_activeIdentity != null ? _activeIdentity.displayName : "Speaker"));
 
             string periodLabel = _activeIdentity != null && _activeIdentity.historicalPeriod == HistoricalPeriod.Roman238AD
                 ? "Thysdrus (238 AD)"
                 : "El Jem (2026)";
-            string role = _activeIdentity != null ? $"{_activeIdentity.roleTitle}  •  {periodLabel}" : periodLabel;
+            string role = isPlayer
+                ? $"Explorer · {periodLabel}"
+                : (_activeIdentity != null ? $"{_activeIdentity.roleTitle}  •  {periodLabel}" : periodLabel);
 
             _speakerText.text = speaker;
             _roleText.text = role;
             _bodyText.text = line.text;
 
             bool isLast = _lineIndex >= _activeDialogue.lines.Count - 1;
-            _continueHintText.text = isLast ? "[Space / Click] Finish   •   [Esc] Close" : "[Space / Click] Continue   •   [Esc] Close";
+            _continueHintText.text = isLast ? "[Space / Click] Finish   •   [Esc] Close" : "[Space / Click] Skip / Next   •   [Esc] Close";
 
-            if (_activeNpc != null)
+            if (_activeNpc != null && !isPlayer)
             {
                 string trigger = !string.IsNullOrEmpty(line.npcAnimationTrigger)
                     ? line.npcAnimationTrigger
                     : (_activeIdentity != null ? _activeIdentity.talkingTrigger : "Talk");
                 _activeNpc.PlayAnimationTrigger(trigger);
             }
+
+            string voiceKey = !string.IsNullOrEmpty(line.voiceClipKey)
+                ? line.voiceClipKey
+                : (_activeDialogue != null && !string.IsNullOrEmpty(_activeDialogue.dialogueId)
+                    ? $"{_activeDialogue.dialogueId}_{_lineIndex + 1:00}"
+                    : null);
+
+            int displayedIndex = _lineIndex;
+            DialogueData expectedDialogue = _activeDialogue;
+            NarratorAudioController.EnsureExists().PlayDialogueVoice(
+                voiceKey,
+                speakerType,
+                line.text,
+                !isPlayer && _activeNpc != null ? _activeNpc.transform : null,
+                () =>
+                {
+                    if (_dialogueOpen && _activeDialogue == expectedDialogue && _lineIndex == displayedIndex)
+                        AdvanceDialogue();
+                });
         }
 
         public void AdvanceDialogue()
@@ -204,9 +239,15 @@ namespace ElJem.Characters.Dialogue
 
             if (_lineIndex >= _activeDialogue.lines.Count)
             {
+                DialogueData finishedDialogue = _activeDialogue;
                 CloseDialogue();
-                if (currentConcludes && HistoricalTimelineManager.Instance != null && HistoricalTimelineManager.Instance.IsFlashbackActive)
-                    HistoricalTimelineManager.Instance.EndFlashback();
+                if (currentConcludes)
+                {
+                    if (HistoricalTimelineManager.Instance != null && HistoricalTimelineManager.Instance.IsFlashbackActive)
+                        HistoricalTimelineManager.Instance.EndFlashback();
+                    else
+                        OnDialogueConcludedFlashback?.Invoke(finishedDialogue);
+                }
                 return;
             }
 
@@ -220,6 +261,7 @@ namespace ElJem.Characters.Dialogue
 
             _dialogueOpen = false;
             _dialoguePanel.SetActive(false);
+            NarratorAudioController.Instance?.StopDialogueVoice(fadeOut: true);
 
             var cb = _onDialogueClosed;
             _onDialogueClosed = null;
@@ -247,6 +289,23 @@ namespace ElJem.Characters.Dialogue
 
             _prototypeTalkOpen = true;
             _dialoguePanel.SetActive(true);
+
+            NarratorAudioController.EnsureExists().PlayDialogueVoice(
+                "MP_PROTO_01",
+                DialogueSpeakerType.MainPlayer,
+                playerSays,
+                null,
+                () =>
+                {
+                    if (_prototypeTalkOpen)
+                    {
+                        NarratorAudioController.EnsureExists().PlayDialogueVoice(
+                            "NPC_PROTO_01",
+                            DialogueSpeakerType.Npc,
+                            npcSays,
+                            null);
+                    }
+                });
         }
 
         /// <summary>Hides the prototype talk panel.</summary>
@@ -255,6 +314,7 @@ namespace ElJem.Characters.Dialogue
             if (_prototypeTalkOpen && _dialoguePanel != null)
                 _dialoguePanel.SetActive(false);
             _prototypeTalkOpen = false;
+            NarratorAudioController.Instance?.StopDialogueVoice(fadeOut: true);
         }
 
         private void TriggerFlashbackFromCard()
@@ -320,6 +380,7 @@ namespace ElJem.Characters.Dialogue
 
             // Timeline Badge (Top-Left)
             var badge = CreatePanel(canvasGo.transform, "TimelineBadge", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -24f), new Vector2(820f, 44f), new Color(0.08f, 0.07f, 0.06f, 0.78f));
+            _timelineBadgePanel = badge;
             _timelineBadgeText = CreateText(badge.transform, "BadgeText", font, 16, FontStyle.Bold, new Color(0.95f, 0.89f, 0.74f), TextAnchor.MiddleLeft, new Vector2(16f, 0f), new Vector2(-16f, 0f));
 
             // Return-to-Present Button (Top-Right during flashback)

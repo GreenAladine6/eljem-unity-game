@@ -12,11 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef80790c7bb0a214594343b565d2d7fc, type: 3}
   m_Name: NPC_Mod_Visitor_Male
   m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.CharacterIdentityData
-  characterId: NPC_Mod_Visitor_Male
+  characterId: NPC_MOD_VISITOR_M
   displayName: Karim Ben Salah
-  roleTitle: Modern Visitor
+  roleTitle: Architectural Photographer
+  chapter: 7
   historicalPeriod: 0
-  historicalContextBio: Tunisian architecture student visiting El Jem Amphitheatre.
+  historicalContextBio: Documents the surviving 36-metre southern facade and how light passes through the three-tiered limestone arcades.
+  characterPrefab: {fileID: 0}
+  romanSkinMaterial: {fileID: 0}
+  modernSkinMaterial: {fileID: 0}
+  animatorController: {fileID: 0}
+  idleAnimation: {fileID: 0}
+  walkAnimation: {fileID: 0}
+  talkAnimation: {fileID: 0}
+  workAnimation: {fileID: 0}
   idleBehavior: 4
   greetingTrigger: Wave
   talkingTrigger: Talk

@@ -9,20 +9,40 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: e948fd8341f60c24f8d59339aa0650d6, type: 3}
   m_Name: DLG_LOCALGUIDE_01
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Dialogue.DialogueData
   dialogueId: DLG_LOCALGUIDE_01
+  period: 0
   lines:
-  - speakerOverride: Hassan Bouazizi
-    text: "Ahlan wa sahlan! My family has lived in El Jem for seven generations. My grandfather told me stories his grandfather told him — about the sounds this place made on festival days."
-    npcAnimTrigger: Talk
+  - speakerType: 0
+    speakerNameOverride: Hassan Bouazizi
+    text: "Ahlan wa sahlan! Welcome to the Amphitheatre of El Jem \u2014 known in Roman antiquity as Thysdrus."
+    npcAnimationTrigger: Wave
+    voiceClipKey: DLG_LOCALGUIDE_01_01
     concludesFlashback: 0
-  - speakerOverride: Hassan Bouazizi
-    text: "The local people call this place 'El Jem' but its Roman name was Thysdrus. It was an important city — rich from olive oil trade. The mosaics here are extraordinary."
-    npcAnimTrigger: Point
+  - speakerType: 0
+    speakerNameOverride: Hassan Bouazizi
+    text: Built in the first half of the third century AD, around 238 AD, this elliptical monument spans roughly 148 by 122 metres and rises nearly 36 metres high.
+    npcAnimationTrigger: Point
+    voiceClipKey: DLG_LOCALGUIDE_01_02
     concludesFlashback: 0
-  - speakerOverride: Hassan Bouazizi
-    text: "Watch your step in the underground passages. The Romans built them to move animals and gladiators beneath the arena floor. Some sections are still unexplored."
-    npcAnimTrigger: LookAround
+  - speakerType: 1
+    speakerNameOverride: Explorer (You)
+    text: Thirty-five thousand spectators? What made Thysdrus wealthy enough to build on this scale?
+    npcAnimationTrigger: Talk
+    voiceClipKey: MP_GUIDE_Q1
     concludesFlashback: 0
+  - speakerType: 0
+    speakerNameOverride: Hassan Bouazizi
+    text: Thysdrus grew prosperous from vast olive-oil estates across central Tunisia. Its civic elites financed this amphitheatre for an estimated 30,000 to 35,000 spectators.
+    npcAnimationTrigger: Talk
+    voiceClipKey: DLG_LOCALGUIDE_01_04
+    concludesFlashback: 0
+  - speakerType: 0
+    speakerNameOverride: Hassan Bouazizi
+    text: Walk freely through the ruins, speak with our researchers at each landmark, press [Tab] to review your Field Journal, and climb up to Hajj Amor in the Cavea whenever you wish.
+    npcAnimationTrigger: Wave
+    voiceClipKey: DLG_LOCALGUIDE_01_05
+    concludesFlashback: 0
+  repeatGreetingLine: Explore the piers, galleries, underground hypogeum, and climb to Hajj Amor in the northern cavea when you are ready.

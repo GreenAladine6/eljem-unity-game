@@ -1,5 +1,6 @@
 using UnityEngine;
 using ElJem.Characters.Data;
+using ElJem.Characters.Dialogue;
 
 namespace ElJem
 {
@@ -28,5 +29,8 @@ namespace ElJem
 
         [Header("Artifacts")]
         public HistoricalObjectData[] artifacts;
+
+        [Header("Dialogues")]
+        public DialogueData[] dialogues;
     }
 }

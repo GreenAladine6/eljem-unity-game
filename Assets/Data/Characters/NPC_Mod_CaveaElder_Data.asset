@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef80790c7bb0a214594343b565d2d7fc, type: 3}
+  m_Name: NPC_Mod_CaveaElder_Data
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.CharacterIdentityData
+  characterId: NPC_MOD_CAVEA_ELDER
+  displayName: Hajj Amor Khelifi
+  roleTitle: Elder Custodian & Storyteller
+  chapter: 7
+  historicalPeriod: 0
+  historicalContextBio: An older El Jem custodian standing in the reconstructed cavea who brings the ancient Roman spectacles to life.
+  characterPrefab: {fileID: 0}
+  romanSkinMaterial: {fileID: 0}
+  modernSkinMaterial: {fileID: 0}
+  animatorController: {fileID: 0}
+  idleAnimation: {fileID: 0}
+  walkAnimation: {fileID: 0}
+  talkAnimation: {fileID: 0}
+  workAnimation: {fileID: 0}
+  idleBehavior: 4
+  greetingTrigger: Wave
+  talkingTrigger: Talk
+  ambientActionTrigger: LookAround
+  walkSpeed: 1.45

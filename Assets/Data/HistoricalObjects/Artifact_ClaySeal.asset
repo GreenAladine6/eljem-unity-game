@@ -9,15 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: fa9a92081c0fc1e41b4e7d5db16450fa, type: 3}
   m_Name: Artifact_ClaySeal
-  m_EditorClassIdentifier: 
-  artifactId: ARTIFACT_CLAY_SEAL
-  displayTitle: Clay Amphora Seal
-  historicalDate: "c. 220-240 AD"
-  description: "A fired clay seal bearing a merchant's mark — an olive branch above three wavy lines representing the sea. Used to authenticate olive oil shipments from the Thysdrus region."
-  flashbackTitle: "Thysdrus, 238 AD"
-  flashbackSubtitle: "The amphitheatre market — a merchant sells goods before the games"
-  additiveFlashbackSceneName: ""
-  flashbackSpawnPointName: "FlashbackSpawn_Market"
-  suggestedSceneDuration: 75
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.HistoricalObjectData
+  objectId: ARTIFACT_CLAY_SEAL
+  objectTitle: Clay Amphora Seal
+  dateEstimate: c. 220-240 AD
+  archaeologicalDescription: A fired clay seal stamped with an olive branch above three sea waves. Olive oil exports funded the rise of Thysdrus and its great amphitheatre.
+  flashbackTitle: "Thysdrus \u2014 238 AD"
+  flashbackSubtitle: Olive oil merchants & amphora trade at the amphitheatre
+  additiveFlashbackSceneName: Roman_ElJem
+  flashbackSpawnPointName: FlashbackSpawn_Market
+  suggestedSceneDuration: 10
+  useCrouchInspect: 1

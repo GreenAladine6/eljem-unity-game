@@ -36,6 +36,12 @@ namespace ElJem
             HandleHealthChanged(combatant, combatant.Health, combatant.MaxHealth);
         }
 
+        public void SetVisible(bool visible)
+        {
+            if (canvas != null)
+                canvas.enabled = visible;
+        }
+
         private void LateUpdate()
         {
             if (canvas == null)
@@ -47,7 +53,7 @@ namespace ElJem
                 return;
 
             canvas.transform.position = transform.position + worldOffset;
-            canvas.transform.rotation = Quaternion.LookRotation(canvas.transform.position - viewCamera.transform.position);
+            canvas.transform.rotation = viewCamera.transform.rotation;
 
             if (fillImage != null)
                 fillImage.fillAmount = Mathf.MoveTowards(fillImage.fillAmount, targetFill, Time.deltaTime * 3.5f);

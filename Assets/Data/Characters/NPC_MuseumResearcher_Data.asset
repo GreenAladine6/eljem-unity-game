@@ -9,18 +9,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: ef80790c7bb0a214594343b565d2d7fc, type: 3}
   m_Name: NPC_MuseumResearcher_Data
-  m_EditorClassIdentifier: 
-  characterId: NPC_MOD_MUSEUMRESEARCHER
-  displayName: Prof. Amira Cherif
-  role: Museum Researcher
-  period: 0
-  behaviorType: 1
-  patrolRadius: 6
-  idleAnimationTriggers:
-  - LookAround
-  greetingTrigger: Bow
-  talkTrigger: Talk
-  interactionAnimTrigger: Point
-  defaultDialogueId: DLG_MUSEUMRESEARCHER_01
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.CharacterIdentityData
+  characterId: NPC_MUSEUM_RESEARCHER
+  displayName: Prof. Salma Gharbi
+  roleTitle: Epigrapher & Historian
+  chapter: 7
+  historicalPeriod: 0
+  historicalContextBio: Researches inscriptions, social hierarchy in the cavea, and spectator tokens from Thysdrus.
+  characterPrefab: {fileID: 0}
+  romanSkinMaterial: {fileID: 0}
+  modernSkinMaterial: {fileID: 0}
+  animatorController: {fileID: 0}
+  idleAnimation: {fileID: 0}
+  walkAnimation: {fileID: 0}
+  talkAnimation: {fileID: 0}
+  workAnimation: {fileID: 0}
+  idleBehavior: 4
+  greetingTrigger: Wave
+  talkingTrigger: Talk
+  ambientActionTrigger: LookAround
+  walkSpeed: 1.45

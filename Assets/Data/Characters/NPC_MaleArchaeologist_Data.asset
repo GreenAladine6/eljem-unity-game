@@ -9,19 +9,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: ef80790c7bb0a214594343b565d2d7fc, type: 3}
   m_Name: NPC_MaleArchaeologist_Data
-  m_EditorClassIdentifier: 
-  characterId: NPC_MOD_ARCHAEOLOGIST_M
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.CharacterIdentityData
+  characterId: NPC_ARCHAEOLOGIST_M
   displayName: Dr. Karim Mansour
-  role: Male Archaeologist
-  period: 0
-  behaviorType: 1
-  patrolRadius: 8
-  idleAnimationTriggers:
-  - LookAround
-  - Wave
+  roleTitle: Field Archaeologist
+  chapter: 7
+  historicalPeriod: 0
+  historicalContextBio: Lead excavator documenting structural masonry and Roman finds around the amphitheatre.
+  characterPrefab: {fileID: 0}
+  romanSkinMaterial: {fileID: 0}
+  modernSkinMaterial: {fileID: 0}
+  animatorController: {fileID: 0}
+  idleAnimation: {fileID: 0}
+  walkAnimation: {fileID: 0}
+  talkAnimation: {fileID: 0}
+  workAnimation: {fileID: 0}
+  idleBehavior: 3
   greetingTrigger: Wave
-  talkTrigger: Talk
-  interactionAnimTrigger: Point
-  defaultDialogueId: DLG_ARCHAEOLOGIST_M_01
+  talkingTrigger: Talk
+  ambientActionTrigger: LookAround
+  walkSpeed: 1.45

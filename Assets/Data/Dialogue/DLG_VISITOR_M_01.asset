@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e948fd8341f60c24f8d59339aa0650d6, type: 3}
+  m_Name: DLG_VISITOR_M_01
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Dialogue.DialogueData
+  dialogueId: DLG_VISITOR_M_01
+  period: 0
+  lines:
+  - speakerType: 0
+    speakerNameOverride: Karim Ben Salah
+    text: 'This inner view shows El Jem''s dramatic contrast: ruined piers on the west, yet nearly 36 metres of three-tiered arcades still standing on the southern curve.'
+    npcAnimationTrigger: LookAround
+    voiceClipKey: DLG_VISITOR_M_01_01
+    concludesFlashback: 0
+  - speakerType: 0
+    speakerNameOverride: Karim Ben Salah
+    text: Inscribed as a UNESCO World Heritage Site in 1979, it remains the largest Roman amphitheatre standing in North Africa.
+    npcAnimationTrigger: Talk
+    voiceClipKey: DLG_VISITOR_M_01_02
+    concludesFlashback: 0
+  repeatGreetingLine: "Look south toward the three-storey elevation \u2014 the golden limestone glows in Tunisian afternoon light."

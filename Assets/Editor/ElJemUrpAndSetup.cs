@@ -233,11 +233,11 @@ namespace ElJem.Editor
             var sm = ctrl.layers[0].stateMachine;
             AnimatorState defaultState = sm.defaultState;
 
-            AnimationClip slashClip = LoadClip("Assets/Characters/Shared/Animations/Sword_slash.fbx");
-            AnimationClip blockClip = LoadClip("Assets/Characters/Shared/Animations/Block_with_the_sword.fbx");
-            AnimationClip dodgeClip = LoadClip("Assets/Characters/Shared/Animations/Dodge_roll.fbx");
-            AnimationClip hitClip = LoadClip("Assets/Characters/Shared/Animations/Hit_to_the_chest.fbx");
-            AnimationClip deathClip = LoadClip("Assets/Characters/Shared/Animations/Death_fall_backwards.fbx");
+            AnimationClip slashClip = LoadClip("Assets/Characters/Shared/Animations/KinemIQ/FBX/Sword_slash.fbx");
+            AnimationClip blockClip = LoadClip("Assets/Characters/Shared/Animations/KinemIQ/FBX/Block_with_the_sword.fbx");
+            AnimationClip dodgeClip = LoadClip("Assets/Characters/Shared/Animations/KinemIQ/FBX/Dodge_roll.fbx");
+            AnimationClip hitClip = LoadClip("Assets/Characters/Shared/Animations/KinemIQ/FBX/Hit_to_the_chest.fbx");
+            AnimationClip deathClip = LoadClip("Assets/Characters/Shared/Animations/KinemIQ/FBX/Death_fall_backwards.fbx");
 
             added += EnsureActionState(sm, defaultState, "Combat_Attack", slashClip, "Attack", 1.35f, returnToDefault: true);
             added += EnsureActionState(sm, defaultState, "Combat_Dodge", dodgeClip, "Dodge", 1.25f, returnToDefault: true);
@@ -359,10 +359,23 @@ namespace ElJem.Editor
                 "Assets/Characters/Chapter02/Spectators/CH2_CROWD_02.prefab",
                 "Assets/Characters/Chapter02/Spectators/CH2_CROWD_03.prefab",
                 "Assets/Characters/Chapter02/Spectators/CH2_CROWD_04.prefab",
+                "Assets/Characters/Chapter02/Spectators/CH2_CROWD_05.prefab",
+                "Assets/Characters/Chapter02/Spectators/CH2_CROWD_06.prefab",
+                "Assets/Characters/Chapter02/Spectators/CH2_CROWD_07.prefab",
+                "Assets/Characters/Chapter02/Spectators/CH2_CROWD_08.prefab",
+                "Assets/Characters/Chapter02/Spectators/CH2_CROWD_09.prefab",
+                "Assets/Characters/Chapter02/Spectators/CH2_CROWD_10.prefab",
+                "Assets/Characters/Chapter02/Spectators/CH2_ORDINARY_SPEC.prefab",
+                "Assets/Characters/Chapter02/Spectator/CH2_SPECTATOR.prefab",
+                "Assets/Characters/Chapter02/ArenaNPCs/CH2_SPEC_ELDER.prefab",
+                "Assets/Characters/Chapter02/ArenaNPCs/CH2_SPEC_F1.prefab",
+                "Assets/Characters/Chapter02/ArenaNPCs/CH2_SPEC_M2.prefab",
                 "Assets/Characters/Chapter02/Gaius/CH2_GAIUS.prefab",
                 "Assets/Characters/Chapter02/ArenaAttendants/CH2_ATTENDANT.prefab",
                 "Assets/Characters/Chapter02/ArenaStaff/CH2_OFFICIAL.prefab",
-                "Assets/Characters/Chapter02/ArenaStaff/CH2_USHER.prefab"
+                "Assets/Characters/Chapter02/ArenaStaff/CH2_USHER.prefab",
+                "Assets/Characters/Chapter02/ArenaVendors/CH2_VENDOR.prefab",
+                "Assets/Characters/Chapter02/ArenaStaff/CH2_WATER_CARRIER.prefab"
             });
 
             catalog.romanCitizenPrefabs = LoadPrefabs(new[]
@@ -388,9 +401,26 @@ namespace ElJem.Editor
                 "Assets/Prefabs/Characters/NPCs/Modern/NPC_Mod_FemaleArchaeologist.prefab",
                 "Assets/Prefabs/Characters/NPCs/Modern/NPC_Mod_MaleArchaeologist.prefab",
                 "Assets/Prefabs/Characters/NPCs/Modern/NPC_Mod_MuseumResearcher.prefab",
+                "Assets/Prefabs/Characters/NPCs/Modern/NPC_Mod_CaveaElder.prefab",
+                "Assets/Prefabs/Characters/NPCs/Modern/NPC_Mod_UndergroundGuide.prefab",
                 "Assets/Prefabs/Characters/NPCs/Modern/NPC_Mod_Visitor_Female.prefab",
                 "Assets/Prefabs/Characters/NPCs/Modern/NPC_Mod_Visitor_Male.prefab"
             });
+
+            catalog.artifacts = new[]
+            {
+                AssetDatabase.LoadAssetAtPath<ElJem.Characters.Data.HistoricalObjectData>("Assets/Data/HistoricalObjects/Artifact_ClaySeal.asset"),
+                AssetDatabase.LoadAssetAtPath<ElJem.Characters.Data.HistoricalObjectData>("Assets/Data/HistoricalObjects/Artifact_MosaicFragment.asset"),
+                AssetDatabase.LoadAssetAtPath<ElJem.Characters.Data.HistoricalObjectData>("Assets/Data/HistoricalObjects/Artifact_RomanCoin.asset")
+            };
+
+            var dlgList = new List<ElJem.Characters.Dialogue.DialogueData>();
+            foreach (string guid in AssetDatabase.FindAssets("t:DialogueData", new[] { "Assets/Data/Dialogue" }))
+            {
+                var d = AssetDatabase.LoadAssetAtPath<ElJem.Characters.Dialogue.DialogueData>(AssetDatabase.GUIDToAssetPath(guid));
+                if (d != null) dlgList.Add(d);
+            }
+            catalog.dialogues = dlgList.ToArray();
 
             EditorUtility.SetDirty(catalog);
             return "Created/updated Assets/Resources/ElJemCharacterCatalog.asset with full Modern, Roman, Gladiator & Underground cast.";

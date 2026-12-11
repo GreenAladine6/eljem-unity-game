@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e948fd8341f60c24f8d59339aa0650d6, type: 3}
+  m_Name: DLG_RESEARCHER_01
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Dialogue.DialogueData
+  dialogueId: DLG_RESEARCHER_01
+  period: 0
+  lines:
+  - speakerType: 0
+    speakerNameOverride: Prof. Salma Gharbi
+    text: Step inside these southern arched bays. El Jem's exterior ring consists of 64 bays across three superimposed arcaded storeys, framed by Corinthian and Composite half-columns.
+    npcAnimationTrigger: Point
+    voiceClipKey: DLG_RESEARCHER_01_01
+    concludesFlashback: 0
+  - speakerType: 0
+    speakerNameOverride: Prof. Salma Gharbi
+    text: "Behind this outer facade, vaulted annular corridors and radial staircases \u2014 called vomitoria \u2014 distributed tens of thousands of visitors smoothly to their tiers."
+    npcAnimationTrigger: Talk
+    voiceClipKey: DLG_RESEARCHER_01_02
+    concludesFlashback: 0
+  - speakerType: 0
+    speakerNameOverride: Prof. Salma Gharbi
+    text: That radial circulation kept spectators separated from the subterranean workers and animal handlers operating underneath the arena.
+    npcAnimationTrigger: LookAround
+    voiceClipKey: DLG_RESEARCHER_01_03
+    concludesFlashback: 0
+  repeatGreetingLine: Follow the vaulted annular galleries to feel how Roman crowd engineering worked.

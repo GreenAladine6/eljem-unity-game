@@ -34,6 +34,7 @@ namespace ElJem.Characters.NPC
         private bool _isInteracting;
         private Transform _playerTransform;
         private Quaternion _homeRotation;
+        private Renderer[] _cachedRenderers;
 
         private static readonly int SpeedHash = Animator.StringToHash("Speed");
         private static readonly int IsGroundedHash = Animator.StringToHash("IsGrounded");
@@ -52,7 +53,10 @@ namespace ElJem.Characters.NPC
             _ambientTimer = Random.Range(ambientIntervalMin, ambientIntervalMax);
 
             if (animator != null)
-                animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+            {
+                animator.applyRootMotion = false;
+                animator.cullingMode = AnimatorCullingMode.CullCompletely;
+            }
         }
 
         private void Start()
@@ -66,6 +70,7 @@ namespace ElJem.Characters.NPC
                 animator.SetBool(IsGroundedHash, true);
                 if (identity != null && identity.idleBehavior == NPCIdleBehavior.Seated)
                     animator.SetBool(IsSeatedHash, true);
+                animator.Update(0.05f);
             }
         }
 
@@ -76,13 +81,45 @@ namespace ElJem.Characters.NPC
 
             if (_playerTransform != null)
             {
+                float cullDist = Mathf.Max(animatorCullDistance, 45f);
                 float sqrDist = (_playerTransform.position - transform.position).sqrMagnitude;
-                bool withinActiveRange = sqrDist <= animatorCullDistance * animatorCullDistance;
+                bool withinActiveRange = sqrDist <= cullDist * cullDist;
                 if (animator.enabled != withinActiveRange && !_isInteracting)
                     animator.enabled = withinActiveRange;
 
+                if (ikController != null)
+                    ikController.enabled = _isInteracting || sqrDist <= 144f;
+
                 if (!withinActiveRange)
+                {
+                    if (_cachedRenderers == null)
+                        _cachedRenderers = GetComponentsInChildren<Renderer>(true);
+                    bool hideCompletely = sqrDist > 60f * 60f;
+                    for (int i = 0; i < _cachedRenderers.Length; i++)
+                    {
+                        if (_cachedRenderers[i] != null)
+                        {
+                            _cachedRenderers[i].shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                            if (_cachedRenderers[i].enabled == hideCompletely)
+                                _cachedRenderers[i].enabled = !hideCompletely;
+                        }
+                    }
                     return;
+                }
+                else if (_cachedRenderers != null)
+                {
+                    bool castShadow = sqrDist <= 28f * 28f;
+                    for (int i = 0; i < _cachedRenderers.Length; i++)
+                    {
+                        if (_cachedRenderers[i] != null)
+                        {
+                            if (!_cachedRenderers[i].enabled) _cachedRenderers[i].enabled = true;
+                            _cachedRenderers[i].shadowCastingMode = castShadow
+                                ? UnityEngine.Rendering.ShadowCastingMode.On
+                                : UnityEngine.Rendering.ShadowCastingMode.Off;
+                        }
+                    }
+                }
             }
 
             if (_isInteracting)

@@ -65,6 +65,8 @@ namespace ElJem
                 meshes.Add(collider.sharedMesh);
             foreach (Mesh mesh in meshes)
             {
+                if (mesh == null || (!mesh.name.Contains(" · ") && !mesh.name.Contains("Olive ") && !mesh.name.Contains("paving") && !mesh.name.Contains("Limestone")))
+                    continue;
                 if (Application.isPlaying)
                     Destroy(mesh);
                 else

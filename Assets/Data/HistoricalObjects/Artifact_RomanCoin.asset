@@ -9,15 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: fa9a92081c0fc1e41b4e7d5db16450fa, type: 3}
   m_Name: Artifact_RomanCoin
-  m_EditorClassIdentifier: 
-  artifactId: ARTIFACT_ROMAN_COIN
-  displayTitle: Roman Sestertius
-  historicalDate: "238 AD"
-  description: "A large bronze sestertius. One face bears the profile of Emperor Gordian I — proconsul of Africa who was briefly acclaimed Emperor here in Thysdrus. The coin is worn but clear."
-  flashbackTitle: "Thysdrus, 238 AD"
-  flashbackSubtitle: "The forum market — the day of Gordian's proclamation"
-  additiveFlashbackSceneName: ""
-  flashbackSpawnPointName: "FlashbackSpawn_Forum"
-  suggestedSceneDuration: 90
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.HistoricalObjectData
+  objectId: ARTIFACT_ROMAN_COIN
+  objectTitle: Roman Sestertius of Gordian I
+  dateEstimate: 238 AD
+  archaeologicalDescription: A bronze sestertius bearing the profile of Emperor Gordian I, acclaimed Emperor at Thysdrus in 238 AD when the city stood at its height.
+  flashbackTitle: "Thysdrus \u2014 238 AD"
+  flashbackSubtitle: The amphitheatre during the Gordian era
+  additiveFlashbackSceneName: Roman_ElJem
+  flashbackSpawnPointName: FlashbackSpawn_Forum
+  suggestedSceneDuration: 10
+  useCrouchInspect: 1

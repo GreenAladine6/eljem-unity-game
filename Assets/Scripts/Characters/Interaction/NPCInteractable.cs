@@ -3,6 +3,7 @@ using ElJem.Characters.Data;
 using ElJem.Characters.Dialogue;
 using ElJem.Characters.NPC;
 using ElJem.Characters.Timeline;
+using ElJem.Discovery;
 
 namespace ElJem.Characters.Interaction
 {
@@ -71,13 +72,34 @@ namespace ElJem.Characters.Interaction
             if (_behavior != null)
                 _behavior.BeginInteraction(playerLookPoint);
 
+            var waypointWalker = GetComponent<RomanWaypointWalker>();
+            if (waypointWalker != null)
+                waypointWalker.SetPausedForDialogue(true);
+            var circularWalker = GetComponent<CircularNPCWalker>();
+            if (circularWalker != null)
+                circularWalker.SetPausedForDialogue(true);
+
+            var storyLoc = GetComponent<NPCStoryLocation>();
+            if (storyLoc != null)
+                storyLoc.NotifyDialogueStarted();
+
+            var ancientObj = GetComponent<AncientStoryObjective>();
+
             var ui = DialogueUIController.EnsureExists();
             ui.StartDialogue(Identity, dialogue, _behavior, () =>
             {
                 if (_behavior != null)
                     _behavior.EndInteraction();
+                if (waypointWalker != null)
+                    waypointWalker.SetPausedForDialogue(false);
+                if (circularWalker != null)
+                    circularWalker.SetPausedForDialogue(false);
                 if (interactor != null)
                     interactor.EndActiveInteraction();
+                if (storyLoc != null)
+                    storyLoc.NotifyDialogueFinished(dialogue);
+                if (ancientObj != null)
+                    ancientObj.NotifyCompleted();
             });
         }
 

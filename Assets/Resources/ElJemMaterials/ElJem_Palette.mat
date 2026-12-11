@@ -27,8 +27,24 @@ Material:
         m_Texture: {fileID: 2800000, guid: 9ead880612545238820a9ddd7285fe8f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _PresentPhoto:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
-    m_Floats: []
-    m_Colors: []
+    m_Floats:
+    - _PhotoDepth: 2.2
+    - _PhotoFacing: 0
+    - _PhotoMode: 0
+    - _PhotoStrength: 0
+    m_Colors:
+    - _PhotoCenter: {r: 0, g: 0, b: 0, a: 0}
+    - _PhotoCrop: {r: 0, g: 0, b: 1, a: 1}
+    - _PhotoNormal: {r: 0, g: 0, b: 1, a: 0}
+    - _PhotoOffset: {r: 0, g: 0, b: 0, a: 0}
+    - _PhotoRight: {r: 1, g: 0, b: 0, a: 0}
+    - _PhotoSize: {r: 1, g: 1, b: 0, a: 0}
+    - _PhotoTiling: {r: 1, g: 1, b: 0, a: 0}
+    - _PhotoUp: {r: 0, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

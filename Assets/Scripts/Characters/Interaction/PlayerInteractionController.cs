@@ -63,10 +63,12 @@ namespace ElJem.Characters.Interaction
         public Transform HeadLookPoint => headLookPoint != null ? headLookPoint : transform;
 
         // ─────────────────────────────────────────────────────────────────────
-        public void ConfigureReferences(ThirdPersonCharacterController ctrl, ThirdPersonCameraRig rig)
+        public void ConfigureReferences(ThirdPersonCharacterController ctrl, ThirdPersonCameraRig rig, ElJemGameplayHud hud = null)
         {
             playerController = ctrl;
             cameraRig = rig;
+            if (hud != null)
+                _gameplayHud = hud;
         }
 
         private void Awake()
@@ -171,6 +173,13 @@ namespace ElJem.Characters.Interaction
             }
 
             if (npc == null) return;
+
+            var wiredInteractable = npc.GetComponentInParent<NPCInteractable>();
+            if (wiredInteractable != null && wiredInteractable.CanInteract(gameObject))
+            {
+                BeginInteraction(wiredInteractable);
+                return;
+            }
 
             _isTalking = true;
             _talkingNpc = npc;

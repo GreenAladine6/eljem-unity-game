@@ -59,13 +59,18 @@ namespace ElJem.Characters.Player
 
         private float _standingHeight;
         private Vector3 _standingCenter;
+        private bool _isGrounded;
+        private int _groundCheckMask = ~0;
 
-        private static readonly int SpeedHash      = Animator.StringToHash("Speed");
-        private static readonly int IsGroundedHash = Animator.StringToHash("IsGrounded");
-        private static readonly int JumpHash       = Animator.StringToHash("Jump");
-        private static readonly int PickUpHash     = Animator.StringToHash("PickUp");
+        private static readonly int SpeedHash            = Animator.StringToHash("Speed");
+        private static readonly int IsGroundedHash       = Animator.StringToHash("IsGrounded");
+        private static readonly int VerticalVelocityHash = Animator.StringToHash("VerticalVelocity");
+        private static readonly int JumpHash             = Animator.StringToHash("Jump");
+        private static readonly int PickUpHash           = Animator.StringToHash("PickUp");
+        private static readonly int VictoryHash          = Animator.StringToHash("Victory");
 
         public bool IsMovementLocked => _movementLocked;
+        public bool IsGrounded       => _isGrounded;
         public float CurrentSpeed    => _currentSpeed;
         public Vector3 LastMoveDir   => _lastMoveDir;
 
@@ -78,6 +83,11 @@ namespace ElJem.Characters.Player
             _lastMoveDir = transform.forward;
             _standingHeight = _controller.height;
             _standingCenter = _controller.center;
+
+            int ignoreMask = (1 << 2);
+            int crowdLayer = LayerMask.NameToLayer("Crowd");
+            if (crowdLayer >= 0) ignoreMask |= (1 << crowdLayer);
+            _groundCheckMask = ~ignoreMask;
         }
 
         private void OnEnable()
@@ -154,6 +164,7 @@ namespace ElJem.Characters.Player
                 _currentSpeed = _horizontalVelocity.magnitude;
                 if (!_isDodging)
                     ApplyGravityAndMove();
+                _isGrounded = ComputeGrounded();
                 UpdateAnimatorParameters();
                 return;
             }
@@ -167,13 +178,14 @@ namespace ElJem.Characters.Player
                 return;
             }
 
-            if (_controller.isGrounded)
+            _isGrounded = ComputeGrounded();
+            if (_isGrounded)
                 _lastGroundedTime = Time.time;
 
             if (ReadJumpPressed())
                 _jumpBufferedUntil = Time.time + 0.16f;
 
-            bool canJump = _controller.isGrounded || Time.time - _lastGroundedTime < 0.12f;
+            bool canJump = _isGrounded || Time.time - _lastGroundedTime < 0.12f;
             if (_jumpBufferedUntil >= Time.time && canJump && !_isJumping)
             {
                 _jumpBufferedUntil = -10f;
@@ -202,14 +214,32 @@ namespace ElJem.Characters.Player
             float accelRate = hasInput
                 ? (changingDirection ? acceleration * 1.8f : acceleration)
                 : deceleration;
-            if (!_controller.isGrounded)
-                accelRate *= 0.4f;
+            if (!_isGrounded)
+                accelRate *= 0.45f;
 
             _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, targetVelocity, accelRate * Time.deltaTime);
             _currentSpeed = _horizontalVelocity.magnitude;
+            if (!hasInput && _currentSpeed < 0.06f)
+            {
+                _horizontalVelocity = Vector3.zero;
+                _currentSpeed = 0f;
+            }
 
             ApplyGravityAndMove();
+            _isGrounded = ComputeGrounded();
             UpdateAnimatorParameters();
+        }
+
+        private bool ComputeGrounded()
+        {
+            if (_controller.isGrounded)
+                return true;
+            if (_verticalVelocity > 0.6f)
+                return false;
+
+            float probeRadius = Mathf.Max(0.18f, _controller.radius * 0.8f);
+            Vector3 origin = transform.position + Vector3.up * (probeRadius + 0.12f);
+            return Physics.SphereCast(origin, probeRadius, Vector3.down, out _, 0.22f, _groundCheckMask, QueryTriggerInteraction.Ignore);
         }
 
         private void ApplyGravityAndMove()
@@ -230,11 +260,17 @@ namespace ElJem.Characters.Player
         private IEnumerator JumpRoutine()
         {
             _isJumping = true;
+            _isGrounded = false;
             _verticalVelocity = Mathf.Sqrt(-2f * gravity * jumpHeight);
             TriggerAnim(JumpHash);
 
-            yield return new WaitForSeconds(0.15f);
-            yield return new WaitUntil(() => _controller.isGrounded);
+            yield return new WaitForSeconds(0.10f);
+            float timeout = 0f;
+            while (!ComputeGrounded() && timeout < 4.0f)
+            {
+                timeout += Time.deltaTime;
+                yield return null;
+            }
             _isJumping = false;
         }
 
@@ -253,8 +289,17 @@ namespace ElJem.Characters.Player
             Animator anim = appearanceController != null ? appearanceController.ActiveAnimator : null;
             if (anim == null) return;
 
-            anim.SetFloat(SpeedHash, _currentSpeed, 0.12f, Time.deltaTime);
-            anim.SetBool(IsGroundedHash, _controller.isGrounded);
+            float animSpeed = _currentSpeed < 0.08f ? 0f : _currentSpeed;
+            anim.SetFloat(SpeedHash, animSpeed, 0.08f, Time.deltaTime);
+            anim.SetBool(IsGroundedHash, _isGrounded);
+            anim.SetFloat(VerticalVelocityHash, _verticalVelocity);
+            if (_isGrounded && !_isJumping)
+                anim.ResetTrigger(JumpHash);
+        }
+
+        public void TriggerVictoryAnimation()
+        {
+            TriggerAnim(VictoryHash);
         }
 
         private void TriggerAnim(int hash)

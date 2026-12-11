@@ -9,19 +9,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0000000000000000e000000000000000, type: 0}
+  m_Script: {fileID: 11500000, guid: ef80790c7bb0a214594343b565d2d7fc, type: 3}
   m_Name: NPC_RomMerchant_Data
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Data.CharacterIdentityData
   characterId: NPC_ROM_MERCHANT
-  displayName: Gaius Cornelius
-  role: Roman Merchant
-  period: 1
-  behaviorType: 2
-  patrolRadius: 10
-  idleAnimationTriggers:
-  - LookAround
-  - Wave
-  greetingTrigger: Bow
-  talkTrigger: Talk
-  interactionAnimTrigger: Point
-  defaultDialogueId: DLG_ROM_MERCHANT_01
+  displayName: Lucius Sempronius
+  roleTitle: Amphitheatre Vendor
+  chapter: 7
+  historicalPeriod: 1
+  historicalContextBio: Sells spiced wine, figs, and terracotta lamps to spectators entering the galleries.
+  characterPrefab: {fileID: 0}
+  romanSkinMaterial: {fileID: 0}
+  modernSkinMaterial: {fileID: 0}
+  animatorController: {fileID: 0}
+  idleAnimation: {fileID: 0}
+  walkAnimation: {fileID: 0}
+  talkAnimation: {fileID: 0}
+  workAnimation: {fileID: 0}
+  idleBehavior: 0
+  greetingTrigger: Wave
+  talkingTrigger: Talk
+  ambientActionTrigger: LookAround
+  walkSpeed: 1.45

@@ -1,11 +1,12 @@
 using UnityEngine;
+using ElJem.Audio;
 
 namespace ElJem
 {
     /// <summary>
-    /// Procedural Web/Desktop-safe audio synthesizer and volume gain controller.
-    /// Produces crisp sword swings, impacts, shield clangs, chimes, milestone stings,
-    /// UI clicks, and a gentle Tunisian desert/arena ambient bed with 5 ms fade envelopes.
+    /// Centralized audio manager handling SFX, layered present-day outdoor ambience
+    /// (Mediterranean wind + distant visitors), footsteps, scene transition audio,
+    /// and volume/ducking coordination with NarratorAudioController and CrowdAudioController.
     /// </summary>
     public sealed class ElJemAudioManager : MonoBehaviour
     {
@@ -14,7 +15,8 @@ namespace ElJem
         private const int SampleRate = 22050;
 
         private AudioSource sfxSource;
-        private AudioSource ambientSource;
+        private AudioSource ambientWindSource;
+        private AudioSource ambientVisitorsSource;
 
         private AudioClip swingClip;
         private AudioClip hitClip;
@@ -24,11 +26,21 @@ namespace ElJem
         private AudioClip pickupClip;
         private AudioClip milestoneClip;
         private AudioClip uiClickClip;
-        private AudioClip ambientClip;
+        private AudioClip ambientWindClip;
+        private AudioClip ambientVisitorsClip;
+        private AudioClip footstepStoneClip;
+        private AudioClip footstepSandClip;
+        private AudioClip transitionClip;
+        private AudioClip lionRoarClip;
+        private AudioClip crowdCheerClip;
 
-        public float MusicVolume { get; private set; } = 0.65f;
+        public float MusicVolume { get; private set; } = 0.60f;
+        public float AmbienceVolume { get; private set; } = 0.65f;
         public float SfxVolume { get; private set; } = 0.85f;
+        public float VoiceVolume => NarratorAudioController.Instance != null ? NarratorAudioController.Instance.VoiceVolume : 0.95f;
         private bool isDucked;
+        private bool isVoiceDucked;
+        private bool presentDayMode = true;
 
         public static ElJemAudioManager EnsureExists()
         {
@@ -57,10 +69,15 @@ namespace ElJem
             sfxSource.playOnAwake = false;
             sfxSource.spatialBlend = 0f;
 
-            ambientSource = gameObject.AddComponent<AudioSource>();
-            ambientSource.playOnAwake = false;
-            ambientSource.loop = true;
-            ambientSource.spatialBlend = 0f;
+            ambientWindSource = gameObject.AddComponent<AudioSource>();
+            ambientWindSource.playOnAwake = false;
+            ambientWindSource.loop = true;
+            ambientWindSource.spatialBlend = 0f;
+
+            ambientVisitorsSource = gameObject.AddComponent<AudioSource>();
+            ambientVisitorsSource.playOnAwake = false;
+            ambientVisitorsSource.loop = true;
+            ambientVisitorsSource.spatialBlend = 0f;
 
             GenerateClips();
             ApplyVolumes();
@@ -70,7 +87,19 @@ namespace ElJem
         public void SetMusicVolume(float value)
         {
             MusicVolume = Mathf.Clamp01(value);
+            AmbienceVolume = MusicVolume;
             ApplyVolumes();
+        }
+
+        public void SetAmbienceVolume(float value)
+        {
+            AmbienceVolume = Mathf.Clamp01(value);
+            ApplyVolumes();
+        }
+
+        public void SetVoiceVolume(float value)
+        {
+            NarratorAudioController.EnsureExists().SetVoiceVolume(value);
         }
 
         public void SetSfxVolume(float value)
@@ -85,23 +114,44 @@ namespace ElJem
             ApplyVolumes();
         }
 
+        public void SetVoiceDucked(bool ducked)
+        {
+            isVoiceDucked = ducked;
+            CrowdAudioController.Instance?.SetVoiceDucked(ducked);
+            ApplyVolumes();
+        }
+
+        public void SetSceneAmbienceMode(bool isPresentDay)
+        {
+            presentDayMode = isPresentDay;
+            ApplyVolumes();
+        }
+
         private void ApplyVolumes()
         {
-            float duckFactor = isDucked ? 0.5f : 1f;
-            if (ambientSource != null)
-                ambientSource.volume = MusicVolume * 0.22f * duckFactor;
+            float pauseDuck = isDucked ? 0.45f : 1f;
+            float voiceDuck = isVoiceDucked ? 0.35f : 1f;
+            float ambScale = AmbienceVolume * pauseDuck * voiceDuck;
+
+            if (ambientWindSource != null)
+                ambientWindSource.volume = ambScale * (presentDayMode ? 0.28f : 0.14f);
+            if (ambientVisitorsSource != null)
+                ambientVisitorsSource.volume = presentDayMode ? ambScale * 0.16f : 0f;
             if (sfxSource != null)
                 sfxSource.volume = SfxVolume;
         }
 
         public void StartAmbient()
         {
-            if (ambientSource == null || ambientClip == null)
-                return;
-            if (!ambientSource.isPlaying)
+            if (ambientWindSource != null && ambientWindClip != null && !ambientWindSource.isPlaying)
             {
-                ambientSource.clip = ambientClip;
-                ambientSource.Play();
+                ambientWindSource.clip = ambientWindClip;
+                ambientWindSource.Play();
+            }
+            if (ambientVisitorsSource != null && ambientVisitorsClip != null && !ambientVisitorsSource.isPlaying)
+            {
+                ambientVisitorsSource.clip = ambientVisitorsClip;
+                ambientVisitorsSource.Play();
             }
         }
 
@@ -111,8 +161,12 @@ namespace ElJem
         public void PlayDodge()      => PlaySfx(dodgeClip, 0.4f, Random.Range(0.95f, 1.05f));
         public void PlayPlayerHurt() => PlaySfx(hurtClip, 0.75f, Random.Range(0.92f, 1.02f));
         public void PlayPickup()     => PlaySfx(pickupClip, 0.65f, Random.Range(0.92f, 1.08f));
-        public void PlayMilestone()  => PlaySfx(milestoneClip, 0.72f, 1f);
+        public void PlayMilestone()  => PlaySfx(milestoneClip, 0.65f, 1f);
         public void PlayUiClick()    => PlaySfx(uiClickClip, 0.45f, 1f);
+        public void PlayLionRoar()   => PlaySfx(lionRoarClip, 0.82f, Random.Range(0.94f, 1.05f));
+        public void PlayCrowdCheer() => PlaySfx(crowdCheerClip, 0.70f, Random.Range(0.96f, 1.04f));
+        public void PlayEraTransition() => PlaySfx(transitionClip, 0.62f, 1f);
+        public void PlayFootstep(bool sand) => PlaySfx(sand ? footstepSandClip : footstepStoneClip, sand ? 0.18f : 0.22f, Random.Range(0.90f, 1.10f));
 
         private void PlaySfx(AudioClip clip, float baseVol, float pitch)
         {
@@ -132,7 +186,51 @@ namespace ElJem
             pickupClip = CreateSweep("SFX_Pickup", 0.11f, 880f, 1320f);
             milestoneClip = CreateTriad("SFX_Milestone", 523.25f, 659.25f, 783.99f);
             uiClickClip = CreateNoiseBurst("SFX_UiClick", 0.024f);
-            ambientClip = CreateAmbientBed("AMB_DesertArena", 4.5f);
+            ambientWindClip = Resources.Load<AudioClip>("ElJemAudio/Ambience/AMB_PresentWind") ?? CreateAmbientBed("AMB_DesertArena", 4.5f);
+            ambientVisitorsClip = Resources.Load<AudioClip>("ElJemAudio/Ambience/AMB_DistantVisitors");
+            footstepStoneClip = Resources.Load<AudioClip>("ElJemAudio/Ambience/SFX_Footstep_Stone");
+            footstepSandClip = Resources.Load<AudioClip>("ElJemAudio/Ambience/SFX_Footstep_Sand");
+            transitionClip = Resources.Load<AudioClip>("ElJemAudio/Ambience/SFX_EraTransition");
+            lionRoarClip = CreateLionRoar("SFX_LionRoar", 0.95f);
+            crowdCheerClip = Resources.Load<AudioClip>("ElJemAudio/Crowd/CROWD_EntranceCheer") ?? CreateCrowdCheer("SFX_CrowdCheer", 1.8f);
+        }
+
+        private static AudioClip CreateLionRoar(string name, float duration)
+        {
+            int count = Mathf.Max(64, Mathf.RoundToInt(SampleRate * duration));
+            var data = new float[count];
+            var rng = new System.Random(4242);
+            float lp = 0f;
+            float phase = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = (float)i / count;
+                float freq = Mathf.Lerp(118f, 64f, t) + Mathf.Sin(t * 28f) * 8f;
+                phase += 2f * Mathf.PI * freq / SampleRate;
+                float growl = Mathf.Sin(phase) * 0.55f + Mathf.Sin(phase * 2.02f) * 0.25f;
+                float white = (float)(rng.NextDouble() * 2.0 - 1.0);
+                lp += 0.08f * (white - lp);
+                float env = Mathf.Sin(Mathf.Pow(t, 0.55f) * Mathf.PI) * FadeEnvelope(i, count);
+                data[i] = Mathf.Clamp((growl + lp * 1.4f) * env * 0.75f, -0.9f, 0.9f);
+            }
+            return BuildClip(name, data);
+        }
+
+        private static AudioClip CreateCrowdCheer(string name, float duration)
+        {
+            int count = Mathf.Max(64, Mathf.RoundToInt(SampleRate * duration));
+            var data = new float[count];
+            var rng = new System.Random(777);
+            float lp = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = (float)i / count;
+                float white = (float)(rng.NextDouble() * 2.0 - 1.0);
+                lp += 0.14f * (white - lp);
+                float swell = Mathf.Sin(t * Mathf.PI) * (0.75f + 0.25f * Mathf.Sin(t * 22f));
+                data[i] = Mathf.Clamp(lp * swell * FadeEnvelope(i, count) * 0.85f, -0.85f, 0.85f);
+            }
+            return BuildClip(name, data);
         }
 
         private static AudioClip CreateSweep(string name, float duration, float fStart, float fEnd)

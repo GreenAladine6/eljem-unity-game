@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e948fd8341f60c24f8d59339aa0650d6, type: 3}
+  m_Name: DLG_CAVEA_ELDER_01
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Characters.Dialogue.DialogueData
+  dialogueId: DLG_CAVEA_ELDER_01
+  period: 0
+  lines:
+  - speakerType: 0
+    speakerNameOverride: Hajj Amor Khelifi
+    text: Come, stand beside me on the rebuilt cavea tiers and look out across the ellipse of Thysdrus.
+    npcAnimationTrigger: Wave
+    voiceClipKey: DLG_CAVEA_ELDER_01_01
+    concludesFlashback: 0
+  - speakerType: 1
+    speakerNameOverride: Explorer (You)
+    text: The view across the entire monument is extraordinary. What was it like when the tiers were full?
+    npcAnimationTrigger: Talk
+    voiceClipKey: MP_CAVEA_Q1
+    concludesFlashback: 0
+  - speakerType: 0
+    speakerNameOverride: Hajj Amor Khelifi
+    text: "In the third century, some thirty thousand spectators filled these sloped stone seats. Across the Roman world, seating mirrored civic rank \u2014 magistrates near the podium wall, ordinary townsfolk higher up \u2014 though exact local El Jem seat inscriptions rarely survive."
+    npcAnimationTrigger: Point
+    voiceClipKey: DLG_CAVEA_ELDER_01_03
+    concludesFlashback: 0
+  - speakerType: 0
+    speakerNameOverride: Hajj Amor Khelifi
+    text: From here, the entire city watched processions, athletic displays, gladiatorial bouts, and wild-beast hunts staged on the sunlit sand below.
+    npcAnimationTrigger: Talk
+    voiceClipKey: DLG_CAVEA_ELDER_01_04
+    concludesFlashback: 0
+  - speakerType: 0
+    speakerNameOverride: Hajj Amor Khelifi
+    text: Pause for a breath... let the sunlit stones carry your imagination back to Thysdrus in 238 AD.
+    npcAnimationTrigger: LookAround
+    voiceClipKey: DLG_CAVEA_ELDER_01_05
+    concludesFlashback: 1
+  repeatGreetingLine: Walk down the limestone stairway onto the arena floor below when you are ready for the historical reconstruction.

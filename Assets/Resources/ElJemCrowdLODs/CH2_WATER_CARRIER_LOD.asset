@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37637c656a020c943b26d30bac46474b, type: 3}
+  m_Name: CH2_WATER_CARRIER_LOD
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Crowd.CrowdLodBundle
+  templateName: CH2_WATER_CARRIER
+  lodMaterial: {fileID: 2100000, guid: a65caa1ae366b484ab8c555c4cf3eccf, type: 2}
+  lod1SkinnedMesh: {fileID: 4300000, guid: 8fca5963f25bf7a4fb0f8c0f9405733c, type: 2}
+  lod2StandMesh: {fileID: 4300000, guid: 5f3d349edd90fab4b92c67b62d4523da, type: 2}
+  lod2SeatedMesh: {fileID: 4300000, guid: e45583bc803fd4a439b624a4bd5ab934, type: 2}
+  lod2CheerMesh: {fileID: 4300000, guid: 868e93356730f2c449a50e674e968006, type: 2}

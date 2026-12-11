@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37637c656a020c943b26d30bac46474b, type: 3}
+  m_Name: CH2_SPEC_F1_LOD
+  m_EditorClassIdentifier: ElJem.Characters::ElJem.Crowd.CrowdLodBundle
+  templateName: CH2_SPEC_F1
+  lodMaterial: {fileID: 2100000, guid: d9ff951731061c641b19986244452745, type: 2}
+  lod1SkinnedMesh: {fileID: 4300000, guid: 0fe6765cbdd0a7e43a73fc532de5bfd7, type: 2}
+  lod2StandMesh: {fileID: 4300000, guid: d1a6da5bdcb09234cbdd3e585ecf7818, type: 2}
+  lod2SeatedMesh: {fileID: 4300000, guid: 249f7762a28574842bef8e486489b19f, type: 2}
+  lod2CheerMesh: {fileID: 4300000, guid: f87b9baa2ed12b945bd082549ffc0ce0, type: 2}
